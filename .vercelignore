@@ -1,0 +1,4 @@
+# site plan stays local for now
+/*.md
+!/README.md
+!/AGENTS.md
