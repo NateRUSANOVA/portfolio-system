@@ -7,3 +7,9 @@ make_public_plan.py
 
 # documentation is not needed for the site
 /docs
+
+# local build output, logs and tool settings: Vercel builds everything itself
+public/storybook
+*storybook.log
+tsconfig.tsbuildinfo
+.claude

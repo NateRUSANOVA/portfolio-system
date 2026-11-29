@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Зібраний Storybook не є джерелом класів: .gitignore під час деплою через CLI не завантажується. */
+@source not "../../public/storybook";
+
 /*
  * Дизайн-токени «Fluid Sculpture — Quiet Light».
  * Це єдине джерело значень: компоненти, історії та сторінки беруть їх лише звідси.

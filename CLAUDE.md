@@ -23,7 +23,7 @@
 - Шрифти: Cormorant Garamond і Manrope через `next/font` (`src/app/fonts.ts`).
 - Хостинг: Vercel, проєкт `portfolio-system`. Репозиторій: GitHub `NateRUSANOVA/portfolio-system`. Точні версії пакетів — у `package.json`.
 
-Команди: `npm run dev` (локальний сайт, http://localhost:3000), `npm run storybook` (дизайн-система, http://localhost:6006), `npm run lint`, `npm run build`, `npm run build-storybook`.
+Команди: `npm run dev` (локальний сайт, http://localhost:3000), `npm run storybook` (дизайн-система, http://localhost:6006), `npm run lint`, `npm run build` (спершу Storybook у `public/storybook`, потім сайт; на сайті — `/storybook/`), `npm run build-storybook`.
 
 ## Структура проєкту
 
