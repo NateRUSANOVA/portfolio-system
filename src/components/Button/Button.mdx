@@ -1,0 +1,95 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "./Button.stories";
+
+<Meta of={ButtonStories} />
+
+# Button
+
+## Опис
+
+Кнопка дизайн-системи «Fluid Sculpture — Quiet Light» для **дії**: надіслати, відкрити, підтвердити.
+Спокійна у звичайному стані, з делікатним світлом при наведенні та заглибленням при натисканні.
+Текст кнопки набирається Manrope (`text-button`).
+
+## Параметри
+
+| Пропс | Значення | За замовчуванням | Призначення |
+| --- | --- | --- | --- |
+| `children` | текст | обовʼязковий | Напис на кнопці, уже перекладений |
+| `variant` | `primary`, `secondary` | `primary` | Вага дії |
+| `size` | `default`, `large` | `default` | Розмір внутрішніх відступів |
+| `disabled` | `true`, `false` | `false` | Вимикає дію, але лишає кнопку у фокусі |
+| `disabledReason` | текст | обовʼязковий, якщо передано `disabled` | Пояснення під кнопкою, уже перекладене |
+| `type` | `button`, `submit`, `reset` | `button` | Тип HTML-кнопки |
+
+Решта атрибутів HTML-кнопки (`onClick`, `aria-*` тощо) передається далі.
+`className` і `style` навмисно недоступні: вигляд задає лише дизайн-система.
+
+## Варіанти і стани
+
+| | `primary` (головна) | `secondary` (другорядна) |
+| --- | --- | --- |
+| default | заливка `accent`, текст `canvas`, `shadow-raised` | без заливки, межа `ink-muted`, текст `ink` |
+| hover | `accent-hover`, `shadow-glow` | `surface-hover`, межа `accent`, `shadow-glow` |
+| pressed | `accent-pressed`, `shadow-pressed` | `canvas`, межа `accent`, `shadow-pressed` |
+| focus (клавіатура) | контур `accent` із відступом | контур `accent` із відступом |
+| disabled | `surface`, пунктирна межа `ink-muted`, текст `ink-muted` | без заливки, пунктирна межа `ink-muted`, текст `ink-muted` |
+
+Темна скульптурна версія головної кнопки ще не реалізована: до неї повернемося після візуальної перевірки.
+
+### Вимкнений стан
+
+- Замість атрибута `disabled` використано `aria-disabled`, тому кнопка лишається в порядку клавіші Tab.
+- Пояснення звʼязане з кнопкою через `aria-describedby`: екранний диктор читає його разом із назвою.
+- Клік, Enter і пробіл не виконують дію та не надсилають форму.
+
+## Доступність
+
+- Контраст тексту в робочих станах не нижче 4,5:1, меж і контуру фокуса — не нижче 3:1 на `canvas` і `surface`.
+- Мінімальна зона натискання: `min-h-tap`, `min-w-tap`.
+- Контур фокуса розрахований на фони `canvas` і `surface`. Поверх фото потрібна темна підкладка.
+- Якщо людина обмежила рух у системі, переходи вимикаються.
+
+## Токени
+
+Кольори: `accent`, `accent-hover`, `accent-pressed`, `canvas`, `surface`, `surface-hover`, `ink`, `ink-muted`.
+Текст: `text-button`, `text-caption`, `font-sans`.
+Радіус: `rounded-control`.
+Ефекти: `shadow-raised`, `shadow-glow`, `shadow-pressed`, `duration-quiet`, `ease-quiet`.
+Відступи: `default` — кроки 3 і 6; `large` — кроки 4 і 8; між кнопкою та поясненням — крок 2.
+
+## Коли використовувати
+
+- Для дії на сторінці.
+- `primary` — одна головна дія на екрані. `secondary` — усі інші.
+
+## Коли не використовувати
+
+- Для переходу на іншу сторінку чи сайт: це посилання (`a` або `Link`), а не кнопка.
+- Для перемикача мов: це окремий компонент.
+- Кілька `primary` поруч.
+
+## Як брати в код
+
+```tsx
+import { Button } from "@/components/Button/Button";
+
+<Button variant="secondary" onClick={handleClick}>
+  {label}
+</Button>
+
+<Button disabled={isUnavailable} disabledReason={reason}>
+  {label}
+</Button>
+```
+
+`Button` — клієнтський компонент. Щоб передати `onClick`, використовуйте його всередині клієнтського компонента.
+Тексти приходять із перекладів: у самому компоненті їх немає.
+
+## Приклад і перемикачі
+
+Наведіть мишу, натисніть і пройдіть клавішею Tab, щоб побачити hover, pressed і focus.
+
+<Canvas of={ButtonStories.Playground} />
+
+<Controls of={ButtonStories.Playground} />

@@ -1,0 +1,185 @@
+import { Meta, ColorPalette, ColorItem, Typeset, Unstyled } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Tokens" />
+
+# Токени: Fluid Sculpture — Quiet Light
+
+Сторінка для візуальної перевірки дизайн-системи. Усі значення живуть у блоках `@theme`
+файлу `src/app/globals.css`; тут вони лише показані.
+
+## Базові кольори
+
+Сім токенів. `line` — тільки декоративні лінії. Межі кнопок і полів — `ink-muted`, фокус — `accent`.
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="фон сторінки; текст на accent" colors={{ canvas: "var(--color-canvas)" }} />
+  <ColorItem title="surface" subtitle="картки, поля, поверхні" colors={{ surface: "var(--color-surface)" }} />
+  <ColorItem title="line" subtitle="лише декоративні лінії" colors={{ line: "var(--color-line)" }} />
+  <ColorItem title="accent" subtitle="світло, фокус, головна кнопка" colors={{ accent: "var(--color-accent)" }} />
+  <ColorItem title="ink" subtitle="основний текст" colors={{ ink: "var(--color-ink)" }} />
+  <ColorItem title="ink-muted" subtitle="приглушений текст, функціональні межі" colors={{ "ink-muted": "var(--color-ink-muted)" }} />
+  <ColorItem title="danger" subtitle="помилка (завжди з текстом і значком)" colors={{ danger: "var(--color-danger)" }} />
+</ColorPalette>
+
+## Похідні кольори
+
+Не базові: використовуються лише для станів компонентів та ефектів.
+
+<ColorPalette>
+  <ColorItem title="accent-hover" subtitle="головна кнопка, наведення" colors={{ "accent-hover": "var(--color-accent-hover)" }} />
+  <ColorItem title="accent-pressed" subtitle="головна кнопка, натискання" colors={{ "accent-pressed": "var(--color-accent-pressed)" }} />
+  <ColorItem title="surface-hover" subtitle="другорядна кнопка, наведення" colors={{ "surface-hover": "var(--color-surface-hover)" }} />
+  <ColorItem title="glass" subtitle="прозора поверхня" colors={{ glass: "var(--color-glass)" }} />
+</ColorPalette>
+
+## Дозволені пари «текст на фоні»
+
+<Unstyled>
+  <div className="grid grid-cols-1 gap-4 font-sans md:grid-cols-2">
+    <div className="rounded-card border border-line bg-canvas p-6 text-body text-ink">ink на canvas</div>
+    <div className="rounded-card bg-surface p-6 text-body text-ink">ink на surface</div>
+    <div className="rounded-card border border-line bg-canvas p-6 text-body text-ink-muted">ink-muted на canvas</div>
+    <div className="rounded-card bg-surface p-6 text-body text-ink-muted">ink-muted на surface</div>
+    <div className="rounded-card border border-line bg-canvas p-6 text-body text-accent">accent на canvas</div>
+    <div className="rounded-card bg-surface p-6 text-body text-danger">danger на surface</div>
+    <div className="rounded-card bg-accent p-6 text-body text-canvas">canvas на accent</div>
+    <div className="rounded-card bg-surface-hover p-6 text-body text-ink">ink на surface-hover</div>
+  </div>
+</Unstyled>
+
+## Шрифти
+
+`font-display` — Cormorant Garamond (художні заголовки, не менше розміру `heading`).
+`font-sans` — Manrope (текст, меню, компоненти).
+
+<Typeset
+  fontFamily="var(--font-cormorant)"
+  fontSizes={["var(--text-hero)", "var(--text-display)", "var(--text-heading)"]}
+  fontWeight={500}
+  sampleText="Beauté · Краса"
+/>
+
+<Typeset
+  fontFamily="var(--font-manrope)"
+  fontSizes={["var(--text-lead)", "var(--text-body)", "var(--text-caption)"]}
+  fontWeight={400}
+  sampleText="Beauté et sens · Краса й сенс"
+/>
+
+## Шкала типографіки в трьох мовах
+
+Кожен клас сам задає розмір, висоту рядка, трекінг і жирність. Звузьте вікно, щоб побачити адаптивні розміри.
+
+<Unstyled>
+  <div className="flex flex-col gap-8 rounded-card border border-line bg-canvas p-6 text-ink">
+    <div className="flex flex-col gap-2">
+      <span className="font-sans text-caption text-ink-muted">text-hero</span>
+      <span className="break-all font-display text-hero">PORTFOLIO</span>
+    </div>
+    <div className="flex flex-col gap-2">
+      <span className="font-sans text-caption text-ink-muted">text-display</span>
+      <span lang="fr" className="font-display text-display">Bonjour, je suis Nataliia</span>
+      <span lang="en" className="font-display text-display">Hello, I am Nataliia</span>
+      <span lang="uk" className="font-display text-display">Привіт, я Наталія</span>
+    </div>
+    <div className="flex flex-col gap-2">
+      <span className="font-sans text-caption text-ink-muted">text-heading</span>
+      <span lang="fr" className="font-display text-heading">Designer UX/UI & communication visuelle</span>
+      <span lang="en" className="font-display text-heading">UX/UI & Visual Communication Designer</span>
+      <span lang="uk" className="font-display text-heading">Дизайнерка UX/UI та візуальних комунікацій</span>
+    </div>
+    <div className="flex flex-col gap-2">
+      <span className="font-sans text-caption text-ink-muted">text-lead</span>
+      <span lang="fr" className="font-sans text-lead">Ouverte aux postes à temps plein et aux projets freelance</span>
+      <span lang="en" className="font-sans text-lead">Open to full-time roles & freelance projects</span>
+      <span lang="uk" className="font-sans text-lead">Відкрита до роботи на повну зайнятість та фріланс-проєктів</span>
+    </div>
+    <div className="flex flex-col gap-2">
+      <span className="font-sans text-caption text-ink-muted">text-body</span>
+      <span lang="fr" className="font-sans text-body">Allier beauté et sens par la simplicité. À â ç é è ê ë î ï ô œ ù û ü ÿ « »</span>
+      <span lang="en" className="font-sans text-body">Bringing beauty and purpose together through simplicity.</span>
+      <span lang="uk" className="font-sans text-body">Поєднувати красу й сенс через простоту. Ґ ґ Є є І і Ї ї ’ № ₴</span>
+    </div>
+    <div className="flex flex-col gap-2">
+      <span className="font-sans text-caption text-ink-muted">text-caption</span>
+      <span className="font-sans text-caption">E-mail · Email · WhatsApp · Instagram</span>
+    </div>
+    <div className="flex flex-col gap-2">
+      <span className="font-sans text-caption text-ink-muted">text-menu</span>
+      <span className="font-sans text-menu">Voir mes projets · Explore My Work · Мої роботи</span>
+    </div>
+    <div className="flex flex-col gap-2">
+      <span className="font-sans text-caption text-ink-muted">text-button</span>
+      <span className="font-sans text-button">Me contacter · Get in Touch · Зв’язатися</span>
+    </div>
+    <div className="flex flex-col gap-2">
+      <span className="font-sans text-caption text-ink-muted">text-switch</span>
+      <span className="font-sans text-switch">FR · EN · UA</span>
+    </div>
+  </div>
+</Unstyled>
+
+## Відступи
+
+У компонентах дозволені лише ці п’ять кроків (клас → токен `--spacing`, помножений на число).
+
+<Unstyled>
+  <div className="flex flex-wrap items-end gap-6 rounded-card border border-line bg-canvas p-6 font-sans text-caption text-ink-muted">
+    <div className="flex flex-col items-center gap-2"><div className="size-2 bg-accent" />2</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-3 bg-accent" />3</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-4 bg-accent" />4</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-6 bg-accent" />6</div>
+    <div className="flex flex-col items-center gap-2"><div className="size-8 bg-accent" />8</div>
+  </div>
+</Unstyled>
+
+## Параметри макета
+
+| Параметр | Телефон | Планшет | Комп’ютер |
+| --- | --- | --- | --- |
+| Поля сторінки | `gutter-sm` | `gutter-md` | `gutter-lg` |
+| Між великими секціями | `section-sm` | `section-md` | `section-lg` |
+| Колонки | `--layout-columns-sm` | `--layout-columns-md` | `--layout-columns-lg` |
+| Проміжок сітки | `grid-sm` | `grid-lg` | `grid-lg` |
+
+Ширина: `max-w-content` (контент), `max-w-text` (колонка тексту). Зона натискання: `min-h-tap`, `min-w-tap`.
+
+## Радіуси та форми
+
+<Unstyled>
+  <div className="grid grid-cols-3 gap-4 font-sans text-caption text-ink">
+    <div className="flex aspect-square items-center justify-center rounded-control border border-ink-muted bg-surface">rounded-control</div>
+    <div className="flex aspect-square items-center justify-center rounded-card border border-ink-muted bg-surface">rounded-card</div>
+    <div className="flex aspect-square items-center justify-center rounded-full border border-ink-muted bg-surface">коло (форма)</div>
+  </div>
+</Unstyled>
+
+## Пропорції зображень
+
+<Unstyled>
+  <div className="grid grid-cols-2 items-start gap-4 font-sans text-caption text-ink md:grid-cols-4">
+    <div className="flex aspect-portrait-source items-center justify-center bg-surface p-2 text-center">aspect-portrait-source</div>
+    <div className="flex aspect-portrait items-center justify-center bg-surface p-2 text-center">aspect-portrait</div>
+    <div className="flex aspect-portrait-mobile items-center justify-center bg-surface p-2 text-center">aspect-portrait-mobile</div>
+    <div className="flex aspect-cover items-center justify-center bg-surface p-2 text-center">aspect-cover</div>
+  </div>
+</Unstyled>
+
+## Ефекти
+
+Робочі значення: ще чекають вашої візуальної оцінки. Зерно текстури (`--opacity-grain`) поки не застосовується
+жодним компонентом.
+
+<Unstyled>
+  <div className="grid grid-cols-1 gap-8 rounded-card border border-line bg-canvas p-8 font-sans text-caption text-ink md:grid-cols-3">
+    <div className="rounded-card bg-surface p-8 shadow-raised">shadow-raised — об’єм</div>
+    <div className="rounded-card bg-surface p-8 shadow-glow">shadow-glow — світло при наведенні</div>
+    <div className="rounded-card bg-surface p-8 shadow-pressed">shadow-pressed — заглиблення</div>
+  </div>
+  <div className="rounded-card bg-accent p-8 font-sans text-caption text-ink">
+    <div className="rounded-control bg-glass p-6 backdrop-blur-glass">bg-glass + backdrop-blur-glass — прозора поверхня</div>
+  </div>
+</Unstyled>
+
+Рух: `duration-quiet`, `ease-quiet`. Для людей, які обмежили рух у системі, переходи вимикаються
+(`motion-reduce:transition-none`).

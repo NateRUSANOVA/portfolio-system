@@ -1,1 +1,182 @@
 @import "tailwindcss";
+
+/*
+ * Дизайн-токени «Fluid Sculpture — Quiet Light».
+ * Це єдине джерело значень: компоненти, історії та сторінки беруть їх лише звідси.
+ * `static` — усі змінні потрапляють у CSS, щоб сторінка Foundations/Tokens їх бачила.
+ */
+
+/* ───────── Кольори: сім базових токенів (стандартну палітру Tailwind скинуто) ───────── */
+@theme static {
+  --color-*: initial;
+
+  --color-canvas: #101012;
+  --color-surface: #202024;
+  --color-line: #414147;
+  --color-accent: #9dafd6;
+  --color-ink: #f1f0ed;
+  --color-ink-muted: #b8bbc2;
+  --color-danger: #f2a29b;
+}
+
+/* ───────── Похідні кольори: лише для станів та ефектів, не базові ───────── */
+@theme static {
+  --color-accent-hover: color-mix(in srgb, var(--color-accent) 70%, var(--color-ink));
+  --color-accent-pressed: color-mix(in srgb, var(--color-accent) 86%, var(--color-canvas));
+  --color-surface-hover: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
+  --color-glass: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+/* ───────── Шрифти (самі файли підключає next/font у src/app/fonts.ts) ───────── */
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+}
+
+/*
+ * ───────── Типографіка (стандартну шкалу Tailwind скинуто) ─────────
+ * Адаптивні розміри плавно ростуть між шириною екрана 390 і 1280 px.
+ */
+@theme static {
+  --text-*: initial;
+
+  /* 48 → 96 px */
+  --text-hero: clamp(3rem, 1.6854rem + 5.3933vw, 6rem);
+  --text-hero--line-height: 1.1;
+  --text-hero--letter-spacing: 0.12em;
+  --text-hero--font-weight: 400;
+
+  /* 40 → 56 px, рядок 1.15 → 1.1 */
+  --text-display: clamp(2.5rem, 2.0618rem + 1.7978vw, 3.5rem);
+  --text-display--line-height: clamp(2.875rem, 2.4478rem + 1.7528vw, 3.85rem);
+  --text-display--letter-spacing: 0em;
+  --text-display--font-weight: 500;
+
+  /* 28 → 32 px */
+  --text-heading: clamp(1.75rem, 1.6404rem + 0.4494vw, 2rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: 0em;
+  --text-heading--font-weight: 500;
+
+  /* 18 → 20 px */
+  --text-lead: clamp(1.125rem, 1.0702rem + 0.2247vw, 1.25rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: 0em;
+  --text-lead--font-weight: 400;
+
+  /* 16 px */
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+
+  /* 14 px */
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.45;
+  --text-caption--letter-spacing: 0.02em;
+  --text-caption--font-weight: 500;
+
+  /* Стилі компонентів: меню, кнопка, перемикач мов */
+  --text-menu: clamp(1.125rem, 1.0702rem + 0.2247vw, 1.25rem);
+  --text-menu--line-height: 1.4;
+  --text-menu--letter-spacing: 0em;
+  --text-menu--font-weight: 500;
+
+  --text-button: 1rem;
+  --text-button--line-height: 1.25;
+  --text-button--letter-spacing: 0.01em;
+  --text-button--font-weight: 600;
+
+  --text-switch: 0.875rem;
+  --text-switch--line-height: 1.45;
+  --text-switch--letter-spacing: 0.08em;
+  --text-switch--font-weight: 600;
+}
+
+/* ───────── Радіуси (стандартні скинуто). Кола — це форма 50% (`rounded-full`) ───────── */
+@theme static {
+  --radius-*: initial;
+
+  --radius-control: 12px;
+  --radius-card: 24px;
+}
+
+/*
+ * ───────── Відступи та макет ─────────
+ * У компонентах дозволені лише кроки 8, 12, 16, 24, 32 px — класи з числами 2, 3, 4, 6, 8.
+ */
+@theme static {
+  --spacing: 0.25rem;
+
+  /* мінімальна зона натискання, 44 px */
+  --spacing-tap: 2.75rem;
+
+  /* поля сторінки: телефон / планшет / комп'ютер */
+  --spacing-gutter-sm: 1.5rem;
+  --spacing-gutter-md: 2rem;
+  --spacing-gutter-lg: 3rem;
+
+  /* відстань між великими секціями */
+  --spacing-section-sm: 4rem;
+  --spacing-section-md: 6rem;
+  --spacing-section-lg: 8rem;
+
+  /* проміжок сітки: телефон / планшет і комп'ютер */
+  --spacing-grid-sm: 1rem;
+  --spacing-grid-lg: 1.5rem;
+
+  --layout-columns-sm: 4;
+  --layout-columns-md: 8;
+  --layout-columns-lg: 12;
+
+  --container-content: 75rem;
+  --container-text: 40rem;
+
+  /* телефон < 768 px, планшет 768–1023 px, комп'ютер від 1024 px */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}
+
+/* ───────── Пропорції зображень ───────── */
+@theme static {
+  --aspect-portrait-source: 3 / 4;
+  --aspect-portrait: 3 / 5;
+  --aspect-portrait-mobile: 4 / 5;
+  --aspect-cover: 4 / 3;
+}
+
+/*
+ * ───────── Ефекти та рух ─────────
+ * Робочі значення: перевіряються в Storybook на реальних компонентах.
+ */
+@theme static {
+  /* об'єм у спокійному стані */
+  --shadow-raised:
+    0 8px 24px rgb(0 0 0 / 0.4),
+    inset 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent);
+  /* делікатне світло при наведенні (разом з об'ємом) */
+  --shadow-glow:
+    0 0 24px color-mix(in srgb, var(--color-accent) 24%, transparent),
+    0 8px 24px rgb(0 0 0 / 0.4);
+  /* заглиблення при натисканні */
+  --shadow-pressed:
+    inset 0 3px 8px rgb(0 0 0 / 0.5),
+    inset 0 -1px 0 color-mix(in srgb, var(--color-ink) 8%, transparent);
+
+  --blur-glass: 16px;
+  --opacity-grain: 0.03;
+
+  --transition-duration-quiet: 200ms;
+  --ease-quiet: ease;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+}

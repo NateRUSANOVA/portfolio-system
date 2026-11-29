@@ -50,3 +50,8 @@ next-env.d.ts
 !/CLAUDE.md
 План*.md
 make_public_plan.py
+
+*storybook.log
+storybook-static
+# результат збірки Storybook (Vercel збирає сам, у Git не потрапляє)
+public/storybook
