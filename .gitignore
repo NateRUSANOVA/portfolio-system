@@ -47,5 +47,6 @@ next-env.d.ts
 /*.md
 !/README.md
 !/AGENTS.md
+!/CLAUDE.md
 План*.md
 make_public_plan.py
