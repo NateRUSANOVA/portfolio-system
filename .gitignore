@@ -43,7 +43,9 @@ next-env.d.ts
 # local Claude settings
 .claude/settings.local.json
 
-# site plan stays local for now
+# local-only files: the original plan and the script that builds its public copy
 /*.md
 !/README.md
 !/AGENTS.md
+План*.md
+make_public_plan.py

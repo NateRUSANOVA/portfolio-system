@@ -1,4 +1,9 @@
-# site plan stays local for now
+# local-only files: the original plan and the script that builds its public copy
 /*.md
 !/README.md
 !/AGENTS.md
+План*.md
+make_public_plan.py
+
+# documentation is not needed for the site
+/docs
