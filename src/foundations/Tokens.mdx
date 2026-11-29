@@ -183,3 +183,24 @@ import { Meta, ColorPalette, ColorItem, Typeset, Unstyled } from "@storybook/add
 
 Рух: `duration-quiet`, `ease-quiet`. Для людей, які обмежили рух у системі, переходи вимикаються
 (`motion-reduce:transition-none`).
+
+## Перший екран: портрет, фактура та кола
+
+Погоджено 29.11.2026. Нових кольорів немає: штрихи волосся беруть `ink` і `canvas`.
+
+| Токен | Як використовується |
+| --- | --- |
+| `--filter-portrait`, `--opacity-portrait`, `--mask-portrait` | клас `portrait-light`: чорно-білий портрет із розчиненими краями |
+| `--opacity-strand`, `--opacity-strand-shadow` | прозорість світлих і графітових штрихів волосся |
+| `--texture-grain` (разом з `--opacity-grain`) | клас `grain`: зерно фону |
+| `--spacing-orb-sm`, `--spacing-orb-lg` | діаметри кола філософії та кола спеціалізації: `size-orb-sm`, `size-orb-lg` |
+| `--spacing-screen-min` | найменша висота композиції: `min-h-screen-min` |
+
+Клас `writing-vertical` разом із `rotate-180` ставить напис PORTFOLIO знизу вгору.
+
+<Unstyled>
+  <div className="relative isolate overflow-hidden rounded-card border border-line bg-canvas p-8 font-sans text-caption text-ink">
+    <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10" />
+    grain — зерно фону
+  </div>
+</Unstyled>

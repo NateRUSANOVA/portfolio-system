@@ -1,0 +1,68 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as QuickContactsStories from "./QuickContacts.stories";
+
+<Meta of={QuickContactsStories} />
+
+# QuickContacts
+
+## Опис
+
+Швидкі контакти: тонкі контурні значки з видимими підписами в один ряд. Кожен веде прямо до листа
+чи чату. Зараз підтримуються Email і WhatsApp.
+
+Контактних даних ще немає, тому на сайті обидва посилання тимчасово ведуть на якір `#contact`.
+Вигаданих адрес не додаємо.
+
+## Параметри
+
+| Пропс | Значення | За замовчуванням | Призначення |
+| --- | --- | --- | --- |
+| `items` | список `{ id, href, label, title }` | обовʼязковий | Контакти; `id` — `email` або `whatsapp` |
+| `label` | текст | обовʼязковий | Назва списку для екранного диктора, перекладена |
+
+`className` і `style` недоступні: позицію задає батьківський елемент.
+
+## Варіанти і стани
+
+| Стан | Вигляд |
+| --- | --- |
+| default | значок `accent`, підпис `ink-muted` |
+| hover | `surface-hover`, `shadow-glow`, підпис `ink` з підкресленням |
+| focus (клавіатура) | контур `accent` із відступом, підпис `ink` з підкресленням |
+| pressed | `shadow-pressed` |
+
+## Доступність
+
+- Назва посилання збігається з видимим підписом; пояснення дії — у `title`.
+- Значок прихований від екранного диктора.
+- Зона натискання не менша за `min-h-tap` × `min-w-tap`.
+- Якщо людина обмежила рух у системі, переходи вимикаються.
+
+## Токени
+
+Кольори: `accent`, `ink`, `ink-muted`, `surface-hover`.
+Текст: `text-caption`, `font-sans`. Радіус: `rounded-control`.
+Ефекти: `shadow-glow`, `shadow-pressed`, `duration-quiet`, `ease-quiet`. Відступи: кроки 2 і 4.
+
+## Коли використовувати
+
+- Щоб дати прямий спосіб звʼязатися без переходу на окрему сторінку.
+
+## Коли не використовувати
+
+- Для переходів між розділами сайту: це `Navigation`.
+- Для контактів, яких немає в плані.
+
+## Як брати в код
+
+```tsx
+import { QuickContacts } from "@/components/QuickContacts/QuickContacts";
+
+<QuickContacts items={items} label={contactsLabel} />
+```
+
+## Приклад і перемикачі
+
+<Canvas of={QuickContactsStories.Playground} />
+
+<Controls of={QuickContactsStories.Playground} />

@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Nataliia — UX/UI & Visual Communication Designer",
+    "description": "UX/UI & Visual Communication Designer. Bringing beauty and purpose together through simplicity."
+  },
+  "aria": {
+    "section": "Introduction",
+    "nav": "Main",
+    "portfolio": "Portfolio",
+    "language": "Language",
+    "contacts": "Contact me"
+  },
+  "greeting": "Hello, I am Nataliia",
+  "open": "Open to full-time roles & freelance projects",
+  "role": {
+    "title": "**UX/UI**\u00a0&",
+    "sub": "Visual Communication\nDesigner"
+  },
+  "tagline": {
+    "lead": "Bringing **beauty**\nand **purpose**\ntogether through",
+    "accent": "simplicity"
+  },
+  "portfolio": "PORTFOLIO",
+  "nav": {
+    "menu": "Menu",
+    "work": "Explore My Work",
+    "about": "About me",
+    "contact": "Get in Touch"
+  },
+  "contacts": {
+    "email": { "label": "Email", "title": "Write me an email" },
+    "whatsapp": { "label": "WhatsApp", "title": "Message me on WhatsApp" }
+  }
+}

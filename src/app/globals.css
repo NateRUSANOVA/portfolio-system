@@ -170,6 +170,55 @@
   --ease-quiet: ease;
 }
 
+/*
+ * ───────── Перший екран: портрет, фактура та великі кола ─────────
+ * Погоджено 29.11.2026. Нових кольорів немає: `--color-ink` у масці лише задає непрозорість.
+ */
+@theme static {
+  /* мʼякість: нижчий контраст і ледь помітне пом’якшення, очі лишаються чіткими */
+  --filter-portrait: grayscale(1) contrast(0.9) brightness(1) blur(0.5px);
+  --opacity-portrait: 0.8;
+  /* краї портрета розчиняються у фоні; другий шар робить плавнішим правий край */
+  --mask-portrait:
+    radial-gradient(ellipse 66% 50% at 50% 50%, var(--color-ink) 30%, transparent 95%),
+    linear-gradient(
+      to right,
+      var(--color-ink) 58%,
+      color-mix(in srgb, var(--color-ink) 55%, transparent) 80%,
+      transparent 99%
+    );
+
+  /* тонкі штрихи волосся: світлі (ink) та графітові (canvas) */
+  --opacity-strand: 0.36;
+  --opacity-strand-shadow: 0.44;
+
+  /* зерно фону; прозорість задає --opacity-grain */
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* діаметри кіл у пропорціях попередньої композиції (1440×1024) */
+  --spacing-orb-sm: max(18rem, min(29vw, 40svh));
+  --spacing-orb-lg: max(28rem, min(46vw, 66svh));
+  /* найменша висота композиції від `md`: нижче сторінка прокручується */
+  --spacing-screen-min: 40rem;
+}
+
+@utility portrait-light {
+  filter: var(--filter-portrait);
+  opacity: var(--opacity-portrait);
+  mask-image: var(--mask-portrait);
+  mask-composite: intersect;
+}
+
+@utility grain {
+  background-image: var(--texture-grain);
+  opacity: var(--opacity-grain);
+}
+
+/* напис знизу вгору: разом із `rotate-180` */
+@utility writing-vertical {
+  writing-mode: vertical-rl;
+}
+
 @layer base {
   html {
     color-scheme: dark;

@@ -1,0 +1,71 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as LanguageSwitcherStories from "./LanguageSwitcher.stories";
+
+<Meta of={LanguageSwitcherStories} />
+
+# LanguageSwitcher
+
+## Опис
+
+Перемикач мов сайту: три посилання FR · EN · UA в один рядок, без фону та панелі. Кожне веде на ту
+саму сторінку іншою мовою. Набраний Manrope (`text-switch`).
+
+## Параметри
+
+| Пропс | Значення | За замовчуванням | Призначення |
+| --- | --- | --- | --- |
+| `options` | список `{ code, label, name, href }` | обовʼязковий | Мови в порядку показу |
+| `activeCode` | `code` мови | обовʼязковий | Поточна мова |
+| `label` | текст | обовʼязковий | Назва перемикача для екранного диктора, перекладена |
+| `onSelect` | функція `(code)` | немає | Дія після вибору, наприклад запамʼятати мову |
+
+`className` і `style` недоступні: позицію задає батьківський елемент.
+
+## Варіанти і стани
+
+| Стан мови | Вигляд |
+| --- | --- |
+| default | текст `ink-muted`, без риски |
+| поточна | текст `ink`, риска `accent` під написом |
+| hover | `surface-hover`, текст `ink` |
+| focus (клавіатура) | контур `accent` із відступом |
+| pressed | `shadow-pressed` |
+
+## Доступність
+
+- Перемикач — список посилань у `nav` з перекладеною назвою.
+- Кожне посилання має `lang` і `hrefLang`; диктор чує напис і назву мови, наприклад «FR — Français».
+- Поточна мова має `aria-current` і позначена рискою, а не лише кольором.
+- Зона натискання не менша за `min-h-tap` × `min-w-tap`.
+- Якщо людина обмежила рух у системі, переходи вимикаються.
+
+## Токени
+
+Кольори: `ink`, `ink-muted`, `accent`, `surface-hover`.
+Текст: `text-switch`, `font-sans`. Радіус: `rounded-control`.
+Ефекти: `shadow-pressed`, `duration-quiet`, `ease-quiet`. Відступи: кроки 2.
+
+## Коли використовувати
+
+- На кожній сторінці сайту для вибору мови.
+
+## Коли не використовувати
+
+- Для переходів між розділами: це `Navigation`.
+- Для вибору, який не змінює адресу сторінки.
+
+## Як брати в код
+
+```tsx
+import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
+
+<LanguageSwitcher options={options} activeCode={locale} label={languageLabel} />
+```
+
+`onSelect` — функція, тому передати її можна лише з клієнтського компонента.
+
+## Приклад і перемикачі
+
+<Canvas of={LanguageSwitcherStories.Playground} />
+
+<Controls of={LanguageSwitcherStories.Playground} />

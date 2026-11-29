@@ -1,0 +1,108 @@
+import { Navigation } from "@/components/Navigation/Navigation";
+import { QuickContacts, type QuickContactId } from "@/components/QuickContacts/QuickContacts";
+import type { Dictionary } from "@/i18n/getDictionary";
+import type { Locale } from "@/i18n/locales";
+
+import { LocaleSwitcher } from "./LocaleSwitcher";
+import { Portrait } from "./Portrait";
+import { RichText } from "./RichText";
+
+const sections = ["work", "about", "contact"] as const;
+const contactIds: QuickContactId[] = ["email", "whatsapp"];
+
+/**
+ * Перший екран. До `md` — один вертикальний потік; від `md` — композиція попереднього сайту:
+ * портрет і PORTFOLIO ліворуч, привітання й меню праворуч, два великі кола, мови внизу.
+ * Розміри тексту беруться з токенів, полотно цілим не масштабується.
+ */
+export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary }) {
+  // Сторінок і секцій Works, About, Contact ще немає: пункти ведуть на якорі.
+  const navItems = sections.map((id) => ({ id, href: `#${id}`, label: text.nav[id] }));
+  // Контактних даних ще немає: вигаданих адрес не додаємо.
+  const contacts = (
+    <QuickContacts
+      label={text.aria.contacts}
+      items={contactIds.map((id) => ({ id, href: "#contact", ...text.contacts[id] }))}
+    />
+  );
+  const languages = <LocaleSwitcher locale={locale} label={text.aria.language} />;
+
+  return (
+    <main
+      aria-label={text.aria.section}
+      className="relative isolate flex min-h-svh flex-col gap-8 overflow-hidden px-gutter-sm pt-4 pb-8 md:block md:h-svh md:min-h-screen-min md:p-0"
+    >
+      <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10" />
+
+      {/* телефон: кнопка меню та мови вгорі; від md — стовпчик меню на тонкій лінії */}
+      <div className="relative z-20 flex items-start justify-between gap-4 md:absolute md:top-1/5 md:right-gutter-md md:bottom-1/6 md:block md:py-2 lg:right-gutter-lg">
+        <div
+          aria-hidden
+          className="absolute inset-y-0 left-4 hidden w-2 justify-center md:flex"
+        >
+          <div className="w-px bg-linear-to-b from-ink-muted via-line to-transparent" />
+        </div>
+        <Navigation items={navItems} label={text.aria.nav} menuLabel={text.nav.menu} />
+        <div className="md:hidden">{languages}</div>
+        <div className="relative hidden pt-6 pl-6 md:block">{contacts}</div>
+      </div>
+
+      <header className="relative z-10 flex flex-col items-end gap-2 text-right md:absolute md:top-gutter-md md:right-gutter-md md:left-5/12 lg:right-gutter-lg">
+        <h1 className="font-display text-display">{text.greeting}</h1>
+        <p className="font-sans text-body text-ink-muted lg:text-lead">{text.open}</p>
+      </header>
+
+      {/* портрет на світлішій площині та вертикальний напис */}
+      <div className="relative -mx-gutter-sm aspect-portrait-mobile md:absolute md:inset-y-0 md:left-0 md:mx-0 md:aspect-auto md:w-5/12">
+        <div
+          aria-hidden
+          className="absolute inset-0 hidden bg-linear-to-r from-transparent via-surface to-transparent md:block"
+        />
+        <Portrait />
+        <div
+          role="img"
+          aria-label={text.aria.portfolio}
+          className="writing-vertical absolute top-0 left-2 flex h-full w-fit rotate-180 items-center justify-between pt-6 pb-8 font-display text-hero md:left-4"
+        >
+          {Array.from(text.portfolio).map((letter, index) => (
+            // перші чотири літери (PORT) приглушені, як двотонний напис попереднього сайту
+            <span aria-hidden key={index} className={index < 4 ? "text-ink-muted" : "text-ink"}>
+              {letter}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* темне опукле коло зі спеціалізацією */}
+      <div className="relative -mt-8 flex aspect-square w-4/5 flex-col justify-center rounded-full border border-line bg-linear-to-br from-surface via-canvas to-canvas px-6 shadow-raised md:absolute md:bottom-0 md:left-1/2 md:mt-0 md:size-orb-lg md:-translate-x-1/2 md:translate-y-1/2 md:justify-start md:px-0 md:pt-section-md lg:left-3/8">
+        <div aria-hidden className="absolute inset-3 rounded-full shadow-pressed" />
+        <p className="relative flex flex-col self-center font-display">
+          <span className="text-lead lg:text-heading">
+            <RichText text={text.role.title} accentClassName="font-sans text-heading" />
+          </span>
+          <span className="text-lead lg:text-heading">
+            <RichText text={text.role.sub} />
+          </span>
+        </p>
+      </div>
+
+      {/* філософія: на телефоні з короткою лінією, від md — у заглибленому колі */}
+      <div className="flex flex-col gap-4 self-end md:absolute md:top-4/7 md:left-1/2 md:size-orb-sm md:-translate-x-1/2 md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border md:border-line md:bg-linear-to-br md:from-canvas md:via-surface md:to-surface md:shadow-raised lg:left-5/8">
+        <div aria-hidden className="absolute inset-0 hidden rounded-full shadow-pressed md:block" />
+        <div aria-hidden className="h-px w-section-sm bg-ink-muted md:hidden" />
+        <p className="relative flex flex-col gap-3">
+          <span className="font-sans text-body text-ink-muted lg:text-lead">
+            <RichText text={text.tagline.lead} accentAs="span" accentClassName="text-ink" />
+          </span>
+          <em className="font-display text-display">{text.tagline.accent}</em>
+        </p>
+      </div>
+
+      <div className="md:hidden">{contacts}</div>
+
+      <div className="hidden md:absolute md:right-gutter-md md:bottom-gutter-md md:block lg:right-gutter-lg lg:bottom-gutter-lg">
+        {languages}
+      </div>
+    </main>
+  );
+}

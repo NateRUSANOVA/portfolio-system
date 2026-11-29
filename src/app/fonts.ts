@@ -7,6 +7,8 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
  */
 const cormorant = Cormorant_Garamond({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  // курсив потрібен для фінального слова філософії
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
 });
