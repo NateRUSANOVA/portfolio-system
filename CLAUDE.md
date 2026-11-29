@@ -43,6 +43,7 @@ src/app/
   page.tsx             головна (поки тимчасова)
   globals.css          головний файл стилів і токени
   fonts.ts             шрифти (спільні для сайту та Storybook)
+src/assets/            зображення компонентів (лише дозволені до публікації); імпортуються в код
 src/components/        компоненти: тека на компонент (код, історія, docs)
 src/foundations/       сторінки Storybook про основи (Tokens.mdx)
 next.config.ts         налаштування Next.js і Tailwind
@@ -118,6 +119,7 @@ AGENTS.md              правила для агентів щодо цієї в
 | Назва | Файл | Призначення |
 | --- | --- | --- |
 | `Button` | `src/components/Button/Button.tsx` | кнопка дії: `primary` / `secondary`, `default` / `large`, доступний вимкнений стан із поясненням |
+| `WorkCard` | `src/components/WorkCard/WorkCard.tsx` | клікабельна картка роботи: обкладинка `aspect-cover`, назва, короткий опис; веде на сторінку роботи |
 
 ## Правила
 
