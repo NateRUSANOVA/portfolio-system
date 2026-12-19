@@ -9,5 +9,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  return <FirstScreen locale={lang} text={getDictionary(lang)} />;
+  const text = getDictionary(lang);
+
+  return (
+    <main>
+      <FirstScreen locale={lang} text={text} />
+    </main>
+  );
 }

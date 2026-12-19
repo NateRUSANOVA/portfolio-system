@@ -7,7 +7,16 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 import { Portrait } from "./Portrait";
 import { RichText } from "./RichText";
 
-const sections = ["work", "about", "contact"] as const;
+/**
+ * Пункти меню: кожен додається разом зі своєю секцією (docs/homepage.md, розділ 5).
+ * Поки секцій немає, меню не показується; «Роботи» (`work`) приховано, доки немає кейсів.
+ */
+const sections: ReadonlyArray<"expertise" | "about" | "contact"> = [];
+/**
+ * Швидкі контакти приховано, поки немає справжніх адрес: вони не мають вести на неіснуючий #contact.
+ * Увімкнути перед публікацією форми (docs/homepage.md, розділ 6.6).
+ */
+const showQuickContacts = false;
 const contactIds: QuickContactId[] = ["email", "whatsapp"];
 
 /**
@@ -16,35 +25,42 @@ const contactIds: QuickContactId[] = ["email", "whatsapp"];
  * Розміри тексту беруться з токенів, полотно цілим не масштабується.
  */
 export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary }) {
-  // Сторінок і секцій Works, About, Contact ще немає: пункти ведуть на якорі.
   const navItems = sections.map((id) => ({ id, href: `#${id}`, label: text.nav[id] }));
-  // Контактних даних ще немає: вигаданих адрес не додаємо.
-  const contacts = (
+  const hasNav = navItems.length > 0;
+  const contacts = showQuickContacts ? (
     <QuickContacts
       label={text.aria.contacts}
       items={contactIds.map((id) => ({ id, href: "#contact", ...text.contacts[id] }))}
     />
-  );
+  ) : null;
   const languages = <LocaleSwitcher locale={locale} label={text.aria.language} />;
 
   return (
-    <main
+    <section
+      id="top"
       aria-label={text.aria.section}
       className="relative isolate flex min-h-svh flex-col gap-8 overflow-hidden px-gutter-sm pt-4 pb-8 md:block md:h-svh md:min-h-screen-min md:p-0"
     >
       <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10" />
 
       {/* телефон: кнопка меню та мови вгорі; від md — стовпчик меню на тонкій лінії */}
-      <div className="relative z-20 flex items-start justify-between gap-4 md:absolute md:top-1/5 md:right-gutter-md md:bottom-1/6 md:block md:py-2 lg:right-gutter-lg">
-        <div
-          aria-hidden
-          className="absolute inset-y-0 left-4 hidden w-2 justify-center md:flex"
-        >
-          <div className="w-px bg-linear-to-b from-ink-muted via-line to-transparent" />
-        </div>
-        <Navigation items={navItems} label={text.aria.nav} menuLabel={text.nav.menu} />
+      <div
+        id="navigation"
+        className={`relative z-20 flex items-start justify-between gap-4 md:absolute md:top-1/5 md:right-gutter-md md:bottom-1/6 md:block md:py-2 lg:right-gutter-lg${hasNav ? "" : " max-md:justify-end md:hidden"}`}
+      >
+        {hasNav && (
+          <>
+            <div
+              aria-hidden
+              className="absolute inset-y-0 left-4 hidden w-2 justify-center md:flex"
+            >
+              <div className="w-px bg-linear-to-b from-ink-muted via-line to-transparent" />
+            </div>
+            <Navigation items={navItems} label={text.aria.nav} menuLabel={text.nav.menu} />
+          </>
+        )}
         <div className="md:hidden">{languages}</div>
-        <div className="relative hidden pt-6 pl-6 md:block">{contacts}</div>
+        {contacts && <div className="relative hidden pt-6 pl-6 md:block">{contacts}</div>}
       </div>
 
       <header className="relative z-10 flex flex-col items-end gap-2 text-right md:absolute md:top-gutter-md md:right-gutter-md md:left-5/12 lg:right-gutter-lg">
@@ -98,11 +114,11 @@ export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary
         </p>
       </div>
 
-      <div className="md:hidden">{contacts}</div>
+      {contacts && <div className="md:hidden">{contacts}</div>}
 
       <div className="hidden md:absolute md:right-gutter-md md:bottom-gutter-md md:block lg:right-gutter-lg lg:bottom-gutter-lg">
         {languages}
       </div>
-    </main>
+    </section>
   );
 }

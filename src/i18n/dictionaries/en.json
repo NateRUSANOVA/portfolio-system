@@ -23,9 +23,10 @@
   "portfolio": "PORTFOLIO",
   "nav": {
     "menu": "Menu",
+    "expertise": "My skills",
     "work": "Explore My Work",
     "about": "About me",
-    "contact": "Get in Touch"
+    "contact": "Contact"
   },
   "contacts": {
     "email": { "label": "Email", "title": "Write me an email" },
