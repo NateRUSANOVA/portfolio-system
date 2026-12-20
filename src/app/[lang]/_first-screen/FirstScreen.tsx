@@ -11,7 +11,7 @@ import { RichText } from "./RichText";
  * Пункти меню: кожен додається разом зі своєю секцією (docs/homepage.md, розділ 5).
  * Поки секцій немає, меню не показується; «Роботи» (`work`) приховано, доки немає кейсів.
  */
-const sections: ReadonlyArray<"expertise" | "about" | "contact"> = [];
+const sections: ReadonlyArray<"expertise" | "about" | "contact"> = ["expertise"];
 /**
  * Швидкі контакти приховано, поки немає справжніх адрес: вони не мають вести на неіснуючий #contact.
  * Увімкнути перед публікацією форми (docs/homepage.md, розділ 6.6).

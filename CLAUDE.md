@@ -105,7 +105,7 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 - **Типографіка** (`text-*` задає також рядок, трекінг і жирність): `hero`, `display`, `heading`, `lead`, `body`, `caption`; стилі компонентів `menu`, `button`, `switch`.
 - **Радіуси:** `rounded-control` (кнопки, поля), `rounded-card` (картки).
 - **Відступи компонентів:** 8, 12, 16, 24, 32 px — класи з числами 2, 3, 4, 6, 8.
-- **Макет:** `gutter-sm|md|lg` (поля сторінки), `section-sm|md|lg` (між великими секціями), `grid-sm|lg` (сітка), `--layout-columns-sm|md|lg`, `max-w-content`, `max-w-text`, `min-h-tap`, `min-w-tap` (зона натискання). Точки перелому: `md`, `lg`; для 1440 px — стандартний `xl:` від 1280 px (нового токена немає). `sm:` і `2xl:` не використовуємо.
+- **Макет:** `gutter-sm|md|lg` (поля сторінки), `section-sm|md|lg` (між великими секціями), `grid-sm|lg|xl` (сітка; `grid-xl` 48 px — проміжок колонок у редакційних сітках від `lg`), `--layout-columns-sm|md|lg`, `max-w-content`, `max-w-text`, `min-h-tap`, `min-w-tap` (зона натискання). Точки перелому: `md`, `lg`; для 1440 px — стандартний `xl:` від 1280 px (нового токена немає). `sm:` і `2xl:` не використовуємо.
 - **Пропорції:** `aspect-portrait-source`, `aspect-portrait`, `aspect-portrait-mobile`, `aspect-cover`.
 - **Ефекти й рух:** `shadow-raised`, `shadow-glow`, `shadow-pressed`, `blur-glass`, `--opacity-grain`, `duration-quiet`, `ease-quiet`.
 - **Перший екран:** `portrait-light` (`--filter-portrait`, `--opacity-portrait`, `--mask-portrait`), `grain` (`--texture-grain`), `writing-vertical`, `--opacity-strand`, `--opacity-strand-shadow` (штрихи волосся), `size-orb-sm|lg` (кола), `min-h-screen-min`.

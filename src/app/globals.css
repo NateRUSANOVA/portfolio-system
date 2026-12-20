@@ -127,6 +127,8 @@
   /* проміжок сітки: телефон / планшет і комп'ютер */
   --spacing-grid-sm: 1rem;
   --spacing-grid-lg: 1.5rem;
+  /* проміжок між колонками в редакційних сітках, комп'ютер */
+  --spacing-grid-xl: 3rem;
 
   --layout-columns-sm: 4;
   --layout-columns-md: 8;

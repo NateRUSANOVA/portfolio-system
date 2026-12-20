@@ -13,7 +13,7 @@
   "greeting": "Bonjour, je suis Nataliia",
   "open": "Ouverte aux postes à temps plein et aux projets freelance",
   "role": {
-    "title": "Designer **UX/UI**\u00a0&",
+    "title": "Designer **UX/UI** &",
     "sub": "communication visuelle"
   },
   "tagline": {
@@ -29,7 +29,30 @@
     "contact": "Contact"
   },
   "contacts": {
-    "email": { "label": "E-mail", "title": "M’écrire un e-mail" },
-    "whatsapp": { "label": "WhatsApp", "title": "M’écrire sur WhatsApp" }
+    "email": {
+      "label": "E-mail",
+      "title": "M’écrire un e-mail"
+    },
+    "whatsapp": {
+      "label": "WhatsApp",
+      "title": "M’écrire sur WhatsApp"
+    }
+  },
+  "expertise": {
+    "title": "Mes compétences",
+    "items": [
+      {
+        "title": "UX/UI Design",
+        "text": "Conception d’interfaces intuitives, centrées sur les besoins des utilisateurs, du parcours utilisateur au prototype interactif."
+      },
+      {
+        "title": "Communication visuelle",
+        "text": "Création de supports visuels, d’identités graphiques et de contenus numériques cohérents et adaptés à leur public."
+      },
+      {
+        "title": "Design & intelligence artificielle",
+        "text": "Exploration des outils d’intelligence artificielle pour enrichir le processus créatif, le prototypage et la conception numérique."
+      }
+    ]
   }
 }
