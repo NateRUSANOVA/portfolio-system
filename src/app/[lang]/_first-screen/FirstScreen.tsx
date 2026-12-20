@@ -3,7 +3,7 @@ import { QuickContacts, type QuickContactId } from "@/components/QuickContacts/Q
 import type { Dictionary } from "@/i18n/getDictionary";
 import type { Locale } from "@/i18n/locales";
 
-import { LocaleSwitcher } from "./LocaleSwitcher";
+import { LocaleSwitcher } from "../_shared/LocaleSwitcher";
 import { Portrait } from "./Portrait";
 import { RichText } from "./RichText";
 
