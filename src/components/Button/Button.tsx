@@ -10,13 +10,23 @@ type DisabledProps =
   | { disabled?: undefined; disabledReason?: undefined }
   | { disabled: boolean; disabledReason: string };
 
-export type ButtonProps = Omit<
-  ComponentProps<"button">,
-  "disabled" | "aria-disabled" | "className" | "style"
-> & {
+type CommonProps = {
   variant?: ButtonVariant;
   size?: ButtonSize;
-} & DisabledProps;
+};
+
+export type ButtonActionProps = Omit<
+  ComponentProps<"button">,
+  "disabled" | "aria-disabled" | "className" | "style"
+> &
+  CommonProps &
+  DisabledProps & { href?: undefined };
+
+/** Із `href` компонент стає посиланням: той самий вигляд, але це `a`, а не `button`. Вимкнути його не можна. */
+export type ButtonLinkProps = Omit<ComponentProps<"a">, "className" | "style" | "href"> &
+  CommonProps & { href: string; disabled?: undefined; disabledReason?: undefined };
+
+export type ButtonProps = ButtonActionProps | ButtonLinkProps;
 
 const base = [
   "inline-flex min-h-tap min-w-tap items-center justify-center rounded-control border",
@@ -57,20 +67,36 @@ function blockEvent(event: MouseEvent | KeyboardEvent) {
 }
 
 /**
- * Кнопка дизайн-системи. Вимкнена кнопка лишається у фокусі (`aria-disabled`),
+ * Кнопка дизайн-системи (з `href` — посилання з тим самим виглядом). Вимкнена кнопка лишається у фокусі (`aria-disabled`),
  * пояснює причину під собою та не виконує жодної дії.
  */
-export function Button({
-  variant = "primary",
-  size = "default",
-  disabled = false,
-  disabledReason,
-  type = "button",
-  "aria-describedby": describedBy,
-  children,
-  ...props
-}: ButtonProps) {
+export function Button(allProps: ButtonProps) {
   const reasonId = useId();
+
+  if (allProps.href !== undefined) {
+    const { variant = "primary", size = "default", disabled, disabledReason, children, ...link } =
+      allProps;
+    void disabled;
+    void disabledReason;
+    return (
+      <a {...link} className={`${base} ${sizes[size]} ${enabledVariants[variant]}`}>
+        {children}
+      </a>
+    );
+  }
+
+  const {
+    variant = "primary",
+    size = "default",
+    disabled = false,
+    disabledReason,
+    type = "button",
+    "aria-describedby": describedBy,
+    children,
+    href,
+    ...props
+  } = allProps;
+  void href;
 
   // Замінюють обробники, передані ззовні, поки кнопка вимкнена.
   const blockedHandlers: Partial<ComponentProps<"button">> = {
