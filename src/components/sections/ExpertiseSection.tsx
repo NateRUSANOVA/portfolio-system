@@ -16,7 +16,7 @@ export function ExpertiseSection({ text }: { text: Dictionary["expertise"] }) {
           <li key={item.title} className="flex flex-col gap-4 border-t border-line/50 pt-6 lg:row-span-3 lg:grid lg:grid-rows-subgrid">
             {/* від lg рядки li спільні (subgrid): описи починаються на одній висоті.
                 номер декоративний: порядок уже передає нумерований список */}
-            <span aria-hidden className="font-sans text-heading font-light text-ink-muted lg:text-display">
+            <span aria-hidden className="font-sans text-heading font-light text-ink-muted/60 lg:text-display">
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3 className="font-display text-heading">{item.title}</h3>

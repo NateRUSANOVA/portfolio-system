@@ -55,6 +55,18 @@
   --text-display--letter-spacing: 0em;
   --text-display--font-weight: 500;
 
+  /* 34 → 48 px: слово-акцент філософії («simplicité»), менше за display */
+  --text-emphasis: clamp(2.125rem, 1.8rem + 1.3vw, 3rem);
+  --text-emphasis--line-height: 1.15;
+  --text-emphasis--letter-spacing: 0em;
+  --text-emphasis--font-weight: 500;
+
+  /* 22 → 40 px: фраза спеціалізації у великому колі першого екрана */
+  --text-statement: clamp(1.375rem, 0.979rem + 1.69vw, 2.5rem);
+  --text-statement--line-height: 1.2;
+  --text-statement--letter-spacing: 0em;
+  --text-statement--font-weight: 500;
+
   /* 28 → 32 px */
   --text-heading: clamp(1.75rem, 1.6404rem + 0.4494vw, 2rem);
   --text-heading--line-height: 1.2;
@@ -181,7 +193,7 @@
  */
 @theme static {
   /* мʼякість: нижчий контраст і ледь помітне пом’якшення, очі лишаються чіткими */
-  --filter-portrait: grayscale(1) contrast(0.9) brightness(1) blur(0.5px);
+  --filter-portrait: grayscale(1) contrast(0.8) brightness(0.7) blur(0.5px);
   --opacity-portrait: 0.8;
   /* краї портрета розчиняються у фоні; другий шар робить плавнішим правий край */
   --mask-portrait:
@@ -201,7 +213,7 @@
   --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* діаметри кіл у пропорціях попередньої композиції (1440×1024) */
-  --spacing-orb-sm: max(18rem, min(29vw, 40svh));
+  --spacing-orb-sm: max(17.5rem, min(27vw, 37svh));
   --spacing-orb-lg: max(28rem, min(46vw, 66svh));
   /* найменша висота композиції від `md`: нижче сторінка прокручується */
   --spacing-screen-min: 40rem;

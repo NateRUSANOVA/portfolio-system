@@ -18,6 +18,8 @@ export function Portrait() {
         className="object-cover"
       />
       <HairStrands />
+      {/* графітова вуаль: портрет читається як атмосферний силует */}
+      <div aria-hidden className="absolute inset-0 bg-linear-to-b from-canvas/40 via-transparent to-canvas/60" />
     </div>
   );
 }

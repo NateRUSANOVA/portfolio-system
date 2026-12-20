@@ -82,7 +82,7 @@ export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary
         >
           {Array.from(text.portfolio).map((letter, index) => (
             // перші чотири літери (PORT) приглушені, як двотонний напис попереднього сайту
-            <span aria-hidden key={index} className={index < 4 ? "text-ink-muted" : "text-ink"}>
+            <span aria-hidden key={index} className={index < 4 ? "text-ink-muted/60" : "text-ink"}>
               {letter}
             </span>
           ))}
@@ -90,27 +90,27 @@ export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary
       </div>
 
       {/* темне опукле коло зі спеціалізацією */}
-      <div className="relative -mt-8 flex aspect-square w-4/5 flex-col justify-center rounded-full border border-line bg-linear-to-br from-surface via-canvas to-canvas px-6 shadow-raised md:absolute md:bottom-0 md:left-1/2 md:mt-0 md:size-orb-lg md:-translate-x-1/2 md:translate-y-1/2 md:justify-start md:px-0 md:pt-section-md lg:left-3/8">
+      <div className="relative -mt-8 flex aspect-square w-4/5 flex-col justify-center rounded-full border border-line bg-linear-to-br from-surface via-canvas to-canvas px-6 shadow-raised md:absolute md:bottom-0 md:left-1/2 md:mt-0 md:size-orb-lg md:-translate-x-1/2 md:translate-y-1/2 md:justify-start md:px-0 lg:left-3/8">
         <div aria-hidden className="absolute inset-3 rounded-full shadow-pressed" />
-        <p className="relative flex flex-col self-center font-display">
-          <span className="text-lead lg:text-heading">
-            <RichText text={text.role.title} accentClassName="font-sans text-heading" />
+        <p className="relative flex flex-col self-center font-display md:absolute md:bottom-1/2 md:mb-4 md:left-1/2 md:w-max md:-translate-x-1/2 md:self-auto">
+          <span className="text-statement">
+            <RichText text={text.role.title} accentClassName="font-bold" />
           </span>
-          <span className="text-lead lg:text-heading">
+          <span className="text-statement">
             <RichText text={text.role.sub} />
           </span>
         </p>
       </div>
 
       {/* філософія: на телефоні з короткою лінією, від md — у заглибленому колі */}
-      <div className="flex flex-col gap-4 self-end md:absolute md:top-4/7 md:left-1/2 md:size-orb-sm md:-translate-x-1/2 md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border md:border-line md:bg-linear-to-br md:from-canvas md:via-surface md:to-surface md:shadow-raised lg:left-5/8">
+      <div className="flex flex-col gap-4 self-end md:absolute md:top-4/7 md:left-1/2 md:size-orb-sm md:-translate-x-1/2 md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:border md:border-line md:bg-linear-to-br md:from-canvas md:via-surface md:to-surface md:shadow-raised lg:left-7/12">
         <div aria-hidden className="absolute inset-0 hidden rounded-full shadow-pressed md:block" />
         <div aria-hidden className="h-px w-section-sm bg-ink-muted md:hidden" />
         <p className="relative flex flex-col gap-3">
-          <span className="font-sans text-body text-ink-muted lg:text-lead">
-            <RichText text={text.tagline.lead} accentAs="span" accentClassName="text-ink" />
+          <span className="font-display text-heading">
+            <RichText text={text.tagline.lead} accentAs="span" />
           </span>
-          <em className="font-display text-display">{text.tagline.accent}</em>
+          <em className="font-display text-emphasis">{text.tagline.accent}</em>
         </p>
       </div>
 
