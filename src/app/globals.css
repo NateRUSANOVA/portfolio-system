@@ -183,6 +183,32 @@
   --blur-glass: 16px;
   --opacity-grain: 0.03;
 
+  /*
+   * Секція About, погоджено 20.12.2026. Нових кольорів немає: лише ink і чорна тінь із прозорістю.
+   * Заголовок: світла грань зверху-ліворуч, «товщина» літер і м'яка багатошарова падаюча тінь.
+   */
+  --text-shadow-relief:
+    -2px -2px 1px color-mix(in srgb, var(--color-ink) 45%, transparent),
+    -1px -1px 0 color-mix(in srgb, var(--color-ink) 30%, transparent),
+    1px 1px 0 rgb(0 0 0 / 0.6),
+    2px 2px 0 rgb(0 0 0 / 0.58),
+    3px 3px 0 rgb(0 0 0 / 0.56),
+    4px 4px 0 rgb(0 0 0 / 0.54),
+    5px 5px 0 rgb(0 0 0 / 0.5),
+    6px 6px 0 rgb(0 0 0 / 0.46),
+    7px 7px 1px rgb(0 0 0 / 0.42),
+    8px 10px 14px rgb(0 0 0 / 0.3),
+    14px 18px 32px rgb(0 0 0 / 0.28);
+  /* велика матова поверхня: світла верхня грань, м’яке заглиблення знизу, падаюча тінь */
+  --shadow-slab:
+    0 2px 4px rgb(0 0 0 / 0.5),
+    0 24px 48px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 color-mix(in srgb, var(--color-ink) 9%, transparent),
+    inset 0 20px 40px color-mix(in srgb, var(--color-ink) 3%, transparent),
+    inset 0 -24px 48px rgb(0 0 0 / 0.4);
+  --radius-slab: 3rem;
+  --spacing-slab: clamp(2rem, 1rem + 3.5vw, 4rem);
+
   --transition-duration-quiet: 200ms;
   --ease-quiet: ease;
 }

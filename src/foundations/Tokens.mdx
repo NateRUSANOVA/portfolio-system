@@ -164,6 +164,7 @@ import { Meta, ColorPalette, ColorItem, Typeset, Unstyled } from "@storybook/add
     <div className="flex aspect-square items-center justify-center rounded-control border border-ink-muted bg-surface">rounded-control</div>
     <div className="flex aspect-square items-center justify-center rounded-card border border-ink-muted bg-surface">rounded-card</div>
     <div className="flex aspect-square items-center justify-center rounded-full border border-ink-muted bg-surface">коло (форма)</div>
+    <div className="flex aspect-square items-center justify-center rounded-slab border border-ink-muted bg-surface text-center">rounded-slab (48 px, плита тексту в About)</div>
   </div>
 </Unstyled>
 
@@ -192,6 +193,22 @@ import { Meta, ColorPalette, ColorItem, Typeset, Unstyled } from "@storybook/add
   </div>
   <div className="rounded-card bg-accent p-8 font-sans text-caption text-ink">
     <div className="rounded-control bg-glass p-6 backdrop-blur-glass">bg-glass + backdrop-blur-glass — прозора поверхня</div>
+  </div>
+</Unstyled>
+
+### Рельєф і плита (секція About, погоджено 20.12.2026)
+
+| Токен | Призначення |
+| --- | --- |
+| `--text-shadow-relief` (`text-shadow-relief`) | скульптурний рельєф заголовка: світла грань зверху-ліворуч, «товщина» літер, м’яка багатошарова падаюча тінь |
+| `--shadow-slab` (`shadow-slab`) | велика матова плита: падаюча тінь, світла верхня грань, м’яке заглиблення знизу |
+| `--radius-slab` (`rounded-slab`) | 48 px, сильно закруглена плита |
+| `--spacing-slab` (`p-slab`) | внутрішній відступ плити, 32 → 64 px |
+
+<Unstyled>
+  <div className="flex flex-col gap-8 rounded-card border border-line bg-canvas p-8 font-sans text-caption text-ink">
+    <span className="font-display text-display text-shadow-relief text-ink-muted">À propos de moi</span>
+    <div className="rounded-slab bg-linear-to-br from-surface via-surface to-canvas p-slab shadow-slab">rounded-slab + shadow-slab + p-slab</div>
   </div>
 </Unstyled>
 

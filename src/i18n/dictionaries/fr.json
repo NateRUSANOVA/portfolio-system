@@ -54,5 +54,13 @@
         "text": "Exploration des outils d’intelligence artificielle pour enrichir le processus créatif, le prototypage et la conception numérique."
       }
     ]
+  },
+  "about": {
+    "title": "À propos de moi",
+    "paragraphs": [
+      "Mon parcours relie la psychologie, la communication et la création. Après quinze années dans l’événementiel, puis une expérience dans la médiation en Suisse, j’ai choisi de me consacrer au design numérique.",
+      "Formée au UX/UI Design, je développe aujourd’hui mes compétences en UX/UI Engineering et en intelligence artificielle. J’aborde le design avec une attention particulière aux besoins humains, à la clarté et à l’esthétique.",
+      "Mon expérience dans le secteur industriel m’a également permis de développer une approche rigoureuse, une attention particulière aux détails et une sensibilité à l’optimisation des processus et au contrôle qualité."
+    ]
   }
 }

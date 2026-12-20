@@ -103,11 +103,11 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 - **Похідні (лише для станів та ефектів):** `accent-hover`, `accent-pressed`, `surface-hover`, `glass`.
 - **Шрифти:** `font-display` (Cormorant Garamond, художні заголовки; курсив — фінальне слово філософії), `font-sans` (Manrope: текст, меню, компоненти).
 - **Типографіка** (`text-*` задає також рядок, трекінг і жирність): `hero`, `display`, `emphasis` (34→48 px, слово-акцент філософії), `statement` (22→40 px, фраза спеціалізації), `heading`, `lead`, `body`, `caption`; стилі компонентів `menu`, `button`, `switch`.
-- **Радіуси:** `rounded-control` (кнопки, поля), `rounded-card` (картки).
-- **Відступи компонентів:** 8, 12, 16, 24, 32 px — класи з числами 2, 3, 4, 6, 8.
+- **Радіуси:** `rounded-control` (кнопки, поля), `rounded-card` (картки), `rounded-slab` (48 px, велика плита тексту в About).
+- **Відступи компонентів:** 8, 12, 16, 24, 32 px — класи з числами 2, 3, 4, 6, 8; `p-slab` (32→64 px) — внутрішній відступ великої плити.
 - **Макет:** `gutter-sm|md|lg` (поля сторінки), `section-sm|md|lg` (між великими секціями), `grid-sm|lg|xl` (сітка; `grid-xl` 48 px — проміжок колонок у редакційних сітках від `lg`), `--layout-columns-sm|md|lg`, `max-w-content`, `max-w-text`, `min-h-tap`, `min-w-tap` (зона натискання). Точки перелому: `md`, `lg`; для 1440 px — стандартний `xl:` від 1280 px (нового токена немає). `sm:` і `2xl:` не використовуємо.
 - **Пропорції:** `aspect-portrait-source`, `aspect-portrait`, `aspect-portrait-mobile`, `aspect-cover`.
-- **Ефекти й рух:** `shadow-raised`, `shadow-glow`, `shadow-pressed`, `blur-glass`, `--opacity-grain`, `duration-quiet`, `ease-quiet`.
+- **Ефекти й рух:** `shadow-raised`, `shadow-glow`, `shadow-pressed`, `shadow-slab` (велика матова плита), `text-shadow-relief` (рельєф заголовка About), `blur-glass`, `--opacity-grain`, `duration-quiet`, `ease-quiet`.
 - **Перший екран:** `portrait-light` (`--filter-portrait`, `--opacity-portrait`, `--mask-portrait`), `grain` (`--texture-grain`), `writing-vertical`, `--opacity-strand`, `--opacity-strand-shadow` (штрихи волосся), `size-orb-sm|lg` (кола), `min-h-screen-min`.
 
 ## Компоненти
@@ -147,6 +147,8 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 - У опублікованих проміжних версіях немає неробочих якорів: пункт меню додається разом із секцією; «Роботи» приховано, доки немає кейсів.
 - Затверджені тексти секцій не змінюємо й нових не вигадуємо. Назви роботодавця, центру й компаній не публікуємо.
 - Форма: honeypot і перевірка на сервері вже на етапі заглушки; відправлення лише після підключення Resend. Ключ Resend вносить Nataliia сама; файли `.env*` не відкриваємо.
+
+**About (погоджено 20.12.2026, Tactile / Sculptural).** Заголовок із `text-shadow-relief`, плита `rounded-slab shadow-slab p-slab` із двома заднішими шарами та зерном, перехід `SectionTransition` із трьох кіл. Майбутня ітерація (виразніша опукла типографіка, помітніші шари, єдиний рельєф для всіх заголовків) — `docs/homepage.md`, розділ 14.
 
 ## Правила
 

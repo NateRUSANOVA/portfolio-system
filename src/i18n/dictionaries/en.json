@@ -54,5 +54,13 @@
         "text": "Exploring AI tools to enhance creative workflows, prototyping and digital design."
       }
     ]
+  },
+  "about": {
+    "title": "About me",
+    "paragraphs": [
+      "My professional journey brings together psychology, communication and creativity. After fifteen years in event management, followed by experience in mediation in Switzerland, I chose to pursue digital design.",
+      "With training in UX/UI Design, I am currently developing my skills in UX/UI Engineering and artificial intelligence. My approach to design focuses on human needs, clarity and aesthetics.",
+      "My experience in the industrial sector also helped me develop a rigorous approach, strong attention to detail and an understanding of process optimisation and quality control."
+    ]
   }
 }
