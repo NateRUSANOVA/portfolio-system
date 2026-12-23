@@ -64,6 +64,32 @@
     ]
   },
   "cta": "Get in Touch",
+  "contact": {
+    "title": "Contact",
+    "responseTime": "I will reply within two working days.",
+    "required": "All fields are required.",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
+    },
+    "hint": "Maximum 1,000 characters.",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "errorsTitle": "Correct the following errors:",
+    "errorPrefix": "Error:",
+    "errors": {
+      "nameEmpty": "Enter your name.",
+      "emailEmpty": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address, for example name@example.com.",
+      "messageEmpty": "Write your message.",
+      "messageTooLong": "Your message is longer than 1,000 characters. Shorten it."
+    },
+    "success": "Thank you! Your message has been sent. I will reply within two working days.",
+    "failure": "Your message could not be sent. Try again in a moment or contact me by email.",
+    "stub": "Test version: your details were checked, but the message has not been sent.",
+    "honeypot": "Do not fill in this field"
+  },
   "footer": {
     "name": "Nataliia Rusanova",
     "language": "Site language",

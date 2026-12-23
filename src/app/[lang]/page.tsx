@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale } from "@/i18n/locales";
 
 import { AboutSection } from "@/components/sections/AboutSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 import { SectionTransition } from "@/components/sections/SectionTransition";
 import { Footer } from "@/components/sections/Footer";
 import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
@@ -27,6 +28,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <SectionTransition />
         <PageSection joined>
           <AboutSection text={text.about} />
+        </PageSection>
+        <PageSection joined>
+          <ContactSection text={text} />
         </PageSection>
       </main>
       <div className="px-gutter-sm pb-gutter-sm md:px-gutter-md md:pb-gutter-md lg:px-gutter-lg lg:pb-gutter-lg">

@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
+import { getDictionary } from "@/i18n/getDictionary";
+import type { Locale } from "@/i18n/locales";
+
 import { Input } from "../Input/Input";
 import { Textarea } from "../Textarea/Textarea";
-import { demoTexts, localeArgType, type DemoLocale } from "./demoTexts";
+import { localeArgType } from "./storyLocale";
 import { Field } from "./Field";
 
 type Args = {
@@ -11,7 +14,7 @@ type Args = {
   error: boolean;
   disabled: boolean;
   value: string;
-  locale: DemoLocale;
+  locale: Locale;
 };
 
 const meta = {
@@ -33,16 +36,16 @@ const meta = {
     locale: "fr",
   },
   render: ({ control, hint, error, disabled, value, locale }) => {
-    const text = demoTexts[locale];
+    const text = getDictionary(locale).contact;
     const multiline = control === "textarea";
     const Control = multiline ? Textarea : Input;
 
     return (
       <div lang={locale} className="max-w-text">
         <Field
-          label={multiline ? text.message : text.name}
+          label={multiline ? text.fields.message : text.fields.name}
           hint={hint ? text.hint : undefined}
-          error={error ? (multiline ? text.messageError : text.nameError) : undefined}
+          error={error ? (multiline ? text.errors.messageEmpty : text.errors.nameEmpty) : undefined}
           errorPrefix={text.errorPrefix}
         >
           <Control key={`${control}-${value}`} defaultValue={value} disabled={disabled} />

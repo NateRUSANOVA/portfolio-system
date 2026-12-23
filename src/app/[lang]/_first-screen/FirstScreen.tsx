@@ -12,18 +12,12 @@ import { RichText } from "./RichText";
  * Пункти меню: кожен додається разом зі своєю секцією (docs/homepage.md, розділ 5).
  * Поки секцій немає, меню не показується; «Роботи» (`work`) приховано, доки немає кейсів.
  */
-const sections: ReadonlyArray<"expertise" | "about" | "contact"> = ["expertise", "about"];
+const sections: ReadonlyArray<"expertise" | "about" | "contact"> = ["expertise", "about", "contact"];
 /**
  * Швидкі контакти приховано, поки немає справжніх адрес: вони не мають вести на неіснуючий #contact.
  * Увімкнути перед публікацією форми (docs/homepage.md, розділ 6.6).
  */
 const showQuickContacts = false;
-/**
- * CTA веде на #contact, якого ще немає (секція Contact — сесії 8 і 10). Поки його немає,
- * кнопка видима лише в локальній розробці й не потрапляє в опубліковану збірку.
- * Перед публікацією форми замінити на `true` (docs/homepage.md, розділ 4.2).
- */
-const showCta = process.env.NODE_ENV === "development";
 const contactIds: QuickContactId[] = ["email", "whatsapp"];
 
 /**
@@ -39,9 +33,6 @@ export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary
       label={text.aria.contacts}
       items={contactIds.map((id) => ({ id, href: "#contact", ...text.contacts[id] }))}
     />
-  ) : null;
-  const cta = showCta ? (
-    <IceGlassCta href="#contact">{text.cta}</IceGlassCta>
   ) : null;
   const languages = <LocaleSwitcher locale={locale} label={text.aria.language} />;
 
@@ -76,7 +67,9 @@ export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary
       <header className="relative z-10 flex flex-col items-end gap-2 text-right md:absolute md:top-gutter-md md:right-gutter-md md:left-5/12 lg:right-gutter-lg">
         <h1 className="font-display text-display">{text.greeting}</h1>
         <p className="font-sans text-body text-ink-muted lg:text-lead">{text.open}</p>
-        {cta && <div className="mt-4 md:mt-6">{cta}</div>}
+        <div className="mt-4 md:mt-6">
+          <IceGlassCta href="#contact">{text.cta}</IceGlassCta>
+        </div>
       </header>
 
       {/* портрет на світлішій площині та вертикальний напис */}

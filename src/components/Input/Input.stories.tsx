@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
-import { demoTexts, localeArgType, type DemoLocale } from "../Field/demoTexts";
+import { getDictionary } from "@/i18n/getDictionary";
+import type { Locale } from "@/i18n/locales";
+
+import { localeArgType } from "../Field/storyLocale";
 import { Field } from "../Field/Field";
 import { Input } from "./Input";
 
@@ -8,7 +11,7 @@ type Args = {
   error: boolean;
   disabled: boolean;
   value: string;
-  locale: DemoLocale;
+  locale: Locale;
 };
 
 const meta = {
@@ -26,11 +29,11 @@ const meta = {
     locale: "fr",
   },
   render: ({ error, disabled, value, locale }) => {
-    const text = demoTexts[locale];
+    const text = getDictionary(locale).contact;
 
     return (
       <div lang={locale} className="max-w-text">
-        <Field label={text.name} error={error ? text.nameError : undefined} errorPrefix={text.errorPrefix}>
+        <Field label={text.fields.name} error={error ? text.errors.nameEmpty : undefined} errorPrefix={text.errorPrefix}>
           {/* key: щоб зміна value в Controls перемальовувала поле */}
           <Input key={value} name="name" autoComplete="name" defaultValue={value} disabled={disabled} />
         </Field>
