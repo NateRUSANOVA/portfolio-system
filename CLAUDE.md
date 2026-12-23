@@ -108,7 +108,7 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 - **Макет:** `gutter-sm|md|lg` (поля сторінки), `section-sm|md|lg` (між великими секціями), `grid-sm|lg|xl` (сітка; `grid-xl` 48 px — проміжок колонок у редакційних сітках від `lg`), `--layout-columns-sm|md|lg`, `max-w-content`, `max-w-text`, `min-h-tap`, `min-w-tap` (зона натискання). Точки перелому: `md`, `lg`; для 1440 px — стандартний `xl:` від 1280 px (нового токена немає). `sm:` і `2xl:` не використовуємо.
 - **Пропорції:** `aspect-portrait-source`, `aspect-portrait`, `aspect-portrait-mobile`, `aspect-cover`.
 - **Ефекти й рух:** `shadow-raised`, `shadow-glow`, `shadow-pressed`, `shadow-slab` (велика матова плита), `text-shadow-relief` (рельєф заголовка About), `blur-glass`, `--opacity-grain`, `duration-quiet`, `ease-quiet`.
-- **Перший екран:** `portrait-light` (`--filter-portrait`, `--opacity-portrait`, `--mask-portrait`), `grain` (`--texture-grain`), `writing-vertical`, `--opacity-strand`, `--opacity-strand-shadow` (штрихи волосся), `size-orb-sm|lg` (кола), `min-h-screen-min`.
+- **Перший екран:** `portrait-light` (`--filter-portrait`, `--opacity-portrait`, `--mask-portrait`), `grain` (`--texture-grain`), `writing-vertical`, `light-at-15-0|90-110|30-10|70-90|top-left` (напрямок декоративного світла; кольори — `from-*`, `via-*`, `to-*`), `--opacity-strand`, `--opacity-strand-shadow` (штрихи волосся), `size-orb-sm|lg` (кола), `min-h-screen-min`.
 
 ## Компоненти
 
@@ -117,6 +117,8 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 | Назва | Призначення |
 | --- | --- |
 | `Button` | кнопка дії: `primary` / `secondary`, `default` / `large`, доступний вимкнений стан із поясненням; з `href` — посилання з тим самим виглядом |
+| `Field` | обгортка поля форми: підпис, підказка, помилка зі значком; звʼязує їх із полем |
+| `Input`, `Textarea` | поля форми: hover, focus-visible, disabled, error |
 | `WorkCard` | клікабельна картка роботи: обкладинка `aspect-cover`, назва, короткий опис |
 | `Navigation` | меню: стовпчик пунктів з активним пунктом; до `md` — кнопка й меню поверх контенту (закривається Escape). Позицію задає батьківський елемент |
 | `LanguageSwitcher` | FR / EN / UA: посилання на ту саму сторінку іншою мовою; поточна мова позначена рискою |

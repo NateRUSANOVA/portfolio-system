@@ -37,7 +37,7 @@ export function AboutSection({ text }: { text: Dictionary["about"] }) {
           <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10" />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 bg-radial-[ellipse_at_top_left] from-ink/5 to-transparent"
+            className="pointer-events-none absolute inset-0 -z-10 light-at-top-left from-ink/5 to-transparent"
           />
           <div className="flex max-w-text flex-col gap-6">
             {/* перший абзац — виразніший вступ, решта — спокійний текст */}

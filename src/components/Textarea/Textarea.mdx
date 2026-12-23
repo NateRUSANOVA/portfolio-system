@@ -1,0 +1,60 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TextareaStories from "./Textarea.stories";
+
+<Meta of={TextareaStories} />
+
+# Textarea
+
+## Опис
+
+Багаторядкове поле дизайн-системи: повідомлення.
+
+## Параметри
+
+Усі атрибути HTML `textarea`, крім `className` і `style`. `rows` за замовчуванням — 5; висоту можна тягнути мишею.
+
+## Варіанти і стани
+
+| Стан | Вигляд |
+| --- | --- |
+| default | `surface`, межа `ink-muted`, текст `ink` |
+| hover | `surface-hover`, межа `ink` |
+| focus-visible | контур `accent` із відступом |
+| error | товща межа `danger`; текст помилки зі значком показує `Field` |
+| disabled | без заливки, пунктирна межа `ink-muted`, текст `ink-muted`; поле пропускається клавішею Tab і не надсилається з формою |
+
+## Доступність
+
+- Завжди всередині `Field` (або з власним `label`): placeholder не замінює підпис.
+- `Field` сам дає `id`, `aria-describedby` і `aria-invalid`; передане ззовні `aria-describedby` зберігається.
+- Висота не менша за зону натискання (`min-h-tap`), рух вимикається з `prefers-reduced-motion`.
+
+## Токени
+
+Кольори: `surface`, `surface-hover`, `ink`, `ink-muted`, `accent`, `danger`.
+Текст: `text-body`, `font-sans`. Радіус: `rounded-control`. Рух: `duration-quiet`, `ease-quiet`. Відступи: кроки 3 і 4.
+
+## Коли використовувати
+
+- Для тексту в кілька рядків.
+
+## Коли не використовувати
+
+- Для одного короткого значення: є `Input`.
+- Обмеження довжини через `maxLength` не ставте, якщо форма має показати помилку про перевищення: браузер мовчки обріже текст.
+
+## Як брати в код
+
+```tsx
+<Field label={label} hint={hint} error={error} errorPrefix={errorPrefix}>
+  <Textarea name="message" />
+</Field>
+```
+
+## Приклад і перемикачі
+
+Наведіть мишу й пройдіть клавішею Tab, щоб побачити hover і focus.
+
+<Canvas of={TextareaStories.Playground} />
+
+<Controls of={TextareaStories.Playground} />

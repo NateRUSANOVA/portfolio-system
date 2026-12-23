@@ -1,0 +1,64 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as FieldStories from "./Field.stories";
+
+<Meta of={FieldStories} />
+
+# Field
+
+## Опис
+
+Обгортка поля форми: підпис, саме поле (`Input` або `Textarea`), підказка або помилка.
+
+## Параметри
+
+| Пропс | Значення | Призначення |
+| --- | --- | --- |
+| `label` | текст, обов’язковий | Підпис, уже перекладений |
+| `children` | `Input` або `Textarea` | Рівно одне поле |
+| `hint` | текст | Підказка під полем |
+| `error` | текст | Помилка; поки вона є, підказка прихована |
+| `errorPrefix` | текст, обов’язковий з `error` | «Помилка:» для екранного диктора |
+| `id` | рядок | `id` поля, якщо на нього веде посилання; інакше створюється сам |
+
+## Варіанти і стани
+
+Без помилки (з підказкою чи без) і з помилкою. Стани самого поля описані в `Input` і `Textarea`.
+
+## Доступність
+
+- Підпис пов’язаний із полем через `label for`.
+- Підказка або помилка пов’язані з полем через `aria-describedby`; при помилці поле має `aria-invalid`.
+- Помилка — це текст, значок і приставка для диктора, а не лише червоний колір.
+- Зведення помилок і перехід фокуса на нього — завдання форми, не поля. Для посилань зі зведення передайте `id`.
+
+## Токени
+
+Кольори: `ink`, `ink-muted`, `danger`. Текст: `text-body`, `text-caption`, `font-sans`. Відступи: крок 2.
+
+## Коли використовувати
+
+- Для кожного поля форми.
+
+## Коли не використовувати
+
+- Для кількох полів одразу.
+- Для прихованого поля-пастки (honeypot): його не видно людям.
+
+## Як брати в код
+
+```tsx
+import { Field } from "@/components/Field/Field";
+import { Input } from "@/components/Input/Input";
+
+<Field id="email" label={label} error={error} errorPrefix={errorPrefix}>
+  <Input name="email" type="email" autoComplete="email" />
+</Field>
+```
+
+## Приклад і перемикачі
+
+Наведіть мишу й пройдіть клавішею Tab, щоб побачити hover і focus.
+
+<Canvas of={FieldStories.Playground} />
+
+<Controls of={FieldStories.Playground} />

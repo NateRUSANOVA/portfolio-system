@@ -258,6 +258,32 @@
 }
 
 /* напис знизу вгору: разом із `rotate-180` */
+/*
+ * ───────── Напрямки декоративного світла (радіальні градієнти) ─────────
+ * Задають лише звідки падає світло; кольори — класами `from-*`, `via-*`, `to-*`.
+ * Назва — позиція центру по горизонталі й вертикалі. Замінюють значення в квадратних дужках.
+ */
+@utility light-at-15-0 {
+  --tw-gradient-position: ellipse at 15% 0%;
+  background-image: radial-gradient(var(--tw-gradient-stops));
+}
+@utility light-at-90-110 {
+  --tw-gradient-position: ellipse at 90% 110%;
+  background-image: radial-gradient(var(--tw-gradient-stops));
+}
+@utility light-at-30-10 {
+  --tw-gradient-position: ellipse at 30% 10%;
+  background-image: radial-gradient(var(--tw-gradient-stops));
+}
+@utility light-at-70-90 {
+  --tw-gradient-position: ellipse at 70% 90%;
+  background-image: radial-gradient(var(--tw-gradient-stops));
+}
+@utility light-at-top-left {
+  --tw-gradient-position: ellipse at top left;
+  background-image: radial-gradient(var(--tw-gradient-stops));
+}
+
 @utility writing-vertical {
   writing-mode: vertical-rl;
 }

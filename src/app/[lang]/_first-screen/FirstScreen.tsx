@@ -102,7 +102,7 @@ export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary
 
       {/* темне опукле коло зі спеціалізацією */}
       <div className="relative -mt-8 flex aspect-square w-4/5 flex-col justify-center rounded-full bg-linear-to-br from-surface via-canvas to-canvas px-6 shadow-slab md:absolute md:bottom-0 md:left-1/2 md:mt-0 md:size-orb-lg md:-translate-x-1/2 md:translate-y-1/2 md:justify-start md:px-0 lg:left-3/8">
-        <div aria-hidden className="absolute inset-0 rounded-full bg-radial-[ellipse_at_30%_10%] from-ink/8 via-transparent to-transparent" />
+        <div aria-hidden className="absolute inset-0 rounded-full light-at-30-10 from-ink/8 via-transparent to-transparent" />
         <p className="relative flex flex-col self-center font-display md:absolute md:bottom-1/2 md:mb-4 md:left-1/2 md:w-max md:-translate-x-1/2 md:self-auto">
           <span className="text-statement">
             <RichText text={text.role.title} accentClassName="font-bold" />
@@ -115,7 +115,7 @@ export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary
 
       {/* філософія: на телефоні з короткою лінією, від md — у заглибленому колі */}
       <div className="flex flex-col gap-4 self-end md:absolute md:top-4/7 md:left-1/2 md:size-orb-sm md:-translate-x-1/2 md:-translate-y-1/2 md:items-center md:justify-center md:rounded-full md:bg-linear-to-br md:from-canvas md:via-surface md:to-surface md:shadow-slab lg:left-7/12">
-        <div aria-hidden className="absolute inset-0 hidden rounded-full bg-radial-[ellipse_at_70%_90%] from-ink/8 via-transparent to-transparent md:block" />
+        <div aria-hidden className="absolute inset-0 hidden rounded-full light-at-70-90 from-ink/8 via-transparent to-transparent md:block" />
         <div aria-hidden className="h-px w-section-sm bg-ink-muted md:hidden" />
         <p className="relative flex flex-col gap-3">
           <span className="font-display text-heading">

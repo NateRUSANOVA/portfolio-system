@@ -1,0 +1,60 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as InputStories from "./Input.stories";
+
+<Meta of={InputStories} />
+
+# Input
+
+## Опис
+
+Однорядкове поле дизайн-системи: ім’я, email.
+
+## Параметри
+
+Усі атрибути HTML `input` (`name`, `type`, `autoComplete`, `defaultValue`, `value`, `onChange`, `disabled`, `required`, `ref`), крім `className` і `style`. `type` за замовчуванням — `text`.
+
+## Варіанти і стани
+
+| Стан | Вигляд |
+| --- | --- |
+| default | `surface`, межа `ink-muted`, текст `ink` |
+| hover | `surface-hover`, межа `ink` |
+| focus-visible | контур `accent` із відступом |
+| error | товща межа `danger`; текст помилки зі значком показує `Field` |
+| disabled | без заливки, пунктирна межа `ink-muted`, текст `ink-muted`; поле пропускається клавішею Tab і не надсилається з формою |
+
+## Доступність
+
+- Завжди всередині `Field` (або з власним `label`): placeholder не замінює підпис.
+- `Field` сам дає `id`, `aria-describedby` і `aria-invalid`; передане ззовні `aria-describedby` зберігається.
+- Висота не менша за зону натискання (`min-h-tap`), рух вимикається з `prefers-reduced-motion`.
+
+## Токени
+
+Кольори: `surface`, `surface-hover`, `ink`, `ink-muted`, `accent`, `danger`.
+Текст: `text-body`, `font-sans`. Радіус: `rounded-control`. Рух: `duration-quiet`, `ease-quiet`. Відступи: кроки 3 і 4.
+
+## Коли використовувати
+
+- Для короткого тексту в один рядок.
+
+## Коли не використовувати
+
+- Для довгого тексту: є `Textarea`.
+- Для прапорців, перемикачів чи вибору файлу: таких компонентів у системі ще немає.
+
+## Як брати в код
+
+```tsx
+<Field label={label}>
+  <Input name="name" autoComplete="name" />
+</Field>
+```
+
+## Приклад і перемикачі
+
+Наведіть мишу й пройдіть клавішею Tab, щоб побачити hover і focus.
+
+<Canvas of={InputStories.Playground} />
+
+<Controls of={InputStories.Playground} />

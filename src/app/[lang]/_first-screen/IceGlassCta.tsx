@@ -18,11 +18,11 @@ export function IceGlassCta({ href, children }: { href: string; children: string
       {/* нерівні відблиски: яскравий у верхньому лівому куті, слабший унизу праворуч */}
       <span
         aria-hidden
-        className="absolute inset-0 -z-10 rounded-control bg-radial-[ellipse_at_15%_0%] from-ink/12 via-transparent to-transparent"
+        className="absolute inset-0 -z-10 rounded-control light-at-15-0 from-ink/12 via-transparent to-transparent"
       />
       <span
         aria-hidden
-        className="absolute inset-0 -z-10 rounded-control bg-radial-[ellipse_at_90%_110%] from-accent/35 via-transparent to-transparent"
+        className="absolute inset-0 -z-10 rounded-control light-at-90-110 from-accent/35 via-transparent to-transparent"
       />
       {/* грані: світло проходить крізь скло, згасаючи до країв */}
       <span

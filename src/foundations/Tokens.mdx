@@ -235,3 +235,26 @@ import { Meta, ColorPalette, ColorItem, Typeset, Unstyled } from "@storybook/add
     grain — зерно фону
   </div>
 </Unstyled>
+
+## Напрямки декоративного світла
+
+Клас `light-at-*` задає лише місце, звідки падає радіальне світло. Колір і прозорість — класами
+`from-*`, `via-*`, `to-*`. Назва — позиція центру по горизонталі й вертикалі.
+
+| Клас | Де використовується |
+| --- | --- |
+| `light-at-15-0` | верхній лівий відблиск CTA |
+| `light-at-90-110` | нижній правий відблиск CTA |
+| `light-at-30-10` | велике коло першого екрана |
+| `light-at-70-90` | мале коло першого екрана |
+| `light-at-top-left` | плита About |
+
+<Unstyled>
+  <div className="grid grid-cols-2 gap-4 font-sans text-caption text-ink">
+    <div className="rounded-card bg-surface light-at-15-0 from-ink/30 via-transparent to-transparent p-8">light-at-15-0</div>
+    <div className="rounded-card bg-surface light-at-90-110 from-ink/30 via-transparent to-transparent p-8">light-at-90-110</div>
+    <div className="rounded-card bg-surface light-at-30-10 from-ink/30 via-transparent to-transparent p-8">light-at-30-10</div>
+    <div className="rounded-card bg-surface light-at-70-90 from-ink/30 via-transparent to-transparent p-8">light-at-70-90</div>
+    <div className="rounded-card bg-surface light-at-top-left from-ink/30 to-transparent p-8">light-at-top-left</div>
+  </div>
+</Unstyled>
