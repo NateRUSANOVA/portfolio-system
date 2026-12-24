@@ -1,5 +1,6 @@
 import { Navigation } from "@/components/Navigation/Navigation";
 import { QuickContacts, type QuickContactId } from "@/components/QuickContacts/QuickContacts";
+import { contactDetails } from "@/components/sections/contactDetails";
 import type { Dictionary } from "@/i18n/getDictionary";
 import type { Locale } from "@/i18n/locales";
 
@@ -13,12 +14,11 @@ import { RichText } from "./RichText";
  * Поки секцій немає, меню не показується; «Роботи» (`work`) приховано, доки немає кейсів.
  */
 const sections: ReadonlyArray<"expertise" | "about" | "contact"> = ["expertise", "about", "contact"];
-/**
- * Швидкі контакти приховано, поки немає справжніх адрес: вони не мають вести на неіснуючий #contact.
- * Увімкнути перед публікацією форми (docs/homepage.md, розділ 6.6).
- */
-const showQuickContacts = false;
-const contactIds: QuickContactId[] = ["email", "whatsapp"];
+/** Швидкі контакти ведуть прямо до листа чи чату; без даних значок не показується. */
+const quickContacts: ReadonlyArray<{ id: QuickContactId; href: string }> = [
+  { id: "email" as const, href: contactDetails.email && `mailto:${contactDetails.email}` },
+  { id: "whatsapp" as const, href: contactDetails.whatsapp && `https://wa.me/${contactDetails.whatsapp}` },
+].filter((item) => item.href);
 
 /**
  * Перший екран. До `md` — один вертикальний потік; від `md` — композиція попереднього сайту:
@@ -28,10 +28,10 @@ const contactIds: QuickContactId[] = ["email", "whatsapp"];
 export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary }) {
   const navItems = sections.map((id) => ({ id, href: `#${id}`, label: text.nav[id] }));
   const hasNav = navItems.length > 0;
-  const contacts = showQuickContacts ? (
+  const contacts = quickContacts.length ? (
     <QuickContacts
       label={text.aria.contacts}
-      items={contactIds.map((id) => ({ id, href: "#contact", ...text.contacts[id] }))}
+      items={quickContacts.map(({ id, href }) => ({ id, href, ...text.contacts[id] }))}
     />
   ) : null;
   const languages = <LocaleSwitcher locale={locale} label={text.aria.language} />;

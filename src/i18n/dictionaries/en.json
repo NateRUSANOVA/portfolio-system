@@ -87,7 +87,6 @@
     },
     "success": "Thank you! Your message has been sent. I will reply within two working days.",
     "failure": "Your message could not be sent. Try again in a moment or contact me by email.",
-    "stub": "Test version: your details were checked, but the message has not been sent.",
     "honeypot": "Do not fill in this field"
   },
   "footer": {

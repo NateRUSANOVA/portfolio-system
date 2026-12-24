@@ -87,7 +87,6 @@
     },
     "success": "Merci ! Votre message a bien été envoyé. Je vous répondrai dans un délai de deux jours ouvrés.",
     "failure": "Votre message n’a pas pu être envoyé. Réessayez dans un instant ou contactez-moi par e-mail.",
-    "stub": "Version de test : vos données ont été vérifiées, mais le message n’a pas été envoyé.",
     "honeypot": "Ne remplissez pas ce champ"
   },
   "footer": {

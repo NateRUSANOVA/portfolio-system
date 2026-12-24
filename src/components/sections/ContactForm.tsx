@@ -9,6 +9,7 @@ import { Textarea } from "@/components/Textarea/Textarea";
 import type { Dictionary } from "@/i18n/getDictionary";
 
 import { sendContact, type ContactFieldName, type ContactState } from "./contactAction";
+import { contactDetails } from "./contactDetails";
 
 const initialState: ContactState = {
   status: "idle",
@@ -33,7 +34,7 @@ export function ContactForm({ text }: { text: Dictionary["contact"] }) {
   // Кожна відповідь сервера — новий обʼєкт, тому фокус повертається й після повторної спроби.
   useEffect(() => {
     if (state.status === "invalid") summaryRef.current?.focus();
-    if (state.status === "test") statusRef.current?.focus();
+    if (state.status === "sent" || state.status === "failed") statusRef.current?.focus();
   }, [state]);
 
   const errorText = (name: ContactFieldName) => {
@@ -122,14 +123,24 @@ export function ContactForm({ text }: { text: Dictionary["contact"] }) {
       </form>
 
       <div aria-live="polite">
-        {state.status === "test" && !pending && (
-          <p
+        {(state.status === "sent" || state.status === "failed") && !pending && (
+          <div
             ref={statusRef}
             tabIndex={-1}
-            className="rounded-card bg-surface p-6 font-sans text-body text-ink shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className={`flex flex-col gap-2 rounded-card bg-surface p-6 shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent${state.status === "failed" ? " border border-danger" : ""}`}
           >
-            {text.stub}
-          </p>
+            <p className="font-sans text-body text-ink">
+              {state.status === "sent" ? text.success : text.failure}
+            </p>
+            {state.status === "failed" && contactDetails.email && (
+              <a
+                href={`mailto:${contactDetails.email}`}
+                className="inline-flex min-h-tap items-center self-start font-sans text-body text-ink underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {contactDetails.email}
+              </a>
+            )}
+          </div>
         )}
       </div>
     </div>
