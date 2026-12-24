@@ -26,8 +26,29 @@ function focusField(event: MouseEvent, name: ContactFieldName) {
   document.getElementById(fieldId(name))?.focus();
 }
 
+/**
+ * Коли запит не дійшов або відповідь загубилася (мережа, збій сервера), серверна дія кидає помилку.
+ * Без перехоплення React замінив би сторінку екраном помилки й стер би введене.
+ * Успіх тут не показуємо: підтвердження немає.
+ */
+async function sendSafely(previous: ContactState, data: FormData): Promise<ContactState> {
+  try {
+    return await sendContact(previous, data);
+  } catch {
+    const read = (name: ContactFieldName) => String(data.get(name) ?? "");
+    return {
+      status: "failed",
+      values: { name: read("name"), email: read("email"), message: read("message") },
+      errors: {},
+    };
+  }
+}
+
+// Під час серверного рендеру — сама серверна дія: так форма працює й без JavaScript.
+const submitContact = typeof window === "undefined" ? sendContact : sendSafely;
+
 export function ContactForm({ text }: { text: Dictionary["contact"] }) {
-  const [state, formAction, pending] = useActionState(sendContact, initialState);
+  const [state, formAction, pending] = useActionState(submitContact, initialState);
   const summaryRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
 
