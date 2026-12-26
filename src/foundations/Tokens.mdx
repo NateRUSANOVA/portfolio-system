@@ -1,3 +1,4 @@
+import { VelvetFilters } from "./VelvetFilters";
 import { Meta, ColorPalette, ColorItem, Typeset, Unstyled } from "@storybook/addon-docs/blocks";
 
 <Meta title="Foundations/Tokens" />
@@ -257,4 +258,41 @@ import { Meta, ColorPalette, ColorItem, Typeset, Unstyled } from "@storybook/add
     <div className="rounded-card bg-surface light-at-70-90 from-ink/30 via-transparent to-transparent p-8">light-at-70-90</div>
     <div className="rounded-card bg-surface light-at-top-left from-ink/30 to-transparent p-8">light-at-top-left</div>
   </div>
+</Unstyled>
+
+## Velvet Typography
+
+«Soft Velvet Embossing»: опуклі матові літери Cormorant без бічних шарів і ореолу. Це SVG-фільтри
+з `src/foundations/VelvetFilters.tsx`: на сторінці один раз виводиться `<VelvetFilters />`, а
+заголовок отримує клас. Значення фільтрів задані в пікселях, тому клас обирають за розміром тексту.
+Лише для заголовків: не для абзаців і не для кнопок. Зараз — сторінка «Про мене».
+
+| Клас | Для тексту | Колір тексту |
+| --- | --- | --- |
+| `text-velvet-sm` | `text-heading` | `text-ink` |
+| `text-velvet-md` | `text-display`; `text-hero` на телефоні | `text-ink` |
+| `text-velvet-lg` | `text-hero` від `md` | `text-ink` |
+| `text-velvet-pearl-md`, `text-velvet-pearl-lg` | `text-hero` на Champagne Pearl | `text-canvas` |
+
+<VelvetFilters />
+
+<Unstyled>
+<div className="flex flex-col gap-4 rounded-card bg-canvas p-8 text-ink">
+  <span className="font-display text-hero text-velvet-lg">Nataliia</span>
+  <span className="font-display text-display text-velvet-md">À propos de moi</span>
+  <span className="font-display text-heading text-velvet-sm">Médiation</span>
+</div>
+</Unstyled>
+
+## Champagne Pearl
+
+`--gradient-pearl` (`surface-pearl`): матовий перехід `#E6DED6 → #CDC3BE → #A5A0A5 → #5B5D64 → #292A2E`
+від шампаню до графіту. Без контурів, металевого блиску та сяйва. Текст — `text-canvas`, лише у
+світлих верхніх трьох чвертях; нижня графітова частина лишається без тексту.
+
+<Unstyled>
+<div className="surface-pearl flex flex-col gap-4 rounded-slab p-slab pb-section-md text-canvas">
+  <span className="font-display text-display text-velvet-pearl-md">Design numérique</span>
+  <span className="font-sans text-body">UX/UI Design · UX/UI Engineering</span>
+</div>
 </Unstyled>

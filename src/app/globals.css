@@ -199,6 +199,13 @@
     7px 7px 1px rgb(0 0 0 / 0.42),
     8px 10px 14px rgb(0 0 0 / 0.3),
     14px 18px 32px rgb(0 0 0 / 0.28);
+  /*
+   * Champagne Pearl (погоджено 26.12.2026, «Luminous Sculptural Minimalism»): матова перламутрова
+   * поверхня кульмінаційної форми. Темний текст (`text-canvas`) — лише там, де контраст ≥ 4,5:1
+   * (до ~75% градієнта згори).
+   */
+  --gradient-pearl: linear-gradient(170deg, #e6ded6 0%, #cdc3be 40%, #a5a0a5 68%, #5b5d64 86%, #292a2e 100%);
+
   /* велика матова поверхня: світла верхня грань, м’яке заглиблення знизу, падаюча тінь */
   --shadow-slab:
     0 2px 4px rgb(0 0 0 / 0.5),
@@ -282,6 +289,27 @@
 @utility light-at-top-left {
   --tw-gradient-position: ellipse at top left;
   background-image: radial-gradient(var(--tw-gradient-stops));
+}
+
+@utility surface-pearl {
+  background-image: var(--gradient-pearl);
+}
+
+/* Velvet Typography: фільтри оголошує `src/foundations/VelvetFilters.tsx` */
+@utility text-velvet-sm {
+  filter: url(#velvet-light-sm);
+}
+@utility text-velvet-md {
+  filter: url(#velvet-light-md);
+}
+@utility text-velvet-lg {
+  filter: url(#velvet-light-lg);
+}
+@utility text-velvet-pearl-md {
+  filter: url(#velvet-pearl-md);
+}
+@utility text-velvet-pearl-lg {
+  filter: url(#velvet-pearl-lg);
 }
 
 @utility writing-vertical {

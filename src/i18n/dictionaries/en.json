@@ -93,5 +93,72 @@
     "name": "Nataliia Rusanova",
     "language": "Site language",
     "top": "Back to top"
+  },
+  "aboutPage": {
+    "metaTitle": "About me — Nataliia Rusanova",
+    "firstName": "Nataliia",
+    "lastName": "Rusanova",
+    "role": "UX/UI & Visual Communication Designer",
+    "open": "Open to full-time and part-time roles & freelance projects",
+    "story": {
+      "title": "In brief",
+      "paragraphs": [
+        "For me, design starts with the person. Psychology is the foundation of this approach: understanding what someone feels and expects before offering them a form.",
+        "Communication and creativity complete this perspective. Today, I bring them together in digital design."
+      ]
+    },
+    "journey": {
+      "title": "Journey",
+      "psychology": {
+        "title": "Psychologist",
+        "meta": "2.5 years",
+        "text": "Listening, observing, understanding needs: this experience underpins my human-centred design."
+      },
+      "events": {
+        "title": "Premium events",
+        "meta": "15 years"
+      },
+      "mediation": {
+        "title": "Mediation",
+        "meta": "Current role · Switzerland"
+      },
+      "design": {
+        "title": "Digital design",
+        "text": "Trained in UX/UI Design, I am developing my skills in UX/UI Engineering and artificial intelligence."
+      }
+    },
+    "experience": {
+      "title": "What I bring to design",
+      "mediation": {
+        "title": "Mediation",
+        "text": "Communicating across cultures, observing behaviour and creating clear, accessible information materials in a multilingual environment."
+      },
+      "industry": {
+        "title": "Industrial sector",
+        "text": "My experience in the industrial sector also helped me develop a rigorous approach, strong attention to detail and an understanding of process optimisation and quality control."
+      }
+    },
+    "approach": {
+      "title": "My approach",
+      "philosophy": "Bringing beauty and purpose together through simplicity.",
+      "principles": [
+        {
+          "title": "Human needs.",
+          "text": "Starting with the people who will use the design."
+        },
+        {
+          "title": "Clarity.",
+          "text": "Making information easy to understand."
+        },
+        {
+          "title": "Aesthetics.",
+          "text": "Giving function a considered form."
+        }
+      ]
+    },
+    "write": {
+      "title": "Let’s work together",
+      "cta": "Write to me"
+    }
   }
 }

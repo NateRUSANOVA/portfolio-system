@@ -37,10 +37,12 @@
 docs/plan.md           публічний план сайту
 docs/homepage.md       структура головної: секції, тексти, форма, порядок сесій
 docs/layout.md         спільні шапка й футер
+docs/about.md          сторінка «Про мене»
 public/                статичні файли (public/storybook — результат збірки, не в Git)
 src/app/
   [lang]/layout.tsx    спільні шапка й футер, метадані мовою з URL
   [lang]/page.tsx      головна: перший екран і секції
+  [lang]/about/        сторінка «Про мене»; секції в `_sections/`
   [lang]/_shared/      шапка, швидкі контакти, перемикач мов із маршрутом
   [lang]/_first-screen/  частини першого екрана (не компоненти дизайн-системи)
   globals.css          головний файл стилів і токени
@@ -111,7 +113,7 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 - **Відступи компонентів:** 8, 12, 16, 24, 32 px — класи з числами 2, 3, 4, 6, 8; `p-slab` (32→64 px) — внутрішній відступ великої плити.
 - **Макет:** `gutter-sm|md|lg` (поля сторінки), `section-sm|md|lg` (між великими секціями), `grid-sm|lg|xl` (сітка; `grid-xl` 48 px — проміжок колонок у редакційних сітках від `lg`), `--layout-columns-sm|md|lg`, `max-w-content`, `max-w-text`, `min-h-tap`, `min-w-tap` (зона натискання). Точки перелому: `md`, `lg`; для 1440 px — стандартний `xl:` від 1280 px (нового токена немає). `sm:` і `2xl:` не використовуємо.
 - **Пропорції:** `aspect-portrait-source`, `aspect-portrait`, `aspect-portrait-mobile`, `aspect-cover`.
-- **Ефекти й рух:** `shadow-raised`, `shadow-glow`, `shadow-pressed`, `shadow-slab` (велика матова плита), `text-shadow-relief` (рельєф заголовка About), `blur-glass`, `--opacity-grain`, `duration-quiet`, `ease-quiet`.
+- **Ефекти й рух:** `shadow-raised`, `shadow-glow`, `shadow-pressed`, `shadow-slab` (велика матова плита), `text-shadow-relief` (рельєф заголовка About), `text-velvet-sm|md|lg`, `text-velvet-pearl-md|lg` (Velvet Typography: опуклі матові заголовки, SVG-фільтри `src/foundations/VelvetFilters.tsx` за розміром тексту; лише для заголовків), `surface-pearl` (`--gradient-pearl`, матовий Champagne Pearl → графіт для кульмінаційної форми; текст `canvas` лише на світлій частині; єдине погоджене доповнення до семи кольорів), `blur-glass`, `--opacity-grain`, `duration-quiet`, `ease-quiet`.
 - **Перший екран:** `portrait-light` (`--filter-portrait`, `--opacity-portrait`, `--mask-portrait`), `grain` (`--texture-grain`), `writing-vertical`, `light-at-15-0|90-110|30-10|70-90|top-left` (напрямок декоративного світла; кольори — `from-*`, `via-*`, `to-*`), `--opacity-strand`, `--opacity-strand-shadow` (штрихи волосся), `size-orb-sm|lg` (кола), `min-h-screen-min`.
 
 ## Компоненти

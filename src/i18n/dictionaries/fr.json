@@ -93,5 +93,72 @@
     "name": "Nataliia Rusanova",
     "language": "Langue du site",
     "top": "Retour en haut"
+  },
+  "aboutPage": {
+    "metaTitle": "À propos de moi — Nataliia Rusanova",
+    "firstName": "Nataliia",
+    "lastName": "Rusanova",
+    "role": "Designer UX/UI & communication visuelle",
+    "open": "Ouverte aux postes à temps plein ou à temps partiel et aux projets freelance",
+    "story": {
+      "title": "En quelques mots",
+      "paragraphs": [
+        "Pour moi, le design commence par la personne. La psychologie est le socle de cette approche : comprendre ce qu’une personne ressent et attend avant de lui proposer une forme.",
+        "La communication et la création complètent ce regard. Aujourd’hui, je les réunis dans le design numérique."
+      ]
+    },
+    "journey": {
+      "title": "Parcours",
+      "psychology": {
+        "title": "Psychologue",
+        "meta": "2 ans et demi",
+        "text": "Écouter, observer, comprendre les besoins : cette expérience fonde mon design centré sur l’humain."
+      },
+      "events": {
+        "title": "Événementiel premium",
+        "meta": "15 ans"
+      },
+      "mediation": {
+        "title": "Médiation",
+        "meta": "Aujourd’hui · Suisse"
+      },
+      "design": {
+        "title": "Design numérique",
+        "text": "Formée au UX/UI Design, je développe mes compétences en UX/UI Engineering et en intelligence artificielle."
+      }
+    },
+    "experience": {
+      "title": "Ce que j’apporte au design",
+      "mediation": {
+        "title": "Médiation",
+        "text": "La communication entre les cultures, l’observation des comportements et la création de supports d’information clairs et accessibles dans un environnement multilingue."
+      },
+      "industry": {
+        "title": "Secteur industriel",
+        "text": "Mon expérience dans le secteur industriel m’a également permis de développer une approche rigoureuse, une attention particulière aux détails et une sensibilité à l’optimisation des processus et au contrôle qualité."
+      }
+    },
+    "approach": {
+      "title": "Mon approche",
+      "philosophy": "Allier beauté et sens par la simplicité.",
+      "principles": [
+        {
+          "title": "Les besoins humains.",
+          "text": "Partir des personnes qui vont utiliser le design."
+        },
+        {
+          "title": "La clarté.",
+          "text": "Rendre l’information facile à comprendre."
+        },
+        {
+          "title": "L’esthétique.",
+          "text": "Donner à l’usage une forme soignée."
+        }
+      ]
+    },
+    "write": {
+      "title": "Travaillons ensemble",
+      "cta": "M’écrire"
+    }
   }
 }
