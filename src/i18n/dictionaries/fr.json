@@ -58,10 +58,10 @@
   "about": {
     "title": "À propos de moi",
     "paragraphs": [
-      "Mon parcours relie la psychologie, la communication et la création. Après quinze années dans l’événementiel, puis une expérience dans la médiation en Suisse, j’ai choisi de me consacrer au design numérique.",
-      "Formée au UX/UI Design, je développe aujourd’hui mes compétences en UX/UI Engineering et en intelligence artificielle. J’aborde le design avec une attention particulière aux besoins humains, à la clarté et à l’esthétique.",
-      "Mon expérience dans le secteur industriel m’a également permis de développer une approche rigoureuse, une attention particulière aux détails et une sensibilité à l’optimisation des processus et au contrôle qualité."
-    ]
+      "Mon parcours relie la psychologie, la communication et la création.",
+      "Formée au UX/UI Design, je développe aujourd’hui mes compétences en UX/UI Engineering et en intelligence artificielle. J’aborde le design avec une attention particulière aux besoins humains, à la clarté et à l’esthétique."
+    ],
+    "more": "En savoir plus sur moi"
   },
   "cta": "Me contacter",
   "contact": {
@@ -87,7 +87,8 @@
     },
     "success": "Merci ! Votre message a bien été envoyé. Je vous répondrai dans un délai de deux jours ouvrés.",
     "failure": "Votre message n’a pas pu être envoyé. Réessayez dans un instant ou contactez-moi par e-mail.",
-    "honeypot": "Ne remplissez pas ce champ"
+    "honeypot": "Ne remplissez pas ce champ",
+    "allWays": "Tous les moyens de me contacter"
   },
   "footer": {
     "name": "Nataliia Rusanova",

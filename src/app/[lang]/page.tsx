@@ -25,10 +25,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </PageSection>
       <SectionTransition />
       <PageSection joined>
-        <AboutSection text={text.about} />
+        <AboutSection locale={lang} text={text.about} />
       </PageSection>
       <PageSection joined>
-        <ContactSection text={text} />
+        <ContactSection locale={lang} text={text} />
       </PageSection>
     </main>
   );

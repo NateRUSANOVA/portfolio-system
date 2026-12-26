@@ -58,10 +58,10 @@
   "about": {
     "title": "About me",
     "paragraphs": [
-      "My professional journey brings together psychology, communication and creativity. After fifteen years in event management, followed by experience in mediation in Switzerland, I chose to pursue digital design.",
-      "With training in UX/UI Design, I am currently developing my skills in UX/UI Engineering and artificial intelligence. My approach to design focuses on human needs, clarity and aesthetics.",
-      "My experience in the industrial sector also helped me develop a rigorous approach, strong attention to detail and an understanding of process optimisation and quality control."
-    ]
+      "My professional journey brings together psychology, communication and creativity.",
+      "With training in UX/UI Design, I am currently developing my skills in UX/UI Engineering and artificial intelligence. My approach to design focuses on human needs, clarity and aesthetics."
+    ],
+    "more": "More about me"
   },
   "cta": "Get in Touch",
   "contact": {
@@ -87,7 +87,8 @@
     },
     "success": "Thank you! Your message has been sent. I will reply within two working days.",
     "failure": "Your message could not be sent. Try again in a moment or contact me by email.",
-    "honeypot": "Do not fill in this field"
+    "honeypot": "Do not fill in this field",
+    "allWays": "All ways to contact me"
   },
   "footer": {
     "name": "Nataliia Rusanova",

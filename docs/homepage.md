@@ -100,9 +100,9 @@
 
 ### 4.4 À propos de moi — `id="about"`
 
-Зміст: заголовок і три абзаци (розділ 8.3): шлях, навчання, виробничий досвід. Фото не додаємо.
+Зміст (скорочено 26.12.2026): заголовок, три речення у двох абзацах (розділ 8.3) і посилання на `/{lang}/about`. Фото не додаємо.
 
-Візуальне рішення (погоджено 20.12.2026, Tactile / Sculptural): заголовок — Cormorant `text-display` із рельєфом `text-shadow-relief`; текст лежить на матовій графітовій плиті (`rounded-slab`, `shadow-slab`, внутрішній відступ `p-slab`, зерно `grain`, м'яке світло зверху-ліворуч) із двома заднішими шарами, зсунутими вниз і вправо, різного тону й закруглення (одна архітектурна форма, не рамки). Перший абзац — Cormorant `text-heading`, решта — Manrope `text-body`, `ink-muted`. Від `lg` заголовок займає першу колонку триколонкової сітки, плита — дві інші (як у «Mes compétences»).
+Візуальне рішення (погоджено 20.12.2026, Tactile / Sculptural): заголовок — Cormorant `text-display` із рельєфом `text-shadow-relief`; текст лежить на матовій графітовій плиті (`rounded-slab`, `shadow-slab`, внутрішній відступ `p-slab`, зерно `grain`, м'яке світло зверху-ліворуч) із двома заднішими шарами, зсунутими вниз і вправо, різного тону й закруглення (одна архітектурна форма, не рамки). Перший абзац — Cormorant `text-heading`, другий — Manrope `text-body`, `ink-muted`; під ним тихе текстове посилання `text-body` з підкресленням. Від `lg` заголовок займає першу колонку триколонкової сітки, плита — дві інші (як у «Mes compétences»).
 
 Перехід між «Mes compétences» й «À propos de moi» — `SectionTransition` (`src/components/sections/SectionTransition.tsx`): один багатошаровий асиметричний круглий рельєф із трьох зміщених кіл на правому краї, майже на дві третини за межами екрана; нульова висота, `aria-hidden`, `overflow-x-clip` (без горизонтальної прокрутки), видимо лише в межах поля сторінки.
 
@@ -116,6 +116,8 @@
 ### 4.5 Contact — `id="contact"`
 
 Зміст: заголовок, строк відповіді, форма (розділ 6). Компоненти: `Field`, `Input`, `Textarea`, `Button`.
+
+**Посилання на сторінку «Контакти» (26.12.2026).** Під прямими контактами, останнім рядком колонки форми — делікатне посилання на `/{lang}/contact` (розділ 8.4). Форма та її логіка без змін.
 
 **Прямі контакти під формою (доповнення 23.12.2026).** Форма лишається головною дією; під нею — два тихі посилання меншої ваги: E-mail (`mailto:`) і WhatsApp (`wa.me`, для письмового спілкування). Телефонних дзвінків (`tel:`) немає. Соцмереж (Behance, LinkedIn, Instagram тощо) немає. Дані — у `src/components/sections/contactDetails.ts`: порожнє значення приховує посилання. Професійна адреса (23.12.2026): `nataliia.rusanova.pro@gmail.com` — для `mailto:`, для прямого звернення при збої відправлення та як отримувач заявок у Resend (`CONTACT_TO_EMAIL`, етап 2). WhatsApp: `https://wa.me/41765946808`, лише для письмового спілкування. На сторінці — тільки два текстові посилання «E-mail» і «WhatsApp»: номер текстом не показуємо, кнопки дзвінка немає.
 
@@ -251,29 +253,31 @@
 
 ### 8.3 À propos de moi
 
+Скорочено 26.12.2026 (варіант А): три речення з раніше затвердженого тексту. Повна розповідь — на сторінці «Про мене» ([about.md](about.md)).
+
 **FR**
 
-Mon parcours relie la psychologie, la communication et la création. Après quinze années dans l’événementiel, puis une expérience dans la médiation en Suisse, j’ai choisi de me consacrer au design numérique.
+Mon parcours relie la psychologie, la communication et la création.
 
 Formée au UX/UI Design, je développe aujourd’hui mes compétences en UX/UI Engineering et en intelligence artificielle. J’aborde le design avec une attention particulière aux besoins humains, à la clarté et à l’esthétique.
 
-Mon expérience dans le secteur industriel m’a également permis de développer une approche rigoureuse, une attention particulière aux détails et une sensibilité à l’optimisation des processus et au contrôle qualité.
+Посилання: «En savoir plus sur moi».
 
 **EN**
 
-My professional journey brings together psychology, communication and creativity. After fifteen years in event management, followed by experience in mediation in Switzerland, I chose to pursue digital design.
+My professional journey brings together psychology, communication and creativity.
 
 With training in UX/UI Design, I am currently developing my skills in UX/UI Engineering and artificial intelligence. My approach to design focuses on human needs, clarity and aesthetics.
 
-My experience in the industrial sector also helped me develop a rigorous approach, strong attention to detail and an understanding of process optimisation and quality control.
+Посилання: «More about me».
 
 **UK**
 
-Мій професійний шлях поєднує психологію, комунікацію та творчість. Після п’ятнадцяти років роботи в організації заходів і досвіду медіації у Швейцарії я обрала напрям цифрового дизайну.
+Мій професійний шлях поєднує психологію, комунікацію та творчість.
 
 Маючи підготовку з UX/UI дизайну, сьогодні я розвиваю свої навички в UX/UI Engineering та штучному інтелекті. У дизайні приділяю особливу увагу потребам людини, зрозумілості та естетиці.
 
-Досвід роботи у виробничій сфері також допоміг мені розвинути системний підхід, уважність до деталей, розуміння оптимізації процесів і контролю якості.
+Посилання: «Більше про мене».
 
 ### 8.4 Контактна форма
 
@@ -297,6 +301,7 @@ My experience in the industrial sector also helped me develop a rigorous approac
 | Успіх | Merci ! Votre message a bien été envoyé. Je vous répondrai dans un délai de deux jours ouvrés. | Thank you! Your message has been sent. I will reply within two working days. | Дякую! Ваше повідомлення надіслано. Я відповім протягом двох робочих днів. |
 | Збій з альтернативою | Votre message n’a pas pu être envoyé. Réessayez dans un instant ou contactez-moi par e-mail. | Your message could not be sent. Try again in a moment or contact me by email. | Не вдалося надіслати повідомлення. Спробуйте ще раз за мить або напишіть мені на електронну пошту. |
 | Заглушка (лише етап 1) | Version de test : vos données ont été vérifiées, mais le message n’a pas été envoyé. | Test version: your details were checked, but the message has not been sent. | Тестова версія: ваші дані перевірено, але повідомлення не надіслано. |
+| Посилання на сторінку «Контакти» | Tous les moyens de me contacter | All ways to contact me | Усі способи зв’язку зі мною |
 
 ### 8.5 Honeypot
 
@@ -306,7 +311,7 @@ My experience in the industrial sector also helped me develop a rigorous approac
 
 ### 8.6 Структура словників (пропозиція)
 
-Англійський файл — база. Нові блоки: `expertise` (заголовок, список «назва + опис»), `about` (заголовок, три абзаци), `contact` (заголовок, строк відповіді, поля, підказка, honeypot, кнопка, стани, помилки, успіх, збій, заглушка), `footer` (ім’я, підпис мов, «наверх»), `cta` (напис). У `nav` додаються `expertise` і зміни `contact`; `nav.work` лишається без використання.
+Англійський файл — база. Нові блоки: `expertise` (заголовок, список «назва + опис»), `about` (заголовок, два абзаци, посилання), `contact` (заголовок, строк відповіді, поля, підказка, honeypot, кнопка, стани, помилки, успіх, збій, заглушка), `footer` (ім’я, підпис мов, «наверх»), `cta` (напис). У `nav` додаються `expertise` і зміни `contact`; `nav.work` лишається без використання.
 
 ## 9. Безпека
 

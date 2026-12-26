@@ -1,4 +1,7 @@
+import Link from "next/link";
+
 import type { Dictionary } from "@/i18n/getDictionary";
+import type { Locale } from "@/i18n/locales";
 
 import { ContactForm } from "./ContactForm";
 import { DirectContacts } from "./DirectContacts";
@@ -8,7 +11,7 @@ import { DirectContacts } from "./DirectContacts";
  * задає сторінка (`src/app/[lang]/page.tsx`).
  * До `lg` — один стовпчик (форма в колонці `max-w-text`), від `lg` — дві колонки.
  */
-export function ContactSection({ text: dictionary }: { text: Dictionary }) {
+export function ContactSection({ locale, text: dictionary }: { locale: Locale; text: Dictionary }) {
   const text = dictionary.contact;
 
   return (
@@ -26,6 +29,12 @@ export function ContactSection({ text: dictionary }: { text: Dictionary }) {
       <div className="flex flex-col gap-8">
         <ContactForm text={text} />
         <DirectContacts text={dictionary} />
+        <Link
+          href={`/${locale}/contact`}
+          className="inline-flex min-h-tap items-center self-start font-sans text-caption text-ink-muted underline underline-offset-4 transition duration-quiet ease-quiet hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+        >
+          {text.allWays}
+        </Link>
       </div>
     </section>
   );

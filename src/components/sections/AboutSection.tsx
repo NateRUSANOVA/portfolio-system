@@ -1,13 +1,16 @@
+import Link from "next/link";
+
 import type { Dictionary } from "@/i18n/getDictionary";
+import type { Locale } from "@/i18n/locales";
 
 /**
- * À propos de moi: заголовок і три абзаци. Ширину, поля й відступи між секціями
+ * À propos de moi: заголовок, короткий текст і посилання на сторінку «Про мене». Ширину, поля й відступи між секціями
  * задає сторінка (`src/app/[lang]/page.tsx`).
  * Tactile / Sculptural: заголовок — рельєфні літери, текст — на матовій графітовій плиті з трьох
  * об'ємних шарів. До `lg` — одна колонка; від `lg` — та сама триколонкова сітка, що й у
  * «Mes compétences»: заголовок у першій колонці, поверхня в двох інших.
  */
-export function AboutSection({ text }: { text: Dictionary["about"] }) {
+export function AboutSection({ locale, text }: { locale: Locale; text: Dictionary["about"] }) {
   const [lead, ...rest] = text.paragraphs;
   return (
     <section
@@ -47,6 +50,12 @@ export function AboutSection({ text }: { text: Dictionary["about"] }) {
                 {paragraph}
               </p>
             ))}
+            <Link
+              href={`/${locale}/about`}
+              className="inline-flex min-h-tap items-center self-start font-sans text-body underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {text.more}
+            </Link>
           </div>
         </div>
       </div>
