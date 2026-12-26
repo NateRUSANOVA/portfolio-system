@@ -160,5 +160,17 @@
       "title": "Let’s work together",
       "cta": "Write to me"
     }
+  },
+  "contactPage": {
+    "metaTitle": "Contact — Nataliia Rusanova",
+    "invite": "Have a project or a role in mind? Write to me.",
+    "direct": {
+      "title": "Reach me directly",
+      "copy": "Copy address",
+      "copied": "Address copied.",
+      "copyFailed": "Couldn’t copy. Select the address and copy it.",
+      "whatsappNote": "Written messages only."
+    },
+    "formTitle": "Use the form"
   }
 }

@@ -52,7 +52,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <Approach text={text.approach} />
       </PageSection>
       <PageSection>
-        <Write href={`/${lang}#contact`} text={text.write} />
+        <Write href={`/${lang}/contact`} text={text.write} />
       </PageSection>
     </main>
   );

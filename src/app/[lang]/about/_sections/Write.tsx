@@ -3,7 +3,7 @@ import type { Dictionary } from "@/i18n/getDictionary";
 import { IceGlassCta } from "../../_first-screen/IceGlassCta";
 import { Relief } from "./Relief";
 
-/** Заклик написати: веде на форму головної. */
+/** Заклик написати: веде на сторінку «Контакти». */
 export function Write({ href, text }: { href: string; text: Dictionary["aboutPage"]["write"] }) {
   return (
     <section id="write" aria-labelledby="write-title" className="relative isolate flex flex-col items-center gap-8 py-section-sm text-center">

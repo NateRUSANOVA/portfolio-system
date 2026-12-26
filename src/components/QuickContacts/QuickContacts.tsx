@@ -19,8 +19,8 @@ export type QuickContactsProps = {
   label: string;
 };
 
-// Тонкі контурні значки; колір беруть від тексту.
-const icons: Record<QuickContactId, ReactNode> = {
+/** Тонкі контурні значки; колір беруть від тексту. Ті самі значки на сторінці «Контакти». */
+export const contactIcons: Record<QuickContactId, ReactNode> = {
   email: (
     <>
       <rect x="2.5" y="5" width="19" height="14" rx="2" />
@@ -62,7 +62,7 @@ export function QuickContacts({ items, label }: QuickContactsProps) {
               strokeLinejoin="round"
               className="size-8 text-accent"
             >
-              {icons[item.id]}
+              {contactIcons[item.id]}
             </svg>
             <span className="font-sans text-caption text-ink-muted group-hover:text-ink group-hover:underline group-focus-visible:text-ink group-focus-visible:underline">
               {item.label}

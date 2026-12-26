@@ -312,6 +312,69 @@
   filter: url(#velvet-pearl-lg);
 }
 
+/*
+ * ───────── «Контакти»: спокійна композиція (погоджено 26.12.2026) ─────────
+ * Лише наявні токени. Форма та сама, що на головній: вигляд змінюється тільки всередині `form-quiet`.
+ */
+/* делікатне світло Champagne Pearl, що розчиняється в графіті */
+@utility pearl-light {
+  background-image: var(--gradient-pearl);
+  mask-image: radial-gradient(closest-side, var(--color-ink), transparent);
+  opacity: 0.16;
+}
+
+@utility form-quiet {
+  /* щільніший крок між полями поруч із контактами; розмір тексту не змінюється */
+  @media (width >= 64rem) {
+    & form {
+      gap: calc(var(--spacing) * 4);
+    }
+  }
+
+  /* матові поля з м’яким заглибленням; межа лишається не блідішою за 3:1 */
+  & :is(input, textarea) {
+    background-color: color-mix(in srgb, var(--color-surface) 60%, var(--color-canvas));
+    box-shadow: var(--shadow-pressed);
+  }
+  & :is(input, textarea):not([aria-invalid="true"]) {
+    /* сіро-блакитний відтінок, ≈ 3,9:1 щодо поля */
+    border-color: color-mix(in srgb, var(--color-accent) 65%, var(--color-canvas));
+  }
+
+  /* єдиний головний акцент: кнопка надсилання, Ice Glass */
+  & button[type="submit"] {
+    border-color: transparent;
+    color: var(--color-ink);
+    background-color: transparent;
+    background-image: linear-gradient(
+      to bottom right,
+      color-mix(in srgb, var(--color-accent) 58%, transparent),
+      color-mix(in srgb, var(--color-accent) 40%, transparent),
+      color-mix(in srgb, var(--color-accent) 50%, transparent)
+    );
+    backdrop-filter: blur(var(--blur-glass));
+    box-shadow:
+      var(--shadow-raised),
+      inset 0 1px 0 color-mix(in srgb, var(--color-ink) 45%, transparent);
+  }
+  & button[type="submit"]:hover {
+    background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
+    box-shadow:
+      var(--shadow-glow),
+      inset 0 1px 0 color-mix(in srgb, var(--color-ink) 70%, transparent);
+  }
+  & button[type="submit"]:active {
+    box-shadow: var(--shadow-pressed);
+  }
+  /* під час відправлення: пунктирна межа, без скла */
+  & button[type="submit"][aria-disabled="true"] {
+    border-color: var(--color-ink-muted);
+    color: var(--color-ink-muted);
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
 @utility writing-vertical {
   writing-mode: vertical-rl;
 }
