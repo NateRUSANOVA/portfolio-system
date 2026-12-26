@@ -1,41 +1,17 @@
-import { Navigation } from "@/components/Navigation/Navigation";
-import { QuickContacts, type QuickContactId } from "@/components/QuickContacts/QuickContacts";
-import { contactDetails } from "@/components/sections/contactDetails";
 import type { Dictionary } from "@/i18n/getDictionary";
-import type { Locale } from "@/i18n/locales";
 
-import { LocaleSwitcher } from "../_shared/LocaleSwitcher";
+import { hasContacts, SiteContacts } from "../_shared/SiteContacts";
 import { Portrait } from "./Portrait";
 import { IceGlassCta } from "./IceGlassCta";
 import { RichText } from "./RichText";
 
 /**
- * Пункти меню: кожен додається разом зі своєю секцією (docs/homepage.md, розділ 5).
- * Поки секцій немає, меню не показується; «Роботи» (`work`) приховано, доки немає кейсів.
- */
-const sections: ReadonlyArray<"expertise" | "about" | "contact"> = ["expertise", "about", "contact"];
-/** Швидкі контакти ведуть прямо до листа чи чату; без даних значок не показується. */
-const quickContacts: ReadonlyArray<{ id: QuickContactId; href: string }> = [
-  { id: "email" as const, href: contactDetails.email && `mailto:${contactDetails.email}` },
-  { id: "whatsapp" as const, href: contactDetails.whatsapp && `https://wa.me/${contactDetails.whatsapp}` },
-].filter((item) => item.href);
-
-/**
  * Перший екран. До `md` — один вертикальний потік; від `md` — композиція попереднього сайту:
- * портрет і PORTFOLIO ліворуч, привітання й меню праворуч, два великі кола, мови внизу.
+ * портрет і PORTFOLIO ліворуч, привітання праворуч, два великі кола. Меню, мови та швидкі контакти
+ * від `md` лежать у спільній шапці поверх цього екрана (`_shared/SiteHeader.tsx`).
  * Розміри тексту беруться з токенів, полотно цілим не масштабується.
  */
-export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary }) {
-  const navItems = sections.map((id) => ({ id, href: `#${id}`, label: text.nav[id] }));
-  const hasNav = navItems.length > 0;
-  const contacts = quickContacts.length ? (
-    <QuickContacts
-      label={text.aria.contacts}
-      items={quickContacts.map(({ id, href }) => ({ id, href, ...text.contacts[id] }))}
-    />
-  ) : null;
-  const languages = <LocaleSwitcher locale={locale} label={text.aria.language} />;
-
+export function FirstScreen({ text }: { text: Dictionary }) {
   return (
     <section
       id="top"
@@ -44,25 +20,8 @@ export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary
     >
       <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10" />
 
-      {/* телефон: кнопка меню та мови вгорі; від md — стовпчик меню на тонкій лінії */}
-      <div
-        id="navigation"
-        className={`relative z-20 flex items-start justify-between gap-4 md:absolute md:top-3/10 md:right-gutter-md md:bottom-1/6 md:block md:py-2 lg:right-gutter-lg${hasNav ? "" : " max-md:justify-end md:hidden"}`}
-      >
-        {hasNav && (
-          <>
-            <div
-              aria-hidden
-              className="absolute inset-y-0 left-4 hidden w-2 justify-center md:flex"
-            >
-              <div className="w-px bg-linear-to-b from-ink-muted via-line to-transparent" />
-            </div>
-            <Navigation items={navItems} label={text.aria.nav} menuLabel={text.nav.menu} />
-          </>
-        )}
-        <div className="md:hidden">{languages}</div>
-        {contacts && <div className="relative hidden pt-6 pl-6 md:block">{contacts}</div>}
-      </div>
+      {/* до md: місце під рядок спільної шапки (кнопка меню та мови), щоб привітання не зсунулося */}
+      <div aria-hidden className="mb-0.5 min-h-tap md:hidden" />
 
       <header className="relative z-10 flex flex-col items-end gap-2 text-right md:absolute md:top-gutter-md md:right-gutter-md md:left-5/12 lg:right-gutter-lg">
         <h1 className="font-display text-display">{text.greeting}</h1>
@@ -118,11 +77,11 @@ export function FirstScreen({ locale, text }: { locale: Locale; text: Dictionary
         </p>
       </div>
 
-      {contacts && <div className="md:hidden">{contacts}</div>}
-
-      <div className="hidden md:absolute md:right-gutter-md md:bottom-gutter-md md:block lg:right-gutter-lg lg:bottom-gutter-lg">
-        {languages}
-      </div>
+      {hasContacts && (
+        <div className="md:hidden">
+          <SiteContacts text={text} />
+        </div>
+      )}
     </section>
   );
 }

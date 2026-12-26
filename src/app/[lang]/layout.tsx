@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { Footer } from "@/components/sections/Footer";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale, locales } from "@/i18n/locales";
 
 import { fontVariableClasses } from "../fonts";
+import { SiteHeader } from "./_shared/SiteHeader";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -20,9 +22,22 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
+  const text = getDictionary(lang);
+
   return (
     <html lang={lang} className={fontVariableClasses.join(" ")}>
-      <body>{children}</body>
+      <body>
+        <div className="relative">
+          <SiteHeader locale={lang} text={text} />
+          {children}
+        </div>
+        {/* поля й ширина футера такі самі, як у секцій сторінки */}
+        <div className="px-gutter-sm pb-gutter-sm md:px-gutter-md md:pb-gutter-md lg:px-gutter-lg lg:pb-gutter-lg">
+          <div className="mx-auto max-w-content">
+            <Footer locale={lang} text={text.footer} />
+          </div>
+        </div>
+      </body>
     </html>
   );
 }

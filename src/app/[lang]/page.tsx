@@ -7,7 +7,6 @@ import { isLocale } from "@/i18n/locales";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { SectionTransition } from "@/components/sections/SectionTransition";
-import { Footer } from "@/components/sections/Footer";
 import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
 
 import { FirstScreen } from "./_first-screen/FirstScreen";
@@ -19,26 +18,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const text = getDictionary(lang);
 
   return (
-    <>
-      <main>
-        <FirstScreen locale={lang} text={text} />
-        <PageSection>
-          <ExpertiseSection text={text.expertise} />
-        </PageSection>
-        <SectionTransition />
-        <PageSection joined>
-          <AboutSection text={text.about} />
-        </PageSection>
-        <PageSection joined>
-          <ContactSection text={text} />
-        </PageSection>
-      </main>
-      <div className="px-gutter-sm pb-gutter-sm md:px-gutter-md md:pb-gutter-md lg:px-gutter-lg lg:pb-gutter-lg">
-        <div className="mx-auto max-w-content">
-          <Footer locale={lang} text={text.footer} />
-        </div>
-      </div>
-    </>
+    <main>
+      <FirstScreen text={text} />
+      <PageSection>
+        <ExpertiseSection text={text.expertise} />
+      </PageSection>
+      <SectionTransition />
+      <PageSection joined>
+        <AboutSection text={text.about} />
+      </PageSection>
+      <PageSection joined>
+        <ContactSection text={text} />
+      </PageSection>
+    </main>
   );
 }
 
