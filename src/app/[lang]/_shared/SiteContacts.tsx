@@ -11,9 +11,10 @@ const links: ReadonlyArray<{ id: QuickContactId; href: string }> = [
 export const hasContacts = links.length > 0;
 
 /** Швидкі контакти зі справжніми даними: у шапці (від `md`) та внизу першого екрана (до `md`). */
-export function SiteContacts({ text }: { text: Dictionary }) {
+export function SiteContacts({ text, compact }: { text: Dictionary; compact?: boolean }) {
   return (
     <QuickContacts
+      compact={compact}
       label={text.aria.contacts}
       items={links.map(({ id, href }) => ({ id, href, ...text.contacts[id] }))}
     />

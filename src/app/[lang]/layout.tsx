@@ -34,7 +34,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         {/* поля й ширина футера такі самі, як у секцій сторінки */}
         <div className="px-gutter-sm pb-gutter-sm md:px-gutter-md md:pb-gutter-md lg:px-gutter-lg lg:pb-gutter-lg">
           <div className="mx-auto max-w-content">
-            <Footer locale={lang} text={text.footer} />
+            <Footer locale={lang} text={text.footer} nav={text.nav} />
           </div>
         </div>
       </body>

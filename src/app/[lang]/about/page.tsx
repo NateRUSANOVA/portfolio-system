@@ -32,9 +32,9 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10" />
       <VelvetFilters />
 
-      {/* перший екран: заввишки з шар шапки; від md праворуч лишає місце для меню й мов */}
-      <div className="px-gutter-sm pt-section-sm md:grid md:min-h-screen-min md:grid-cols-3 md:px-gutter-md md:pt-0 lg:px-gutter-lg xl:grid-cols-4">
-        <div className="flex w-full max-w-content flex-col justify-center pt-8 pb-section-sm md:col-span-2 md:min-h-svh md:py-section-md xl:col-span-3">
+      {/* перший екран; угорі лишається місце для шапки */}
+      <div className="px-gutter-sm pt-section-sm md:px-gutter-md md:pt-0 lg:px-gutter-lg">
+        <div className="mx-auto flex max-w-content flex-col justify-center pt-8 pb-section-sm md:min-h-svh md:py-section-md lg:py-section-lg">
           <Intro text={text} />
         </div>
       </div>

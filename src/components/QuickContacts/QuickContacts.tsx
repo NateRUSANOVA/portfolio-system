@@ -17,6 +17,8 @@ export type QuickContactsProps = {
   items: QuickContact[];
   /** Назва списку для екранного диктора, уже перекладена. */
   label: string;
+  /** Менший значок (24 px замість 32) для щільного ряду, як у шапці сайту. */
+  compact?: boolean;
 };
 
 /** Тонкі контурні значки; колір беруть від тексту. Ті самі значки на сторінці «Контакти». */
@@ -45,7 +47,7 @@ const link = [
 ].join(" ");
 
 /** Швидкі контакти: значок із підписом, прямий перехід до листа чи чату. */
-export function QuickContacts({ items, label }: QuickContactsProps) {
+export function QuickContacts({ items, label, compact = false }: QuickContactsProps) {
   return (
     <ul aria-label={label} className="flex flex-wrap gap-4">
       {items.map((item) => (
@@ -60,7 +62,7 @@ export function QuickContacts({ items, label }: QuickContactsProps) {
               strokeWidth="1.4"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="size-8 text-accent"
+              className={`${compact ? "size-6" : "size-8"} text-accent`}
             >
               {contactIcons[item.id]}
             </svg>

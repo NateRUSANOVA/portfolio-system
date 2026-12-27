@@ -8,7 +8,8 @@ import { RichText } from "./RichText";
 /**
  * Перший екран. До `md` — один вертикальний потік; від `md` — композиція попереднього сайту:
  * портрет і PORTFOLIO ліворуч, привітання праворуч, два великі кола. Меню, мови та швидкі контакти
- * від `md` лежать у спільній шапці поверх цього екрана (`_shared/SiteHeader.tsx`).
+ * лежать у спільній шапці поверх цього екрана (`_shared/SiteHeader.tsx`); швидкі контакти
+ * там лише від `lg`, а до того — внизу цього екрана.
  * Розміри тексту беруться з токенів, полотно цілим не масштабується.
  */
 export function FirstScreen({ text }: { text: Dictionary }) {
@@ -23,7 +24,7 @@ export function FirstScreen({ text }: { text: Dictionary }) {
       {/* до md: місце під рядок спільної шапки (кнопка меню та мови), щоб привітання не зсунулося */}
       <div aria-hidden className="mb-0.5 min-h-tap md:hidden" />
 
-      <header className="relative z-10 flex flex-col items-end gap-2 text-right md:absolute md:top-gutter-md md:right-gutter-md md:left-5/12 lg:right-gutter-lg">
+      <header className="relative z-10 flex flex-col items-end gap-2 text-right md:absolute md:top-section-md md:right-gutter-md md:left-5/12 lg:top-section-lg lg:right-gutter-lg">
         <h1 className="font-display text-display">{text.greeting}</h1>
         <p className="font-sans text-body text-ink-muted lg:text-lead">{text.open}</p>
         <div className="mt-4 md:mt-6">
@@ -41,7 +42,7 @@ export function FirstScreen({ text }: { text: Dictionary }) {
         <div
           role="img"
           aria-label={text.aria.portfolio}
-          className="writing-vertical absolute top-0 left-2 flex h-full w-fit rotate-180 items-center justify-between pt-6 pb-8 font-display text-hero md:left-4"
+          className="writing-vertical absolute top-0 left-2 flex h-full w-fit rotate-180 items-center justify-between pt-6 pb-8 font-display text-hero md:left-4 md:pb-section-md md:tracking-normal"
         >
           {Array.from(text.portfolio).map((letter, index) => (
             // перші чотири літери (PORT) приглушені, як двотонний напис попереднього сайту
@@ -78,7 +79,7 @@ export function FirstScreen({ text }: { text: Dictionary }) {
       </div>
 
       {hasContacts && (
-        <div className="md:hidden">
+        <div className="md:absolute md:right-gutter-md md:bottom-gutter-md lg:hidden">
           <SiteContacts text={text} />
         </div>
       )}

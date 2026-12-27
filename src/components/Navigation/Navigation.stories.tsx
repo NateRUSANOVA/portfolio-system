@@ -1,38 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
+import { getDictionary } from "@/i18n/getDictionary";
+import type { Locale } from "@/i18n/locales";
+
 import { Navigation } from "./Navigation";
 
-type Locale = "fr" | "en" | "uk";
-type ItemId = "work" | "about" | "contact";
-
-// Тимчасово тут, доки не обрано бібліотеку перекладів.
-// Пункти, назва навігації та текст під меню — із docs/plan.md (7.4);
-// напис кнопки меню погоджений 29.11.2026.
-const texts: Record<
-  Locale,
-  { label: string; menu: string; items: Record<ItemId, string>; content: string }
-> = {
-  fr: {
-    label: "Navigation principale",
-    menu: "Menu",
-    items: { work: "Voir mes projets", about: "À propos de moi", contact: "Me contacter" },
-    content: "Allier beauté et sens par la simplicité.",
-  },
-  en: {
-    label: "Main",
-    menu: "Menu",
-    items: { work: "Explore My Work", about: "About me", contact: "Get in Touch" },
-    content: "Bringing beauty and purpose together through simplicity.",
-  },
-  uk: {
-    label: "Головна навігація",
-    menu: "Меню",
-    items: { work: "Мої роботи", about: "Про мене", contact: "Зв’язатися" },
-    content: "Поєднувати красу й сенс через простоту.",
-  },
-};
-
-const ids: ItemId[] = ["work", "about", "contact"];
+const ids = ["home", "expertise", "about", "contact"] as const;
+type ItemId = (typeof ids)[number];
 
 type NavigationStoryArgs = {
   activeItem: ItemId | "none";
@@ -47,7 +21,7 @@ const meta = {
       name: "активний пункт",
       control: {
         type: "select",
-        labels: { work: "1 — роботи", about: "2 — про мене", contact: "3 — контакт", none: "жоден" },
+        labels: { home: "1 — головна", expertise: "2 — компетенції", about: "3 — про мене", contact: "4 — контакти", none: "жоден" },
       },
       options: [...ids, "none"],
     },
@@ -63,24 +37,27 @@ const meta = {
       options: ["fr", "en", "uk"],
     },
   },
-  args: { activeItem: "work", align: "start", locale: "fr" },
+  args: { activeItem: "home", align: "start", locale: "fr" },
   parameters: { nextjs: { appDirectory: true } },
-  render: ({ activeItem, align, locale }) => (
-    <div lang={locale} className="flex max-w-text flex-col gap-6">
-      <div className={align === "end" ? "flex justify-end" : "flex justify-start"}>
-        <Navigation
-          items={ids.map((id) => ({ id, href: `#${id}`, label: texts[locale].items[id] }))}
-          activeId={activeItem}
-          label={texts[locale].label}
-          menuLabel={texts[locale].menu}
-          align={align}
-        />
+  render: ({ activeItem, align, locale }) => {
+    const text = getDictionary(locale);
+    return (
+      <div lang={locale} className="flex flex-col gap-6">
+        <div className={align === "end" ? "flex justify-end" : "flex justify-start"}>
+          <Navigation
+            items={ids.map((id) => ({ id, href: `#${id}`, label: text.nav[id] }))}
+            activeId={activeItem}
+            label={text.aria.nav}
+            menuLabel={text.nav.menu}
+            align={align}
+          />
+        </div>
+        {/* Умовний вміст сторінки: на ньому видно, що відкрите меню лягає поверх, а не зсуває його. */}
+        <p className="max-w-text font-sans text-lead text-ink-muted">{text.meta.description}</p>
+        <div aria-hidden className="aspect-cover max-w-text rounded-card bg-surface" />
       </div>
-      {/* Умовний вміст сторінки: на ньому видно, що відкрите меню лягає поверх, а не зсуває його. */}
-      <p className="font-sans text-lead text-ink-muted">{texts[locale].content}</p>
-      <div aria-hidden className="aspect-cover rounded-card bg-surface" />
-    </div>
-  ),
+    );
+  },
 } satisfies Meta<NavigationStoryArgs>;
 
 export default meta;

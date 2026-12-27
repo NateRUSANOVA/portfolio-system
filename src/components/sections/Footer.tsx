@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { LocaleSwitcher } from "@/app/[lang]/_shared/LocaleSwitcher";
 import type { Dictionary } from "@/i18n/getDictionary";
 import type { Locale } from "@/i18n/locales";
@@ -5,20 +7,37 @@ import type { Locale } from "@/i18n/locales";
 import { CurrentYear } from "./CurrentYear";
 
 /**
- * Footer: ім’я з роком, перемикач мов і посилання «наверх». Ширину, поля й відступи задає
+ * Footer: ім’я з роком, посилання на «Про мене» та «Контакти», перемикач мов і «наверх». Ширину, поля й відступи задає
  * сторінка (`src/app/[lang]/page.tsx`).
- * До `md` — стопкою (ім’я, мови, «наверх»); від `md` — в один рядок: ім’я ліворуч, решта праворуч.
+ * До `lg` — стопкою (ім’я, посилання, мови, «наверх»); від `lg` — в один рядок: ім’я ліворуч, решта праворуч.
  */
-export function Footer({ locale, text }: { locale: Locale; text: Dictionary["footer"] }) {
+export function Footer({ locale, text, nav }: { locale: Locale; text: Dictionary["footer"]; nav: Dictionary["nav"] }) {
+  const pages = [
+    { href: `/${locale}/about`, label: nav.about },
+    { href: `/${locale}/contact`, label: nav.contact },
+  ];
+
   return (
     <footer
       id="footer"
-      className="flex flex-col gap-4 border-t border-line/50 pt-6 md:flex-row md:items-center md:justify-between"
+      className="flex flex-col gap-4 border-t border-line/50 pt-6 lg:flex-row lg:items-center lg:justify-between"
     >
       <p className="font-sans text-caption text-ink-muted">
         © <CurrentYear /> {text.name}
       </p>
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+      <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-8">
+        <ul className="flex flex-wrap gap-x-6">
+          {pages.map((page) => (
+            <li key={page.href}>
+              <Link
+                href={page.href}
+                className="inline-flex min-h-tap min-w-tap items-center rounded-control font-sans text-caption text-ink-muted underline-offset-4 transition duration-quiet ease-quiet hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+              >
+                {page.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <LocaleSwitcher locale={locale} label={text.language} />
         <a
           href="#top"

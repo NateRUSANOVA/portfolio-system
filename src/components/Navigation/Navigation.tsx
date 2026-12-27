@@ -29,7 +29,8 @@ export type NavigationProps = {
 const motion = "transition duration-quiet ease-quiet motion-reduce:transition-none";
 
 const link = [
-  "group flex min-h-tap items-center gap-3 rounded-control px-4 py-2 font-sans text-menu",
+  "group flex min-h-tap min-w-tap items-center gap-3 rounded-control px-4 py-2 font-sans text-menu",
+  "lg:gap-2 lg:px-2 lg:whitespace-nowrap xl:gap-3 xl:px-4",
   motion,
   "hover:bg-surface-hover hover:text-ink active:shadow-pressed",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
@@ -48,20 +49,20 @@ const markerState = {
   idle: "border-transparent group-hover:border-accent group-focus-visible:border-accent",
 };
 
-// На вузькому екрані список лежить поверх контенту; від `md` це звичайний стовпчик без панелі.
+// До `lg` список лежить поверх контенту; від `lg` це горизонтальний ряд без панелі.
 const panel = [
-  "max-md:absolute max-md:top-full max-md:z-10 max-md:mt-2 max-md:w-max",
-  "max-md:rounded-card max-md:border max-md:border-ink-muted max-md:p-3",
-  "max-md:bg-glass max-md:shadow-raised max-md:backdrop-blur-glass",
+  "max-lg:absolute max-lg:top-full max-lg:z-10 max-lg:mt-2 max-lg:w-max",
+  "max-lg:rounded-card max-lg:border max-lg:border-ink-muted max-lg:p-3",
+  "max-lg:bg-glass max-lg:shadow-raised max-lg:backdrop-blur-glass",
 ].join(" ");
 
 const alignment = {
-  start: { root: "items-start", panel: "max-md:left-0" },
-  end: { root: "items-end", panel: "max-md:right-0" },
+  start: { root: "items-start", panel: "max-lg:left-0" },
+  end: { root: "items-end", panel: "max-lg:right-0" },
 };
 
 /**
- * Меню сайту: стовпчик пунктів, а на вузькому екрані — кнопка, що відкриває меню поверх контенту.
+ * Меню сайту: горизонтальний ряд від `lg`, а на вужчому екрані — кнопка, що відкриває меню поверх контенту.
  * Позицію на сторінці задає батьківський елемент.
  */
 export function Navigation({ items, activeId, label, menuLabel, align = "start" }: NavigationProps) {
@@ -84,9 +85,14 @@ export function Navigation({ items, activeId, label, menuLabel, align = "start" 
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
 
+    // Перехід «назад» чи «вперед» у браузері теж закриває меню.
+    const onPopState = () => setOpen(false);
+
+    window.addEventListener("popstate", onPopState);
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
     return () => {
+      window.removeEventListener("popstate", onPopState);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
     };
@@ -110,7 +116,7 @@ export function Navigation({ items, activeId, label, menuLabel, align = "start" 
       onBlur={closeWhenFocusLeaves}
       className={`relative flex flex-col ${alignment[align].root}`}
     >
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <Button
           ref={toggleRef}
           variant="secondary"
@@ -130,7 +136,7 @@ export function Navigation({ items, activeId, label, menuLabel, align = "start" 
 
       <ul
         id={listId}
-        className={`flex flex-col gap-2 ${panel} ${alignment[align].panel} ${open ? "" : "max-md:hidden"}`}
+        className={`flex flex-col gap-2 lg:flex-row lg:gap-0 xl:gap-2 ${panel} ${alignment[align].panel} ${open ? "" : "max-lg:hidden"}`}
       >
         {items.map((item) => {
           const state = item.id === activeId ? "active" : "idle";
