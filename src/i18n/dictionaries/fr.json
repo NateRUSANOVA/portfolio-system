@@ -60,7 +60,7 @@
     "title": "À propos de moi",
     "paragraphs": [
       "Mon parcours relie la psychologie, la communication et la création.",
-      "Formée au UX/UI Design, je développe aujourd’hui mes compétences en UX/UI Engineering et en intelligence artificielle. J’aborde le design avec une attention particulière aux besoins humains, à la clarté et à l’esthétique."
+      "Formée en design UX/UI, je développe aujourd’hui mes compétences en UX/UI Engineering et en intelligence artificielle. J’aborde le design avec une attention particulière aux besoins humains, à la clarté et à l’esthétique."
     ],
     "more": "En savoir plus sur moi"
   },
@@ -89,7 +89,7 @@
     "success": "Merci ! Votre message a bien été envoyé. Je vous répondrai dans un délai de deux jours ouvrés.",
     "failure": "Votre message n’a pas pu être envoyé. Réessayez dans un instant ou contactez-moi par e-mail.",
     "honeypot": "Ne remplissez pas ce champ",
-    "allWays": "Tous les moyens de me contacter"
+    "allWays": "Voir la page Contact"
   },
   "footer": {
     "name": "Nataliia Rusanova",
@@ -105,8 +105,8 @@
     "story": {
       "title": "En quelques mots",
       "paragraphs": [
-        "Pour moi, le design commence par la personne. La psychologie est le socle de cette approche : comprendre ce qu’une personne ressent et attend avant de lui proposer une forme.",
-        "La communication et la création complètent ce regard. Aujourd’hui, je les réunis dans le design numérique."
+        "Pour moi, le design commence par la personne. La psychologie est le socle de cette approche : comprendre ce qu’une personne ressent et attend avant de concevoir pour elle.",
+        "La communication et la création complètent ce regard. Aujourd’hui, je réunis ces trois dimensions dans le design numérique."
       ]
     },
     "journey": {
@@ -114,7 +114,7 @@
       "psychology": {
         "title": "Psychologue",
         "meta": "2 ans et demi",
-        "text": "Écouter, observer, comprendre les besoins : cette expérience fonde mon design centré sur l’humain."
+        "text": "Écouter, observer, comprendre les besoins : cette expérience est le fondement de mon approche du design, centrée sur l’humain."
       },
       "events": {
         "title": "Événementiel premium",
@@ -126,18 +126,18 @@
       },
       "design": {
         "title": "Design numérique",
-        "text": "Formée au UX/UI Design, je développe mes compétences en UX/UI Engineering et en intelligence artificielle."
+        "text": "Formée en design UX/UI, je développe mes compétences en UX/UI Engineering et en intelligence artificielle."
       }
     },
     "experience": {
       "title": "Ce que j’apporte au design",
       "mediation": {
         "title": "Médiation",
-        "text": "La communication entre les cultures, l’observation des comportements et la création de supports d’information clairs et accessibles dans un environnement multilingue."
+        "text": "La communication interculturelle, l’observation des comportements et la création de supports d’information clairs et accessibles dans un environnement multilingue."
       },
       "industry": {
         "title": "Secteur industriel",
-        "text": "Mon expérience dans le secteur industriel m’a également permis de développer une approche rigoureuse, une attention particulière aux détails et une sensibilité à l’optimisation des processus et au contrôle qualité."
+        "text": "Mon expérience dans le secteur industriel m’a également permis de développer une approche rigoureuse, une attention particulière aux détails et une bonne compréhension de l’optimisation des processus et du contrôle qualité."
       }
     },
     "approach": {
@@ -146,7 +146,7 @@
       "principles": [
         {
           "title": "Les besoins humains.",
-          "text": "Partir des personnes qui vont utiliser le design."
+          "text": "Partir des personnes à qui le design s’adresse."
         },
         {
           "title": "La clarté.",
@@ -154,7 +154,7 @@
         },
         {
           "title": "L’esthétique.",
-          "text": "Donner à l’usage une forme soignée."
+          "text": "Soigner la forme au service de l’usage."
         }
       ]
     },

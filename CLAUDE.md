@@ -38,6 +38,7 @@ docs/plan.md           публічний план сайту
 docs/homepage.md       структура головної: секції, тексти, форма, порядок сесій
 docs/layout.md         спільні шапка й футер
 docs/about.md          сторінка «Про мене»
+docs/contact.md        сторінка «Контакти»
 public/                статичні файли (public/storybook — результат збірки, не в Git)
 src/app/
   [lang]/layout.tsx    спільні шапка й футер, метадані мовою з URL
@@ -114,7 +115,7 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 - **Відступи компонентів:** 8, 12, 16, 24, 32 px — класи з числами 2, 3, 4, 6, 8; `p-slab` (32→64 px) — внутрішній відступ великої плити.
 - **Макет:** `gutter-sm|md|lg` (поля сторінки), `section-sm|md|lg` (між великими секціями), `grid-sm|lg|xl` (сітка; `grid-xl` 48 px — проміжок колонок у редакційних сітках від `lg`), `--layout-columns-sm|md|lg`, `max-w-content`, `max-w-text`, `min-h-tap`, `min-w-tap` (зона натискання). Точки перелому: `md`, `lg`; для 1440 px — стандартний `xl:` від 1280 px (нового токена немає). `sm:` і `2xl:` не використовуємо.
 - **Пропорції:** `aspect-portrait-source`, `aspect-portrait`, `aspect-portrait-mobile`, `aspect-cover`.
-- **Ефекти й рух:** `shadow-raised`, `shadow-glow`, `shadow-pressed`, `shadow-slab` (велика матова плита), `text-shadow-relief` (рельєф заголовка About), `text-velvet-sm|md|lg`, `text-velvet-pearl-md|lg` (Velvet Typography: опуклі матові заголовки, SVG-фільтри `src/foundations/VelvetFilters.tsx` за розміром тексту; лише для заголовків), `surface-pearl` (`--gradient-pearl`, матовий Champagne Pearl → графіт для кульмінаційної форми; текст `canvas` лише на світлій частині; єдине погоджене доповнення до семи кольорів), `blur-glass`, `--opacity-grain`, `duration-quiet`, `ease-quiet`.
+- **Ефекти й рух:** `shadow-raised`, `shadow-glow`, `shadow-pressed`, `shadow-slab` (велика матова плита), `text-shadow-relief` (рельєф; на сайті зараз не використовується), `text-velvet-sm|md|lg`, `text-velvet-pearl-md|lg` (Velvet Typography: опуклі матові заголовки, SVG-фільтри `src/foundations/VelvetFilters.tsx` за розміром тексту; лише для заголовків), `surface-pearl` (`--gradient-pearl`, матовий Champagne Pearl → графіт для кульмінаційної форми; текст `canvas` лише на світлій частині; єдине погоджене доповнення до семи кольорів), `blur-glass`, `--opacity-grain`, `duration-quiet`, `ease-quiet`.
 - **Перший екран:** `portrait-light` (`--filter-portrait`, `--opacity-portrait`, `--mask-portrait`), `grain` (`--texture-grain`), `writing-vertical`, `light-at-15-0|90-110|30-10|70-90|top-left` (напрямок декоративного світла; кольори — `from-*`, `via-*`, `to-*`), `--opacity-strand`, `--opacity-strand-shadow` (штрихи волосся), `size-orb-sm|lg` (кола), `min-h-screen-min`.
 
 ## Компоненти
@@ -162,7 +163,7 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 - Затверджені тексти секцій не змінюємо й нових не вигадуємо. Назви роботодавця, центру й компаній не публікуємо.
 - Форма: honeypot і перевірка на сервері вже на етапі заглушки; відправлення лише після підключення Resend. Ключ Resend вносить Nataliia сама; файли `.env*` не відкриваємо.
 
-**About (погоджено 20.12.2026, Tactile / Sculptural).** Заголовок із `text-shadow-relief`, плита `rounded-slab shadow-slab p-slab` із двома заднішими шарами та зерном, перехід `SectionTransition` із трьох кіл. Майбутня ітерація (виразніша опукла типографіка, помітніші шари, єдиний рельєф для всіх заголовків) — `docs/homepage.md`, розділ 14.
+**About (погоджено 20.12.2026, Tactile / Sculptural).** Заголовок — Velvet Typography (з 27.12.2026, як і інші секції головної), плита `rounded-slab shadow-slab p-slab` із двома заднішими шарами та зерном, перехід `SectionTransition` із трьох кіл. Майбутня ітерація (виразніша опукла типографіка, помітніші шари) — `docs/homepage.md`, розділ 14.
 
 ## Форма заявки
 

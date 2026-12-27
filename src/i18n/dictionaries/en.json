@@ -89,7 +89,7 @@
     "success": "Thank you! Your message has been sent. I will reply within two working days.",
     "failure": "Your message could not be sent. Try again in a moment or contact me by email.",
     "honeypot": "Do not fill in this field",
-    "allWays": "All ways to contact me"
+    "allWays": "View the Contact page"
   },
   "footer": {
     "name": "Nataliia Rusanova",
@@ -105,8 +105,8 @@
     "story": {
       "title": "In brief",
       "paragraphs": [
-        "For me, design starts with the person. Psychology is the foundation of this approach: understanding what someone feels and expects before offering them a form.",
-        "Communication and creativity complete this perspective. Today, I bring them together in digital design."
+        "For me, design starts with the person. Psychology is the foundation of this approach: understanding what someone feels and expects before designing for them.",
+        "Communication and creativity complete this perspective. Today, I bring all three together in digital design."
       ]
     },
     "journey": {
@@ -114,7 +114,7 @@
       "psychology": {
         "title": "Psychologist",
         "meta": "2.5 years",
-        "text": "Listening, observing, understanding needs: this experience underpins my human-centred design."
+        "text": "Listening, observing, understanding needs: this experience underpins my human-centred approach to design."
       },
       "events": {
         "title": "Premium events",
@@ -146,7 +146,7 @@
       "principles": [
         {
           "title": "Human needs.",
-          "text": "Starting with the people who will use the design."
+          "text": "Starting with the people the design is for."
         },
         {
           "title": "Clarity.",

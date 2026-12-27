@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { VelvetFilters } from "@/foundations/VelvetFilters";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale } from "@/i18n/locales";
 
@@ -20,6 +21,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <main>
       <FirstScreen text={text} />
+      {/* фільтри заголовків секцій (`text-velvet-md`) */}
+      <VelvetFilters />
       <PageSection>
         <ExpertiseSection text={text.expertise} />
       </PageSection>

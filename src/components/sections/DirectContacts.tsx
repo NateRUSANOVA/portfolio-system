@@ -18,7 +18,7 @@ export function DirectContacts({ text }: { text: Dictionary }) {
         <li key={href}>
           <a
             href={href}
-            className="inline-flex min-h-tap items-center font-sans text-caption text-ink-muted underline underline-offset-4 transition duration-quiet ease-quiet hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+            className="inline-flex min-h-tap min-w-tap items-center font-sans text-caption text-ink-muted underline underline-offset-4 transition duration-quiet ease-quiet hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
           >
             {label}
           </a>

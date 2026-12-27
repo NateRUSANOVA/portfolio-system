@@ -6,7 +6,7 @@ import { CopyEmail } from "./CopyEmail";
 
 /** Головне посилання каналу: адреса пошти та WhatsApp одного рівня. */
 const channelLink =
-  "inline-flex min-h-tap min-w-0 items-center rounded-control font-sans text-body wrap-anywhere text-ink underline-offset-4 transition duration-quiet ease-quiet hover:text-accent hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none xl:text-lead";
+  "inline-flex min-h-tap min-w-0 items-center rounded-control font-sans text-body wrap-anywhere text-ink underline-offset-4 transition duration-quiet ease-quiet hover:text-accent hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none";
 
 /** Значок каналу в тій самій манері, що й у правій панелі. */
 function ChannelIcon({ id }: { id: QuickContactId }) {
@@ -20,7 +20,7 @@ function ChannelIcon({ id }: { id: QuickContactId }) {
       strokeWidth="1.4"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-8 shrink-0 text-accent"
+      className="size-6 shrink-0 text-accent"
     >
       {contactIcons[id]}
     </svg>
@@ -43,7 +43,7 @@ export function Direct({ text }: { text: Dictionary }) {
       <ul className="flex flex-col">
         {email && (
           <li className="flex flex-col pb-6 lg:pb-1">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-6">
               <ChannelIcon id="email" />
               <a href={`mailto:${email}`} className={channelLink}>
                 <span>
@@ -63,7 +63,7 @@ export function Direct({ text }: { text: Dictionary }) {
         )}
         {whatsapp && (
           <li className="flex flex-col pt-6 lg:pt-2">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-6">
               <ChannelIcon id="whatsapp" />
               <a href={`https://wa.me/${whatsapp}`} aria-describedby="whatsapp-note" className={channelLink}>
                 {text.contacts.whatsapp.title}

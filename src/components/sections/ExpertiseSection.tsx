@@ -8,7 +8,7 @@ import type { Dictionary } from "@/i18n/getDictionary";
 export function ExpertiseSection({ text }: { text: Dictionary["expertise"] }) {
   return (
     <section id="expertise" aria-labelledby="expertise-title" className="flex flex-col gap-8 lg:gap-grid-xl">
-      <h2 id="expertise-title" className="font-display text-display">
+      <h2 id="expertise-title" className="font-display text-display text-ink text-velvet-md">
         {text.title}
       </h2>
       <ol className="grid max-w-text gap-8 lg:max-w-none lg:grid-cols-3 lg:gap-x-grid-xl lg:gap-y-4">

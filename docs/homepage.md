@@ -102,7 +102,7 @@
 
 Зміст (скорочено 26.12.2026): заголовок, три речення у двох абзацах (розділ 8.3) і посилання на `/{lang}/about`. Фото не додаємо.
 
-Візуальне рішення (погоджено 20.12.2026, Tactile / Sculptural): заголовок — Cormorant `text-display` із рельєфом `text-shadow-relief`; текст лежить на матовій графітовій плиті (`rounded-slab`, `shadow-slab`, внутрішній відступ `p-slab`, зерно `grain`, м'яке світло зверху-ліворуч) із двома заднішими шарами, зсунутими вниз і вправо, різного тону й закруглення (одна архітектурна форма, не рамки). Перший абзац — Cormorant `text-heading`, другий — Manrope `text-body`, `ink-muted`; під ним тихе текстове посилання `text-body` з підкресленням. Від `lg` заголовок займає першу колонку триколонкової сітки, плита — дві інші (як у «Mes compétences»).
+Візуальне рішення (погоджено 20.12.2026, Tactile / Sculptural): заголовок — Cormorant `text-display`, з етапу 6 ДЗ5 (27.12.2026) — Velvet Typography (`text-ink text-velvet-md`, як і в «Mes compétences» та «Contact»; замість `text-shadow-relief`); текст лежить на матовій графітовій плиті (`rounded-slab`, `shadow-slab`, внутрішній відступ `p-slab`, зерно `grain`, м'яке світло зверху-ліворуч) із двома заднішими шарами, зсунутими вниз і вправо, різного тону й закруглення (одна архітектурна форма, не рамки). Перший абзац — Cormorant `text-heading`, другий — Manrope `text-body`, `ink-muted`; під ним тихе текстове посилання `text-body` з підкресленням. Від `lg` заголовок займає першу колонку триколонкової сітки, плита — дві інші (як у «Mes compétences»).
 
 Перехід між «Mes compétences» й «À propos de moi» — `SectionTransition` (`src/components/sections/SectionTransition.tsx`): один багатошаровий асиметричний круглий рельєф із трьох зміщених кіл на правому краї, майже на дві третини за межами екрана; нульова висота, `aria-hidden`, `overflow-x-clip` (без горизонтальної прокрутки), видимо лише в межах поля сторінки.
 
@@ -261,7 +261,7 @@
 
 Mon parcours relie la psychologie, la communication et la création.
 
-Formée au UX/UI Design, je développe aujourd’hui mes compétences en UX/UI Engineering et en intelligence artificielle. J’aborde le design avec une attention particulière aux besoins humains, à la clarté et à l’esthétique.
+Formée en design UX/UI, je développe aujourd’hui mes compétences en UX/UI Engineering et en intelligence artificielle. J’aborde le design avec une attention particulière aux besoins humains, à la clarté et à l’esthétique.
 
 Посилання: «En savoir plus sur moi».
 
@@ -303,7 +303,7 @@ With training in UX/UI Design, I am currently developing my skills in UX/UI Engi
 | Успіх | Merci ! Votre message a bien été envoyé. Je vous répondrai dans un délai de deux jours ouvrés. | Thank you! Your message has been sent. I will reply within two working days. | Дякую! Ваше повідомлення надіслано. Я відповім протягом двох робочих днів. |
 | Збій з альтернативою | Votre message n’a pas pu être envoyé. Réessayez dans un instant ou contactez-moi par e-mail. | Your message could not be sent. Try again in a moment or contact me by email. | Не вдалося надіслати повідомлення. Спробуйте ще раз за мить або напишіть мені на електронну пошту. |
 | Заглушка (лише етап 1) | Version de test : vos données ont été vérifiées, mais le message n’a pas été envoyé. | Test version: your details were checked, but the message has not been sent. | Тестова версія: ваші дані перевірено, але повідомлення не надіслано. |
-| Посилання на сторінку «Контакти» | Tous les moyens de me contacter | All ways to contact me | Усі способи зв’язку зі мною |
+| Посилання на сторінку «Контакти» | Voir la page Contact | View the Contact page | Перейти на сторінку «Контакти» |
 
 ### 8.5 Honeypot
 
@@ -403,13 +403,13 @@ With training in UX/UI Design, I am currently developing my skills in UX/UI Engi
 - Біолюмінесценція — лише можливий експеримент, не частина задуму.
 - Нові токени руху та світла спершу погоджуємо.
 
-## 14. Майбутня візуальна ітерація: рельєфна типографіка та шари (не реалізовано)
+## 14. Майбутня візуальна ітерація: рельєфна типографіка та шари (пізніше)
 
-Зафіксовано 20.12.2026. Зараз ці зміни **не робимо**.
+Зафіксовано 20.12.2026. Єдиний стиль заголовків секцій реалізовано 27.12.2026 (Velvet Typography; третій пункт списку). Решту зараз **не робимо**.
 
 - Виразніша опукла скульптурна типографіка заголовків замість ефекту гравіювання: літери мають читатися як тіло, що піднімається над поверхнею, а не як врізані.
 - Трохи помітніша тональна різниця між трьома шарами плити «À propos de moi» (особливо на 375 px, де шари ледь видно).
-- Єдиний стиль рельєфних заголовків усіх секцій («Mes compétences», «À propos de moi», пізніше Contact): один токен рельєфу й один спосіб застосування. Зараз рельєф має лише заголовок About.
+- Єдиний стиль рельєфних заголовків усіх секцій («Mes compétences», «À propos de moi», пізніше Contact): один токен рельєфу й один спосіб застосування. **Зроблено 27.12.2026.**
 - Асиметричний багатошаровий круглий рельєф також із лівого боку сторінки, без дзеркальної симетрії відносно правого (інший розмір, зсув і кількість видимої частини).
 - Виразніша тональна різниця між шарами круглих рельєфів (зараз шари ледь відрізняються на графітовому тлі).
 - Відмовитися від виразного зовнішнього блакитно-фіолетового контуру CTA, який виникає при фокусі. Світіння має бути частиною самого скляного матеріалу, а не окремою рамкою.

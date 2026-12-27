@@ -10,7 +10,7 @@
 
 - Адреси: `/fr/about`, `/en/about`, `/uk/about`.
 - Шапку й футер дає спільний layout; сторінка їх не додає.
-- Головна сторінка не змінюється.
+- Етап 2 не змінював головну. На етапі 6 (редакторські правки) тексти цієї сторінки уточнено; обидва описи в `experience` — 16 px (`text-body`).
 - Навігація (етап 5): пункт «Про мене» веде на цю сторінку — [layout.md](layout.md).
 - Додаткового фото немає.
 - Назви роботодавця, центру й компаній та місце центру не публікуємо.
@@ -46,21 +46,21 @@
 
 **FR — En quelques mots**
 
-Pour moi, le design commence par la personne. La psychologie est le socle de cette approche : comprendre ce qu’une personne ressent et attend avant de lui proposer une forme.
+Pour moi, le design commence par la personne. La psychologie est le socle de cette approche : comprendre ce qu’une personne ressent et attend avant de concevoir pour elle.
 
-La communication et la création complètent ce regard. Aujourd’hui, je les réunis dans le design numérique.
+La communication et la création complètent ce regard. Aujourd’hui, je réunis ces trois dimensions dans le design numérique.
 
 **EN — In brief**
 
-For me, design starts with the person. Psychology is the foundation of this approach: understanding what someone feels and expects before offering them a form.
+For me, design starts with the person. Psychology is the foundation of this approach: understanding what someone feels and expects before designing for them.
 
-Communication and creativity complete this perspective. Today, I bring them together in digital design.
+Communication and creativity complete this perspective. Today, I bring all three together in digital design.
 
 **UK — Коротко про мене**
 
-Для мене дизайн починається з людини. Психологія — основа цього підходу: спершу зрозуміти, що людина відчуває й очікує, а вже потім пропонувати форму.
+Для мене дизайн починається з людини. Психологія — основа цього підходу: спершу зрозуміти, що людина відчуває й очікує, а вже потім проєктувати для неї.
 
-Комунікація та творчість доповнюють цей погляд. Сьогодні я поєдную їх у цифровому дизайні.
+Комунікація та творчість доповнюють цей погляд. Сьогодні я поєдную всі три напрями в цифровому дизайні.
 
 ### 3.3 `journey` ✏️
 
@@ -70,13 +70,13 @@ Communication and creativity complete this perspective. Today, I bring them toge
 | --- | --- | --- | --- |
 | 1. Назва | Psychologue | Psychologist | Психологиня |
 | 1. Строк | 2 ans et demi | 2.5 years | 2,5 року |
-| 1. Текст | Écouter, observer, comprendre les besoins : cette expérience fonde mon design centré sur l’humain. | Listening, observing, understanding needs: this experience underpins my human-centred design. | Слухати, спостерігати, розуміти потреби: цей досвід — основа мого людиноцентричного дизайну. |
+| 1. Текст | Écouter, observer, comprendre les besoins : cette expérience est le fondement de mon approche du design, centrée sur l’humain. | Listening, observing, understanding needs: this experience underpins my human-centred approach to design. | Слухати, спостерігати, розуміти потреби: цей досвід — основа мого людиноцентричного підходу до дизайну. |
 | 2. Назва | Événementiel premium | Premium events | Організація заходів преміального сегмента |
 | 2. Строк | 15 ans | 15 years | 15 років |
 | 3. Назва | Médiation | Mediation | Медіація |
 | 3. Позначка | Aujourd’hui · Suisse | Current role · Switzerland | Сьогодні · Швейцарія |
 | 4. Назва | Design numérique | Digital design | Цифровий дизайн |
-| 4. Текст | Formée au UX/UI Design, je développe mes compétences en UX/UI Engineering et en intelligence artificielle. | Trained in UX/UI Design, I am developing my skills in UX/UI Engineering and artificial intelligence. | Маю підготовку з UX/UI дизайну й розвиваю навички в UX/UI Engineering та штучному інтелекті. |
+| 4. Текст | Formée en design UX/UI, je développe mes compétences en UX/UI Engineering et en intelligence artificielle. | Trained in UX/UI Design, I am developing my skills in UX/UI Engineering and artificial intelligence. | Маю підготовку з UX/UI дизайну й розвиваю навички в UX/UI Engineering та штучному інтелекті. |
 
 Порядок шарів (хронологію) погоджено.
 
@@ -86,13 +86,13 @@ Communication and creativity complete this perspective. Today, I bring them toge
 
 **Médiation / Mediation / Медіація** ✏️
 
-- FR: La communication entre les cultures, l’observation des comportements et la création de supports d’information clairs et accessibles dans un environnement multilingue.
+- FR: La communication interculturelle, l’observation des comportements et la création de supports d’information clairs et accessibles dans un environnement multilingue.
 - EN: Communicating across cultures, observing behaviour and creating clear, accessible information materials in a multilingual environment.
 - UK: Міжкультурна комунікація, спостереження за поведінкою людей і створення зрозумілих та доступних інформаційних матеріалів у багатомовному середовищі.
 
 **Secteur industriel / Industrial sector / Виробнича сфера** ✅ (назва блоку ✏️)
 
-- FR: Mon expérience dans le secteur industriel m’a également permis de développer une approche rigoureuse, une attention particulière aux détails et une sensibilité à l’optimisation des processus et au contrôle qualité.
+- FR: Mon expérience dans le secteur industriel m’a également permis de développer une approche rigoureuse, une attention particulière aux détails et une bonne compréhension de l’optimisation des processus et du contrôle qualité.
 - EN: My experience in the industrial sector also helped me develop a rigorous approach, strong attention to detail and an understanding of process optimisation and quality control.
 - UK: Досвід роботи у виробничій сфері також допоміг мені розвинути системний підхід, уважність до деталей, розуміння оптимізації процесів і контролю якості.
 
@@ -103,9 +103,9 @@ Communication and creativity complete this perspective. Today, I bring them toge
 | | FR | EN | UK |
 | --- | --- | --- | --- |
 | Філософія ✅ | Allier beauté et sens par la simplicité. | Bringing beauty and purpose together through simplicity. | Поєднувати красу й сенс через простоту. |
-| Принцип 1 ✏️ | **Les besoins humains.** Partir des personnes qui vont utiliser le design. | **Human needs.** Starting with the people who will use the design. | **Потреби людини.** Починати з тих, хто користуватиметься дизайном. |
+| Принцип 1 ✏️ | **Les besoins humains.** Partir des personnes à qui le design s’adresse. | **Human needs.** Starting with the people the design is for. | **Потреби людини.** Починати з тих, для кого створюється дизайн. |
 | Принцип 2 ✏️ | **La clarté.** Rendre l’information facile à comprendre. | **Clarity.** Making information easy to understand. | **Зрозумілість.** Робити інформацію легкою для сприйняття. |
-| Принцип 3 ✏️ | **L’esthétique.** Donner à l’usage une forme soignée. | **Aesthetics.** Giving function a considered form. | **Естетика.** Надавати функції продуману форму. |
+| Принцип 3 ✏️ | **L’esthétique.** Soigner la forme au service de l’usage. | **Aesthetics.** Giving function a considered form. | **Естетика.** Надавати функції продуману форму. |
 
 ### 3.6 `write` ✏️
 
@@ -135,7 +135,7 @@ Sculptural Minimalism + Ice Glass: графіт, матові поверхні, 
 | `approach` | крупна філософія, принципи — зміщеними рядками |
 | `write` | заголовок і кнопка «Ice Glass» (`IceGlassCta`, без змін), круглий рельєф ліворуч |
 
-**Заголовки — Soft Velvet Embossing** (погоджено): Cormorant, молочно-білі літери з округлою матовою поверхнею, без бічних шарів і ореолу; SVG-фільтри `text-velvet-*` підібрані під розмір. Заголовки головної не змінюються.
+**Заголовки — Soft Velvet Embossing** (погоджено): Cormorant, молочно-білі літери з округлою матовою поверхнею, без бічних шарів і ореолу; SVG-фільтри `text-velvet-*` підібрані під розмір. З етапу 6 ДЗ5 (27.12.2026) так само оформлені заголовки трьох секцій головної; перший екран без змін.
 
 **Фінальний шар шляху — Champagne Pearl** (погоджено): `surface-pearl`, `#E6DED6 → #CDC3BE → #A5A0A5 → #5B5D64 → #292A2E`; темний текст лише на світлій частині, без блакиті та сяйва. Текст по центру круга з широкими боковими полями; на телефоні нижнє поле більше, щоб текст не заходив на графіт.
 

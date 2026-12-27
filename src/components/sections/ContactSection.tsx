@@ -21,7 +21,7 @@ export function ContactSection({ locale, text: dictionary }: { locale: Locale; t
       className="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:gap-x-grid-xl"
     >
       <div className="flex max-w-text flex-col gap-4">
-        <h2 id="contact-title" className="font-display text-display">
+        <h2 id="contact-title" className="font-display text-display text-ink text-velvet-md">
           {text.title}
         </h2>
         <p className="font-sans text-lead text-ink-muted">{text.responseTime}</p>

@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/locales";
 /**
  * À propos de moi: заголовок, короткий текст і посилання на сторінку «Про мене». Ширину, поля й відступи між секціями
  * задає сторінка (`src/app/[lang]/page.tsx`).
- * Tactile / Sculptural: заголовок — рельєфні літери, текст — на матовій графітовій плиті з трьох
+ * Tactile / Sculptural: заголовок — Velvet Typography, текст — на матовій графітовій плиті з трьох
  * об'ємних шарів. До `lg` — одна колонка; від `lg` — та сама триколонкова сітка, що й у
  * «Mes compétences»: заголовок у першій колонці, поверхня в двох інших.
  */
@@ -20,7 +20,7 @@ export function AboutSection({ locale, text }: { locale: Locale; text: Dictionar
     >
       <h2
         id="about-title"
-        className="font-display text-display text-shadow-relief text-ink-muted lg:pt-slab"
+        className="font-display text-display text-ink text-velvet-md lg:pt-slab"
       >
         {text.title}
       </h2>
