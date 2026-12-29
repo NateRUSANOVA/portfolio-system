@@ -12,7 +12,7 @@ export default function KeystaticLayout({ children }: { children: React.ReactNod
   return (
     <html lang="en">
       <body>
-        {process.env.NODE_ENV === "development" && <KeystaticApp />}
+        <KeystaticApp />
         {children}
       </body>
     </html>

@@ -11,5 +11,6 @@ make_public_plan.py
 # local build output, logs and tool settings: Vercel builds everything itself
 public/storybook
 *storybook.log
+.env*
 tsconfig.tsbuildinfo
 .claude

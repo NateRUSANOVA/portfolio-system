@@ -25,7 +25,7 @@
 - Tailwind CSS v4, підключений через `@tailwindcss/turbopack` у `next.config.ts`.
 - Storybook 10 (`@storybook/nextjs-vite`) з аддонами docs і a11y.
 - Шрифти: Cormorant Garamond і Manrope через `next/font` (`src/app/fonts.ts`).
-- Keystatic (`@keystatic/core`, `@keystatic/next`): адмінка кейсів, поки лише локальний режим (розділ «Кейси та Keystatic»).
+- Keystatic (`@keystatic/core`, `@keystatic/next`): адмінка кейсів; на живому сайті GitHub-режим, локально — local (розділ «Кейси та Keystatic»).
 - Хостинг: Vercel, проєкт `portfolio-system`. Репозиторій: GitHub `NateRUSANOVA/portfolio-system`. Точні версії пакетів — у `package.json`.
 
 Команди: `npm run dev` (локальний сайт, http://localhost:3000), `npm run storybook` (дизайн-система, http://localhost:6006), `npm run lint`, `npm run build` (спершу Storybook у `public/storybook`, потім сайт; на сайті — `/storybook/`), `npm run build-storybook`.
@@ -86,7 +86,9 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 
 Модель даних — [docs/works.md](docs/works.md), реалізація — `keystatic.config.ts`.
 
-- **Адмінка:** `npm run dev`, потім http://localhost:3000/keystatic. Мова — англійська. Поза `next dev` адмінка й `/api/keystatic` відповідають 404. GitHub-режим не підключений: лише за окремим завданням.
+- **Адмінка:** `npm run dev`, потім http://localhost:3000/keystatic. Мова — англійська. Локально — local mode (пише у файли проєкту).
+- **GitHub-режим:** production-збірка (живий сайт) або локально `NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev` і http://127.0.0.1:3000/keystatic. Репозиторій `NateRUSANOVA/portfolio-system`, без `branchPrefix`: кожне збереження — коміт прямо в `main`, тобто публікація. Перед локальною роботою — `git pull`.
+- **Ключі GitHub App** (створюється через екран налаштування Keystatic, записує їх у `.env`): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`; для живого сайту вони ж потрібні у Vercel (Production). Без них сайт збирається, а `/api/keystatic` відповідає 503.
 - **Колекція Work:** одна для трьох мов; запис — `src/content/work/<slug>/`. `index.mdoc` — спільні поля, тексти й французький вміст; `en/content.mdoc`, `uk/content.mdoc` — вміст EN і UK.
 - **Редактор:** `fields.markdoc`, власних редакторів не пишемо. FR по центру, EN і UK збоку. Зображення — лише блоками Photo, Detail, Gallery, Before / after (обовʼязковий `alt`); Space — проміжок.
 - **Slug** вводиться вручну: `a-z`, `0-9`, дефіси.

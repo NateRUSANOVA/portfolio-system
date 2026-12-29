@@ -2,13 +2,22 @@ import { makeRouteHandler } from "@keystatic/next/route-handler";
 
 import config from "../../../../../keystatic.config";
 
-const handlers = makeRouteHandler({ config });
+/*
+ * Без ключів GitHub App обробник Keystatic поза `next dev` кидає помилку ще під час збірки.
+ * Тоді його не створюємо: сайт збирається, а запити адмінки отримують 503.
+ * У `next dev` ключі не обов’язкові: так працюють локальний режим і екран створення GitHub App.
+ */
+const isReady =
+  process.env.NODE_ENV === "development" ||
+  Boolean(
+    process.env.KEYSTATIC_GITHUB_CLIENT_ID &&
+      process.env.KEYSTATIC_GITHUB_CLIENT_SECRET &&
+      process.env.KEYSTATIC_SECRET,
+  );
 
-// Локальний режим читає й пише файли проєкту: поза `next dev` цих адрес немає.
-const guard = (handler: (request: Request) => Promise<Response>) => (request: Request) =>
-  process.env.NODE_ENV === "development"
-    ? handler(request)
-    : new Response("Not found", { status: 404 });
+const handlers = isReady ? makeRouteHandler({ config }) : null;
 
-export const GET = guard(handlers.GET);
-export const POST = guard(handlers.POST);
+const notConfigured = () => new Response("Keystatic is not configured", { status: 503 });
+
+export const GET = handlers?.GET ?? notConfigured;
+export const POST = handlers?.POST ?? notConfigured;

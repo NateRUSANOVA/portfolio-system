@@ -2,11 +2,20 @@
  * Адмінка Keystatic і модель кейсів (docs/works.md). Мова адмінки — англійська.
  * Обов’язковість «для публікації» тут не перевіряється: у чернетці ці поля можуть бути порожні.
  */
-import { collection, config, fields } from "@keystatic/core";
+import { collection, config, fields, type Config } from "@keystatic/core";
 import { block } from "@keystatic/core/content-components";
 
 /** Папку зі slug Keystatic додає сам: `public/images/work/<slug>/…`. */
 const imageStorage = { directory: "public/images/work", publicPath: "/images/work/" };
+
+/**
+ * Опублікований сайт зберігає кейси комітами в `main`, локально — у файли проєкту.
+ * `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` вмикає GitHub-режим і локально.
+ */
+const storage: Config["storage"] =
+  process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1"
+    ? { kind: "github", repo: "NateRUSANOVA/portfolio-system" }
+    : { kind: "local" };
 
 const projectTypes = [
   { label: "Real project", value: "real" },
@@ -126,7 +135,7 @@ const translation = (label: string) =>
   );
 
 export default config({
-  storage: { kind: "local" },
+  storage,
   locale: "en-US",
   ui: { brand: { name: "Portfolio" } },
   collections: {

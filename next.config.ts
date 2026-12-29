@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // GitHub-режим Keystatic локально працює через 127.0.0.1.
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
   // Сторінки читають кейси з файлів: без цього на Vercel їх може не бути поруч із серверним кодом.
