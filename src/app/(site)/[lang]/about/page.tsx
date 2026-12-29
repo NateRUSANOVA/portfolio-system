@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { VelvetFilters } from "@/foundations/VelvetFilters";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale } from "@/i18n/locales";
+import { openGraph } from "@/seo/openGraph";
 
 import { Approach } from "./_sections/Approach";
 import { Experience } from "./_sections/Experience";
@@ -17,7 +18,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const text = getDictionary(lang);
-  return { title: text.aboutPage.metaTitle, description: text.meta.description };
+  const title = text.aboutPage.metaTitle;
+  const { description } = text.meta;
+  return { title, description, openGraph: openGraph(lang, title, description) };
 }
 
 /** «Про мене» (docs/about.md). Шапку й футер дає спільний layout. */

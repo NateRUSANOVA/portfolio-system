@@ -29,6 +29,10 @@
     "about": "About me",
     "contact": "Contact"
   },
+  "works": {
+    "all": "All projects",
+    "other": "Other projects"
+  },
   "contacts": {
     "email": {
       "label": "Email",

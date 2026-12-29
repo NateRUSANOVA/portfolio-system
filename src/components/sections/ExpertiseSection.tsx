@@ -2,7 +2,7 @@ import type { Dictionary } from "@/i18n/getDictionary";
 
 /**
  * Mes compétences: заголовок і три компетенції. Ширину, поля й відступи між секціями
- * задає сторінка (`src/app/[lang]/page.tsx`).
+ * задає сторінка (`src/app/(site)/[lang]/page.tsx`).
  * До `lg` — один стовпчик (від `md` у колонці `max-w-text`), від `lg` — три колонки.
  */
 export function ExpertiseSection({ text }: { text: Dictionary["expertise"] }) {

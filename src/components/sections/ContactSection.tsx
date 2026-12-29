@@ -8,7 +8,7 @@ import { DirectContacts } from "./DirectContacts";
 
 /**
  * Contact: заголовок, строк відповіді та форма. Ширину, поля й відступи між секціями
- * задає сторінка (`src/app/[lang]/page.tsx`).
+ * задає сторінка (`src/app/(site)/[lang]/page.tsx`).
  * До `lg` — один стовпчик (форма в колонці `max-w-text`), від `lg` — дві колонки.
  */
 export function ContactSection({ locale, text: dictionary }: { locale: Locale; text: Dictionary }) {

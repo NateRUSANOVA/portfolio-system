@@ -29,6 +29,10 @@
     "about": "Про мене",
     "contact": "Контакти"
   },
+  "works": {
+    "all": "Усі проєкти",
+    "other": "Інші проєкти"
+  },
   "contacts": {
     "email": {
       "label": "Email",

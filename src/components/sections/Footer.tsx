@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { LocaleSwitcher } from "@/app/[lang]/_shared/LocaleSwitcher";
+import { LocaleSwitcher } from "@/app/(site)/[lang]/_shared/LocaleSwitcher";
 import type { Dictionary } from "@/i18n/getDictionary";
 import type { Locale } from "@/i18n/locales";
 
@@ -8,7 +8,7 @@ import { CurrentYear } from "./CurrentYear";
 
 /**
  * Footer: ім’я з роком, посилання на «Про мене» та «Контакти», перемикач мов і «наверх». Ширину, поля й відступи задає
- * сторінка (`src/app/[lang]/page.tsx`).
+ * сторінка (`src/app/(site)/[lang]/page.tsx`).
  * До `lg` — стопкою (ім’я, посилання, мови, «наверх»); від `lg` — в один рядок: ім’я ліворуч, решта праворуч.
  */
 export function Footer({ locale, text, nav }: { locale: Locale; text: Dictionary["footer"]; nav: Dictionary["nav"] }) {

@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/sections/ContactForm";
 import { VelvetFilters } from "@/foundations/VelvetFilters";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale } from "@/i18n/locales";
+import { openGraph } from "@/seo/openGraph";
 
 import { Direct } from "./_sections/Direct";
 
@@ -12,7 +13,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const text = getDictionary(lang);
-  return { title: text.contactPage.metaTitle, description: text.meta.description };
+  const title = text.contactPage.metaTitle;
+  const { description } = text.meta;
+  return { title, description, openGraph: openGraph(lang, title, description) };
 }
 
 /** «Контакти» (docs/contact.md). Шапку й футер дає спільний layout. */

@@ -30,7 +30,7 @@ const motion = "transition duration-quiet ease-quiet motion-reduce:transition-no
 
 const link = [
   "group flex min-h-tap min-w-tap items-center gap-3 rounded-control px-4 py-2 font-sans text-menu",
-  "lg:gap-2 lg:px-2 lg:whitespace-nowrap xl:gap-3 xl:px-4",
+  "xl:gap-2 xl:px-2 xl:whitespace-nowrap",
   motion,
   "hover:bg-surface-hover hover:text-ink active:shadow-pressed",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
@@ -49,20 +49,20 @@ const markerState = {
   idle: "border-transparent group-hover:border-accent group-focus-visible:border-accent",
 };
 
-// До `lg` список лежить поверх контенту; від `lg` це горизонтальний ряд без панелі.
+// До `xl` список лежить поверх контенту; від `xl` це горизонтальний ряд без панелі.
 const panel = [
-  "max-lg:absolute max-lg:top-full max-lg:z-10 max-lg:mt-2 max-lg:w-max",
-  "max-lg:rounded-card max-lg:border max-lg:border-ink-muted max-lg:p-3",
-  "max-lg:bg-glass max-lg:shadow-raised max-lg:backdrop-blur-glass",
+  "max-xl:absolute max-xl:top-full max-xl:z-10 max-xl:mt-2 max-xl:w-max",
+  "max-xl:rounded-card max-xl:border max-xl:border-ink-muted max-xl:p-3",
+  "max-xl:bg-glass max-xl:shadow-raised max-xl:backdrop-blur-glass",
 ].join(" ");
 
 const alignment = {
-  start: { root: "items-start", panel: "max-lg:left-0" },
-  end: { root: "items-end", panel: "max-lg:right-0" },
+  start: { root: "items-start", panel: "max-xl:left-0" },
+  end: { root: "items-end", panel: "max-xl:right-0" },
 };
 
 /**
- * Меню сайту: горизонтальний ряд від `lg`, а на вужчому екрані — кнопка, що відкриває меню поверх контенту.
+ * Меню сайту: горизонтальний ряд від `xl`, а на вужчому екрані — кнопка, що відкриває меню поверх контенту.
  * Позицію на сторінці задає батьківський елемент.
  */
 export function Navigation({ items, activeId, label, menuLabel, align = "start" }: NavigationProps) {
@@ -116,7 +116,7 @@ export function Navigation({ items, activeId, label, menuLabel, align = "start" 
       onBlur={closeWhenFocusLeaves}
       className={`relative flex flex-col ${alignment[align].root}`}
     >
-      <div className="lg:hidden">
+      <div className="xl:hidden">
         <Button
           ref={toggleRef}
           variant="secondary"
@@ -136,7 +136,7 @@ export function Navigation({ items, activeId, label, menuLabel, align = "start" 
 
       <ul
         id={listId}
-        className={`flex flex-col gap-2 lg:flex-row lg:gap-0 xl:gap-2 ${panel} ${alignment[align].panel} ${open ? "" : "max-lg:hidden"}`}
+        className={`flex flex-col gap-2 xl:flex-row xl:gap-0 ${panel} ${alignment[align].panel} ${open ? "" : "max-xl:hidden"}`}
       >
         {items.map((item) => {
           const state = item.id === activeId ? "active" : "idle";

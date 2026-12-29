@@ -5,9 +5,11 @@ import { Footer } from "@/components/sections/Footer";
 import { getDictionary } from "@/i18n/getDictionary";
 import { isLocale, locales } from "@/i18n/locales";
 
-import { fontVariableClasses } from "../fonts";
+import { openGraph } from "@/seo/openGraph";
+
+import { fontVariableClasses } from "../../fonts";
 import { SiteHeader } from "./_shared/SiteHeader";
-import "../globals.css";
+import "../../globals.css";
 
 export function generateStaticParams() {
   return locales.map(({ code }) => ({ lang: code }));
@@ -15,7 +17,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? getDictionary(lang).meta : {};
+  if (!isLocale(lang)) return {};
+  const { meta } = getDictionary(lang);
+  return { ...meta, openGraph: openGraph(lang, meta.title, meta.description) };
 }
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {

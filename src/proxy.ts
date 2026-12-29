@@ -1,6 +1,11 @@
+import { createReader } from "@keystatic/core/reader";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { defaultLocale, isLocale, localeCookie, type Locale } from "@/i18n/locales";
+
+import keystaticConfig from "../keystatic.config";
+
+const reader = createReader(process.cwd(), keystaticConfig);
 
 /** Мова браузера: перша з підтримуваних у порядку переваги відвідувача. */
 function fromBrowser(header: string | null): Locale | undefined {
@@ -17,8 +22,32 @@ function fromBrowser(header: string | null): Locale | undefined {
     .find(isLocale);
 }
 
-/** `/` → запамʼятана мова → мова браузера → мова за замовчуванням. */
-export function proxy(request: NextRequest) {
+/**
+ * Кейса немає або це чернетка. Якщо кейси прочитати не вдалося, повертає `false`:
+ * тоді рішення лишається за самою сторінкою (вона теж не показує чернетки).
+ */
+async function isHiddenCase(slug: string): Promise<boolean> {
+  try {
+    const slugs = await reader.collections.work.list();
+    if (!slugs.length) return false;
+    if (!slugs.includes(slug)) return true;
+    return (await reader.collections.work.read(slug))?.draft === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * `/` → запамʼятана мова → мова браузера → мова за замовчуванням.
+ * `/{lang}/works/{slug}` → чернетки та невідомі адреси отримують справжній код 404: сама сторінка
+ * з Cache Components уже почала б відповідь із кодом 200.
+ */
+export async function proxy(request: NextRequest) {
+  const [, , , slug] = request.nextUrl.pathname.split("/");
+  if (slug) {
+    return (await isHiddenCase(slug)) ? NextResponse.rewrite(new URL("/_not-found", request.url)) : NextResponse.next();
+  }
+
   const saved = request.cookies.get(localeCookie)?.value;
   const locale = isLocale(saved)
     ? saved
@@ -27,4 +56,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL(`/${locale}`, request.url));
 }
 
-export const config = { matcher: "/" };
+export const config = { matcher: ["/", "/:lang(fr|en|uk)/works/:slug"] };

@@ -7,8 +7,9 @@ import { hasContacts, SiteContacts } from "./SiteContacts";
 
 /**
  * Спільна шапка всіх сторінок: прозорий шар поверх верху сторінки, прокручується разом із нею.
- * До `lg` — кнопка меню та мови. Від `lg` — один ряд: меню ліворуч, швидкі контакти й мови
- * праворуч, під рядом тонка лінія. Шар не перехоплює натискання: їх приймає лише його вміст.
+ * До `lg` — кнопка меню та мови. Від `lg` — також швидкі контакти й тонка лінія під рядом.
+ * Горизонтальне меню — від `xl`: на 1024 px пункти всіх мов в один ряд не вміщаються.
+ * Шар не перехоплює натискання: їх приймає лише його вміст.
  */
 export function SiteHeader({ locale, text }: { locale: Locale; text: Dictionary }) {
   return (
@@ -18,7 +19,7 @@ export function SiteHeader({ locale, text }: { locale: Locale; text: Dictionary 
         className="pointer-events-auto relative mx-auto flex max-w-content items-start justify-between gap-4 lg:items-center lg:pb-2"
       >
         <MainNavigation locale={locale} text={text} />
-        <div className="flex items-center gap-2 xl:gap-8">
+        <div className="flex items-center gap-2">
           {hasContacts && (
             <div className="hidden lg:block">
               <SiteContacts text={text} compact />

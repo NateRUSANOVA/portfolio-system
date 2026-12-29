@@ -9,6 +9,8 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { SectionTransition } from "@/components/sections/SectionTransition";
 import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
+import { WorksSection } from "@/components/sections/WorksSection";
+import { getCases } from "@/works/getCases";
 
 import { FirstScreen } from "./_first-screen/FirstScreen";
 
@@ -17,6 +19,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
 
   const text = getDictionary(lang);
+  const cases = await getCases(lang);
 
   return (
     <main>
@@ -26,6 +29,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <PageSection>
         <ExpertiseSection text={text.expertise} />
       </PageSection>
+      {cases.length > 0 && (
+        <PageSection joined>
+          <WorksSection locale={lang} text={text} cases={cases} />
+        </PageSection>
+      )}
       <SectionTransition />
       <PageSection joined>
         <AboutSection locale={lang} text={text.about} />

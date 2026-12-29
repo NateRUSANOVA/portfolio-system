@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/locales";
 
 /**
  * Пункти головного меню з позначкою поточної сторінки. «Компетенції» — якір на головній,
- * тому поточною сторінкою не позначається. «Роботи» (`work`) приховано, доки немає кейсів.
+ * тому поточною сторінкою не позначається. «Роботи» активні також на сторінці кейса.
  */
 export function MainNavigation({ locale, text }: { locale: Locale; text: Dictionary }) {
   // другий сегмент адреси — сторінка; порожній — головна
@@ -17,6 +17,7 @@ export function MainNavigation({ locale, text }: { locale: Locale; text: Diction
   const items = [
     { id: "home", href: `/${locale}`, label: text.nav.home },
     { id: "expertise", href: `/${locale}#expertise`, label: text.nav.expertise },
+    { id: "works", href: `/${locale}/works`, label: text.nav.work },
     { id: "about", href: `/${locale}/about`, label: text.nav.about },
     { id: "contact", href: `/${locale}/contact`, label: text.nav.contact },
   ];
