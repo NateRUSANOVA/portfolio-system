@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { defaultLocale, isLocale, localeCookie, type Locale } from "@/i18n/locales";
 
+import { canPreview, draftModeCookie, tokenCookie } from "@/works/previewAccess";
+
 import keystaticConfig from "../keystatic.config";
 
 const reader = createReader(process.cwd(), keystaticConfig);
@@ -38,6 +40,17 @@ async function isHiddenCase(slug: string): Promise<boolean> {
 }
 
 /**
+ * Запит із Preview: є cookie Draft Mode, а в GitHub-режимі ще й вхід із правом запису.
+ * Саму cookie Draft Mode перевіряє Next.js: без дійсної сторінка чернетку не читає.
+ */
+async function isPreview(request: NextRequest): Promise<boolean> {
+  if (!request.cookies.has(draftModeCookie)) return false;
+  if (keystaticConfig.storage.kind === "local") return true;
+  const token = request.cookies.get(tokenCookie)?.value;
+  return token ? canPreview(token) : false;
+}
+
+/**
  * `/` → запамʼятана мова → мова браузера → мова за замовчуванням.
  * `/{lang}/works/{slug}` → чернетки та невідомі адреси отримують справжній код 404: сама сторінка
  * з Cache Components уже почала б відповідь із кодом 200.
@@ -45,7 +58,8 @@ async function isHiddenCase(slug: string): Promise<boolean> {
 export async function proxy(request: NextRequest) {
   const [, , , slug] = request.nextUrl.pathname.split("/");
   if (slug) {
-    return (await isHiddenCase(slug)) ? NextResponse.rewrite(new URL("/_not-found", request.url)) : NextResponse.next();
+    const hidden = (await isHiddenCase(slug)) && !(await isPreview(request));
+    return hidden ? NextResponse.rewrite(new URL("/_not-found", request.url)) : NextResponse.next();
   }
 
   const saved = request.cookies.get(localeCookie)?.value;

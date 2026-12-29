@@ -9,7 +9,7 @@ import { VelvetFilters } from "@/foundations/VelvetFilters";
 import { getDictionary } from "@/i18n/getDictionary";
 import { defaultLocale, isLocale } from "@/i18n/locales";
 import { openGraph } from "@/seo/openGraph";
-import { getCase, getCases } from "@/works/getCases";
+import { getCase, getCases, getPublishedCases } from "@/works/getCases";
 
 import { CaseContent } from "./_content/CaseContent";
 
@@ -18,7 +18,7 @@ import { CaseContent } from "./_content/CaseContent";
 export const instant = false;
 
 export async function generateStaticParams() {
-  const cases = await getCases(defaultLocale);
+  const cases = await getPublishedCases(defaultLocale);
   // Cache Components вимагає хоча б один параметр: заглушка веде на 404
   return cases.length ? cases.map(({ slug }) => ({ slug })) : [{ slug: "__none__" }];
 }

@@ -94,6 +94,7 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 - **Slug** вводиться вручну: `a-z`, `0-9`, дефіси.
 - **Зображення:** `public/images/work/<slug>/`, `<slug>` Keystatic додає сам. Картинки з блоків зберігають назву файла, і тека спільна для трьох мов: різні картинки мають різні назви, `cover.*` і `ogImage.*` зайняті.
 - **На сайті:** `/{lang}/works` і `/{lang}/works/{slug}`; читання — `src/works/getCases.ts`. `draft: true` і невідомий `slug` дають 404 (перевірка в `src/proxy.ts`). Вигляд тимчасовий: `WorkCard`, без обкладинки — `src/assets/work-card-cover.jpg`.
+- **Preview чернеток:** `previewUrl` → `src/app/api/preview/start`, доступ і читання з GitHub — `src/works/preview.ts`, `previewAccess.ts` (деталі — docs/works.md). Поза Preview чернетки дають 404.
 - **Ще не зроблено:** погоджений дизайн карток і сторінки кейса, перевірка полів «для публікації», назви категорій і типів проєкту у словниках.
 - **Публічність:** усе закомічене й запушене (також чернетки та картинки) бачать усі.
 

@@ -8,6 +8,7 @@ import { isLocale, locales } from "@/i18n/locales";
 import { openGraph } from "@/seo/openGraph";
 
 import { fontVariableClasses } from "../../fonts";
+import { PreviewBanner } from "./_shared/PreviewBanner";
 import { SiteHeader } from "./_shared/SiteHeader";
 import "../../globals.css";
 
@@ -31,6 +32,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={lang} className={fontVariableClasses.join(" ")}>
       <body>
+        <PreviewBanner locale={lang} text={text.preview} />
         <div className="relative">
           <SiteHeader locale={lang} text={text} />
           {children}

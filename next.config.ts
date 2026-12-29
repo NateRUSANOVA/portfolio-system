@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Сторінки читають кейси з файлів: без цього на Vercel їх може не бути поруч із серверним кодом.
   outputFileTracingIncludes: { "/**": ["./src/content/work/**/*"] },
+  // Preview чернеток показує картинки прямо з репозиторію, ще до деплою.
+  images: {
+    remotePatterns: [new URL("https://raw.githubusercontent.com/NateRUSANOVA/portfolio-system/**")],
+  },
   // Дані форми не пишуться в журнал (docs/homepage.md, розділ 9): `next dev` інакше друкує аргументи дій.
   logging: { serverFunctions: false },
   // Storybook лежить статичними файлами в public/storybook, а Next.js не відкриває index.html сам.

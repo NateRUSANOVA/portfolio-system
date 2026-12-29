@@ -5,10 +5,12 @@ import { cacheLife } from "next/cache";
 import type { Locale } from "@/i18n/locales";
 
 import keystaticConfig from "../../keystatic.config";
+import { getPreview, type Preview } from "./preview";
 
 /*
  * Читання кейсів Keystatic (docs/works.md). Чернетки (`draft: true`) відсіюються тут,
- * тому жодна сторінка сайту їх не отримує.
+ * тому жодна сторінка сайту їх не отримує. Виняток — авторизований Preview (`preview.ts`):
+ * дані з GitHub, разом із чернетками, без кешу.
  */
 
 const reader = createReader(process.cwd(), keystaticConfig);
@@ -35,14 +37,14 @@ function cacheCases() {
   else cacheLife("max");
 }
 
-async function readPublished() {
-  const entries = await reader.collections.work.all();
+async function readEntries(source: Preview["reader"], withDrafts = false) {
+  const entries = await source.collections.work.all();
   return entries
-    .filter(({ entry }) => !entry.draft)
+    .filter(({ entry }) => withDrafts || !entry.draft)
     .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0) || a.slug.localeCompare(b.slug));
 }
 
-type Entry = Awaited<ReturnType<typeof readPublished>>[number];
+type Entry = Awaited<ReturnType<typeof readEntries>>[number];
 
 function summarize({ slug, entry }: Entry, locale: Locale): CaseSummary {
   const text = entry[locale];
@@ -102,25 +104,52 @@ const markdocConfig: Config = {
   },
 };
 
-/** Опубліковані кейси за `order`. */
-export async function getCases(locale: Locale): Promise<CaseSummary[]> {
-  "use cache";
-  cacheCases();
-
-  return (await readPublished()).map((entry) => summarize(entry, locale));
-}
-
-/** Опублікований кейс із вмістом; `null` — такого немає або це чернетка. */
-export async function getCase(locale: Locale, slug: string): Promise<Case | null> {
-  "use cache";
-  cacheCases();
-
-  const found = (await readPublished()).find((entry) => entry.slug === slug);
-  if (!found) return null;
-
-  const { node } = await found.entry[locale].content();
+async function buildCase(entry: Entry, locale: Locale): Promise<Case> {
+  const { node } = await entry.entry[locale].content();
   // `use cache` повертає лише прості обʼєкти, а не класи Markdoc
   const content: RenderableTreeNode = JSON.parse(JSON.stringify(Markdoc.transform(node, markdocConfig)));
 
-  return { ...summarize(found, locale), content };
+  return { ...summarize(entry, locale), content };
+}
+
+/** Замінює шляхи картинок кейса на адреси з GitHub. */
+function withImages<T>(data: T, imageUrl: Preview["imageUrl"]): T {
+  const keys = ["cover", "socialImage", "image", "before", "after"];
+  return JSON.parse(JSON.stringify(data), (key, value) =>
+    keys.includes(key) && typeof value === "string" && value.startsWith("/images/") ? imageUrl(value) : value,
+  );
+}
+
+/** Опубліковані кейси за `order`. Для `generateStaticParams`, де запиту відвідувача ще немає. */
+export async function getPublishedCases(locale: Locale): Promise<CaseSummary[]> {
+  "use cache";
+  cacheCases();
+
+  return (await readEntries(reader)).map((entry) => summarize(entry, locale));
+}
+
+async function getPublishedCase(locale: Locale, slug: string): Promise<Case | null> {
+  "use cache";
+  cacheCases();
+
+  const found = (await readEntries(reader)).find((entry) => entry.slug === slug);
+  return found ? buildCase(found, locale) : null;
+}
+
+/** Кейси для сторінок: опубліковані, а в Preview — усі, разом із чернетками. */
+export async function getCases(locale: Locale): Promise<CaseSummary[]> {
+  const preview = await getPreview();
+  if (!preview) return getPublishedCases(locale);
+
+  const entries = await readEntries(preview.reader, true);
+  return withImages(entries.map((entry) => summarize(entry, locale)), preview.imageUrl);
+}
+
+/** Кейс із вмістом; `null` — такого немає або це чернетка поза Preview. */
+export async function getCase(locale: Locale, slug: string): Promise<Case | null> {
+  const preview = await getPreview();
+  if (!preview) return getPublishedCase(locale, slug);
+
+  const found = (await readEntries(preview.reader, true)).find((entry) => entry.slug === slug);
+  return found ? withImages(await buildCase(found, locale), preview.imageUrl) : null;
 }

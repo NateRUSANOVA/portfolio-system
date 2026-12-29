@@ -178,5 +178,9 @@
       "whatsappNote": "Messages écrits uniquement."
     },
     "formTitle": "Écrire via le formulaire"
+  },
+  "preview": {
+    "notice": "Mode aperçu : les brouillons sont masqués pour les visiteurs ordinaires du site.",
+    "exit": "Quitter l’aperçu"
   }
 }

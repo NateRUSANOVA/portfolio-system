@@ -8,13 +8,15 @@ import { block } from "@keystatic/core/content-components";
 /** Папку зі slug Keystatic додає сам: `public/images/work/<slug>/…`. */
 const imageStorage = { directory: "public/images/work", publicPath: "/images/work/" };
 
+export const repo = "NateRUSANOVA/portfolio-system";
+
 /**
  * Опублікований сайт зберігає кейси комітами в `main`, локально — у файли проєкту.
  * `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` вмикає GitHub-режим і локально.
  */
 const storage: Config["storage"] =
   process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1"
-    ? { kind: "github", repo: "NateRUSANOVA/portfolio-system" }
+    ? { kind: "github", repo }
     : { kind: "local" };
 
 const projectTypes = [
@@ -147,6 +149,8 @@ export default config({
       entryLayout: "content",
       format: { contentField: ["fr", "content"] },
       columns: ["order", "draft"],
+      // кнопка «Preview» у записі (src/app/api/preview/start)
+      previewUrl: "/api/preview/start?slug={slug}",
       schema: {
         name: fields.slug({
           name: { label: "Name", validation: { isRequired: true } },

@@ -178,5 +178,9 @@
       "whatsappNote": "Written messages only."
     },
     "formTitle": "Use the form"
+  },
+  "preview": {
+    "notice": "Preview mode: drafts are hidden from regular site visitors.",
+    "exit": "Exit preview"
   }
 }
