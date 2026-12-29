@@ -30,6 +30,16 @@
     "contact": "Контакти"
   },
   "works": {
+    "competencies": {
+      "art-direction": "Артдирекція",
+      "visual-communication": "Візуальна комунікація",
+      "brand-experience": "Досвід взаємодії з брендом",
+      "ux-research": "UX-дослідження",
+      "ui-design": "UI-дизайн",
+      "responsive-design": "Адаптивний дизайн",
+      "information-design": "Інформаційний дизайн",
+      "wayfinding": "Навігація в просторі"
+    },
     "all": "Усі проєкти",
     "other": "Інші проєкти"
   },

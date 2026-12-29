@@ -1,5 +1,6 @@
 import placeholder from "@/assets/work-card-cover.jpg";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
+import { getDictionary } from "@/i18n/getDictionary";
 import type { Locale } from "@/i18n/locales";
 import type { CaseSummary } from "@/works/getCases";
 
@@ -17,6 +18,7 @@ type Props = { locale: Locale; cases: CaseSummary[]; headingLevel?: 2 | 3 };
 export function WorksGrid({ locale, cases, headingLevel = 3 }: Props) {
   if (!cases.length) return null;
   const { list, sizes } = columns[Math.min(cases.length, 3) as 1 | 2 | 3];
+  const names: Record<string, string> = getDictionary(locale).works.competencies;
 
   return (
     <ul className={`grid gap-grid-sm lg:gap-grid-lg ${list}`}>
@@ -27,6 +29,9 @@ export function WorksGrid({ locale, cases, headingLevel = 3 }: Props) {
             href={`/${locale}/works/${item.slug}`}
             title={item.title}
             description={item.summary}
+            role={item.role}
+            years={item.years}
+            tags={item.competencies.map((value) => names[value]).filter(Boolean)}
             // розміри — лише підказка браузеру: картка сама обрізає обкладинку, не розтягуючи
             cover={item.cover ? { src: item.cover, width: 1600, height: 900 } : placeholder}
             coverAlt={item.cover ? item.coverAlt : ""}

@@ -9,6 +9,12 @@ export type WorkCardProps = {
   title: string;
   /** Короткий опис, уже перекладений. */
   description: string;
+  /** Роль у проєкті, уже перекладена. Порожня — не показується. */
+  role?: string;
+  /** Рік або проміжок років. */
+  years?: string;
+  /** Теги, уже перекладені. Не клікабельні. */
+  tags?: readonly string[];
   /** Обкладинка, імпортована з `src/assets`. */
   cover: StaticImageData;
   /** Опис обкладинки. Порожній, якщо зображення нічого не додає до назви. */
@@ -34,11 +40,14 @@ const link = [
   "after:absolute after:inset-0 after:rounded-card",
 ].join(" ");
 
-/** Клікабельна картка роботи: обкладинка, назва та короткий опис. */
+/** Клікабельна картка роботи: обкладинка, назва, роль і рік, короткий опис, теги. */
 export function WorkCard({
   href,
   title,
   description,
+  role,
+  years,
+  tags = [],
   cover,
   coverAlt = "",
   headingLevel = 3,
@@ -60,7 +69,22 @@ export function WorkCard({
             {title}
           </Link>
         </Heading>
+        {(role || years) && (
+          <p className="flex flex-wrap gap-x-4 gap-y-2 font-sans text-caption text-ink wrap-break-word">
+            {role && <span>{role}</span>}
+            {years && <span>{years}</span>}
+          </p>
+        )}
         <p className="font-sans text-body text-ink-muted wrap-break-word">{description}</p>
+        {tags.length > 0 && (
+          <ul className="flex flex-wrap gap-2 pt-2">
+            {tags.map((tag) => (
+              <li key={tag} className="rounded-control border border-line px-3 py-2 font-sans text-caption text-ink-muted wrap-break-word">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </article>
   );

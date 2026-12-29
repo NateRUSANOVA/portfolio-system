@@ -30,6 +30,16 @@
     "contact": "Contact"
   },
   "works": {
+    "competencies": {
+      "art-direction": "Direction artistique",
+      "visual-communication": "Communication visuelle",
+      "brand-experience": "Expérience de marque",
+      "ux-research": "Recherche UX",
+      "ui-design": "Design UI",
+      "responsive-design": "Design responsive",
+      "information-design": "Design de l’information",
+      "wayfinding": "Signalétique"
+    },
     "all": "Tous les projets",
     "other": "Autres projets"
   },

@@ -21,6 +21,8 @@ export type CaseSummary = {
   summary: string;
   role: string;
   years: string;
+  /** Значення поля `competencies`; назви — `works.competencies` у словниках. */
+  competencies: readonly string[];
   tools: readonly string[];
   /** Шлях у `public/`; `null` — обкладинки ще немає. */
   cover: string | null;
@@ -58,6 +60,7 @@ function summarize({ slug, entry }: Entry, locale: Locale): CaseSummary {
     summary: text.summary,
     role: text.role,
     years: !yearStart ? "" : ongoing ? `${yearStart} —` : end && end !== yearStart ? `${yearStart}–${end}` : `${yearStart}`,
+    competencies: entry.competencies,
     tools: entry.tools.filter(Boolean),
     cover: entry.cover,
     coverAlt: text.coverAlt,
