@@ -26,6 +26,7 @@
 - Storybook 10 (`@storybook/nextjs-vite`) з аддонами docs і a11y.
 - Шрифти: Cormorant Garamond і Manrope через `next/font` (`src/app/fonts.ts`).
 - Keystatic (`@keystatic/core`, `@keystatic/next`): адмінка кейсів; на живому сайті GitHub-режим, локально — local (розділ «Кейси та Keystatic»).
+- Анімації: GSAP (`gsap`, `@gsap/react`); правила — розділ «Анімації».
 - Хостинг: Vercel, проєкт `portfolio-system`. Репозиторій: GitHub `NateRUSANOVA/portfolio-system`. Точні версії пакетів — у `package.json`.
 
 Команди: `npm run dev` (локальний сайт, http://localhost:3000), `npm run storybook` (дизайн-система, http://localhost:6006), `npm run lint`, `npm run build` (спершу Storybook у `public/storybook`, потім сайт; на сайті — `/storybook/`), `npm run build-storybook`.
@@ -58,6 +59,7 @@ src/app/
   fonts.ts             шрифти (спільні для сайту та Storybook)
 src/content/work/      кейси, створені в адмінці
 src/works/             читання кейсів для сайту
+src/animations/        анімації GSAP: `gsap.ts` (підключення) і спільні компоненти руху
 src/seo/               теги Open Graph; тимчасова картинка — `public/og.jpg`
 public/images/work/    зображення кейсів (так само)
 src/i18n/              `locales.ts`, `getDictionary.ts`, `dictionaries/{fr,en,uk}.json`
@@ -69,6 +71,18 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 ```
 
 Імпорт `@/...` веде в `src/...`.
+
+## Анімації
+
+Для анімацій на сайті використовуємо **GSAP**. Інших бібліотек руху не додаємо. Станом на 30.12.2026 GSAP лише підключений, анімацій ще немає.
+
+- **Де код:** `src/animations/`. `gsap.ts` — єдине місце реєстрації плагінів (`useGSAP`, `ScrollTrigger`); `gsap`, `ScrollTrigger` і `useGSAP` імпортуються тільки з `@/animations/gsap`. Спільні прийоми (поява блока при прокручуванні, послідовна поява карток) — окремі клієнтські компоненти в тій самій теці; сторінки лише обгортають ними вміст і лишаються серверними.
+- **У React:** код руху — всередині `useGSAP` зі `scope` (ref), щоб анімації прибиралися разом із компонентом.
+- **Доступність:** рух лише в `gsap.matchMedia()` за умови `prefers-reduced-motion: no-preference`; без нього все видно одразу.
+- **Видимість і швидкість:** вміст видимий без JavaScript (не ховаємо в CSS чи розмітці в очікуванні анімації). Перший екран і найбільший елемент (LCP) не ховаємо. Анімуємо `transform` і `opacity`.
+- **Значення:** характер руху відповідає `duration-quiet` і `ease-quiet`; нові значення погоджуються.
+- **Порівняння:** результати PageSpeed до анімацій — `docs/dz7-report.md`.
+- **Скіли GSAP:** `gsap-*` (`.agents/skills/`, посилання в `.claude/skills/`).
 
 ## Мови
 
