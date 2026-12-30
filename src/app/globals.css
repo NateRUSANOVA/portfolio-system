@@ -2,6 +2,9 @@
 
 /* Зібраний Storybook не є джерелом класів: .gitignore під час деплою через CLI не завантажується. */
 @source not "../../public/storybook";
+/* Інструкції скілів — теж не джерело класів. */
+@source not "../../.agents";
+@source not "../../.claude";
 
 /*
  * Дизайн-токени «Fluid Sculpture — Quiet Light».
