@@ -8,7 +8,7 @@ export function Story({ text }: { text: Dictionary["aboutPage"]["story"] }) {
       <h2 id="story-title" className="font-display text-display text-ink text-velvet-md lg:pt-slab">
         {text.title}
       </h2>
-      <div className="relative mr-4 md:mr-6 lg:col-span-2">
+      <div data-reveal className="relative mr-4 md:mr-6 lg:col-span-2">
         <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-6 rounded-slab rounded-tl-card bg-linear-to-br from-surface/30 to-canvas shadow-slab md:translate-x-6 md:translate-y-8" />
         <div aria-hidden className="absolute inset-0 translate-x-2 translate-y-3 rounded-slab rounded-bl-card bg-linear-to-br from-surface to-surface/30 shadow-slab md:translate-x-3 md:translate-y-4" />
         <div className="relative isolate overflow-hidden rounded-slab bg-surface p-slab shadow-slab">

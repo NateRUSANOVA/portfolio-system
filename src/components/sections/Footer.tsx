@@ -22,11 +22,11 @@ export function Footer({ locale, text, nav }: { locale: Locale; text: Dictionary
       id="footer"
       className="flex flex-col gap-4 border-t border-line/50 pt-6 lg:flex-row lg:items-center lg:justify-between"
     >
-      <p className="font-sans text-caption text-ink-muted">
+      <p data-reveal className="font-sans text-caption text-ink-muted">
         © <CurrentYear /> {text.name}
       </p>
       <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-8">
-        <ul className="flex flex-wrap gap-x-6">
+        <ul data-reveal data-reveal-group className="flex flex-wrap gap-x-6">
           {pages.map((page) => (
             <li key={page.href}>
               <Link
@@ -38,7 +38,9 @@ export function Footer({ locale, text, nav }: { locale: Locale; text: Dictionary
             </li>
           ))}
         </ul>
-        <LocaleSwitcher locale={locale} label={text.language} />
+        <div data-reveal data-reveal-group>
+          <LocaleSwitcher locale={locale} label={text.language} />
+        </div>
         <a
           href="#top"
           className="flex min-h-tap items-center gap-2 rounded-control font-sans text-switch text-ink-muted transition duration-quiet ease-quiet hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"

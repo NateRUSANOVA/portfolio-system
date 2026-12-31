@@ -24,7 +24,7 @@ export function AboutSection({ locale, text }: { locale: Locale; text: Dictionar
       >
         {text.title}
       </h2>
-      <div className="relative lg:col-span-2">
+      <div data-reveal className="relative lg:col-span-2">
         {/* три об'ємні шари однієї форми: кожен глибший шар зсунутий вниз і вправо
             та має інший тон і закруглення, тож вони читаються як єдина архітектурна споруда */}
         <div

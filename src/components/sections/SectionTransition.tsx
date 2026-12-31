@@ -8,7 +8,7 @@
 export function SectionTransition() {
   return (
     <div aria-hidden className="pointer-events-none relative h-0 overflow-x-clip">
-      <div className="absolute top-0 right-0 aspect-square w-1/6 translate-x-2/3 -translate-y-3/4 md:w-1/10 lg:w-1/8 xl:w-1/5">
+      <div data-reveal className="absolute top-0 right-0 aspect-square w-1/6 translate-x-2/3 -translate-y-3/4 md:w-1/10 lg:w-1/8 xl:w-1/5">
         {/* задній шар: найглибший, вдавлений */}
         <div className="absolute inset-0 rounded-full bg-linear-to-br from-canvas to-surface/50 shadow-pressed" />
         {/* середній шар: зсунутий вниз ліворуч, поверхня на світлі */}

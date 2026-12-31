@@ -36,13 +36,13 @@ export function Direct({ text }: { text: Dictionary }) {
   const [user, domain] = email.split("@");
 
   return (
-    <section id="direct" aria-labelledby="direct-title" className="flex max-w-text flex-col gap-6 lg:gap-12">
+    <section data-intro="3" id="direct" aria-labelledby="direct-title" className="flex max-w-text flex-col gap-6 lg:gap-12">
       <h2 id="direct-title" className="font-display text-heading text-ink text-velvet-sm">
         {page.title}
       </h2>
       <ul className="flex flex-col">
         {email && (
-          <li className="flex flex-col pb-6 lg:pb-1">
+          <li data-reveal className="flex flex-col pb-6 lg:pb-1">
             <div className="flex items-center gap-6">
               <ChannelIcon id="email" />
               <a href={`mailto:${email}`} className={channelLink}>
@@ -62,7 +62,7 @@ export function Direct({ text }: { text: Dictionary }) {
           <li aria-hidden className="h-px bg-linear-to-r from-line via-line to-transparent" />
         )}
         {whatsapp && (
-          <li className="flex flex-col pt-6 lg:pt-2">
+          <li data-reveal className="flex flex-col pt-6 lg:pt-2">
             <div className="flex items-center gap-6">
               <ChannelIcon id="whatsapp" />
               <a href={`https://wa.me/${whatsapp}`} aria-describedby="whatsapp-note" className={channelLink}>

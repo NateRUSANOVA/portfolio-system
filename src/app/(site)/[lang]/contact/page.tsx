@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { FirstScreenIntro } from "@/animations/FirstScreenIntro";
+import { ScrollReveal } from "@/animations/ScrollReveal";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { VelvetFilters } from "@/foundations/VelvetFilters";
 import { getDictionary } from "@/i18n/getDictionary";
@@ -27,6 +29,8 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
   return (
     <main className="relative isolate overflow-x-clip md:min-h-screen-min">
+      <FirstScreenIntro />
+      <ScrollReveal />
       <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10" />
       <VelvetFilters />
 
@@ -37,16 +41,16 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
           <div aria-hidden className="pearl-light pointer-events-none absolute -top-section-md -left-section-md -z-10 size-orb-lg lg:left-1/2 lg:-translate-x-1/2" />
 
           <section id="top" aria-labelledby="contact-page-title" className="flex max-w-text flex-col gap-2 lg:col-span-2 lg:items-center lg:justify-self-center lg:text-center">
-            <h1 id="contact-page-title" className="pb-2 font-display text-display text-ink text-velvet-md">
+            <h1 data-intro="0" id="contact-page-title" className="pb-2 font-display text-display text-ink text-velvet-md">
               {text.contact.title}
             </h1>
-            <p className="font-sans text-lead text-ink">{text.contact.responseTime}</p>
-            <p className="font-sans text-body text-ink-muted">{text.contactPage.invite}</p>
+            <p data-intro="1" className="font-sans text-lead text-ink">{text.contact.responseTime}</p>
+            <p data-intro="2" className="font-sans text-body text-ink-muted">{text.contactPage.invite}</p>
           </section>
 
           <Direct text={text} />
 
-          <section id="form" aria-labelledby="form-title" className="form-quiet flex max-w-text flex-col gap-6">
+          <section data-intro="4" id="form" aria-labelledby="form-title" className="form-quiet flex max-w-text flex-col gap-6">
             <h2 id="form-title" className="font-display text-heading text-ink text-velvet-sm">
               {text.contactPage.formTitle}
             </h2>

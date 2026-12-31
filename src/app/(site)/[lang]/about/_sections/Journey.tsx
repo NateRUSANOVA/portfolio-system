@@ -76,7 +76,7 @@ function Layer({
   tone?: string;
 }) {
   return (
-    <li className={`relative ${className}`}>
+    <li data-reveal className={`relative ${className}`}>
       <div className={`relative isolate h-full overflow-hidden shadow-slab ${tone} ${surface}`}>
         <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 to-transparent ${light}`} />
         {children}
