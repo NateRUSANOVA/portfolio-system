@@ -1,3 +1,4 @@
+import { CardList } from "@/animations/CardList";
 import placeholder from "@/assets/work-card-cover.jpg";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
 import { getDictionary } from "@/i18n/getDictionary";
@@ -13,18 +14,18 @@ const columns = {
 } as const;
 
 /** Картки проєктів із Keystatic: список робіт, головна та «Інші проєкти». Вигляд тимчасовий. */
-type Props = { locale: Locale; cases: CaseSummary[]; headingLevel?: 2 | 3; introFrom?: number };
+type Props = { locale: Locale; cases: CaseSummary[]; headingLevel?: 2 | 3 };
 
-export function WorksGrid({ locale, cases, headingLevel = 3, introFrom }: Props) {
+export function WorksGrid({ locale, cases, headingLevel = 3 }: Props) {
   if (!cases.length) return null;
   const { list, sizes } = columns[Math.min(cases.length, 3) as 1 | 2 | 3];
   const names: Record<string, string> = getDictionary(locale).works.competencies;
 
   return (
-    <ul className={`grid gap-grid-sm lg:gap-grid-lg ${list}`}>
+    <CardList className={`grid gap-grid-sm lg:gap-grid-lg ${list}`}>
       {cases.map((item, index) => (
         // три картки у двох стовпцях: остання займає весь ряд
-        <li key={item.slug} data-intro={introFrom === undefined ? undefined : introFrom + index} className={`grid ${cases.length === 3 && index === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}>
+        <li key={item.slug} className={`grid ${cases.length === 3 && index === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}>
           <WorkCard
             href={`/${locale}/works/${item.slug}`}
             title={item.title}
@@ -40,6 +41,6 @@ export function WorksGrid({ locale, cases, headingLevel = 3, introFrom }: Props)
           />
         </li>
       ))}
-    </ul>
+    </CardList>
   );
 }

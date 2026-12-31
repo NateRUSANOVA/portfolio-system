@@ -17,20 +17,20 @@ const FOOTER = { duration: 0.75, stagger: 0.15, rise: 14 };
 const CONTENT = "h1,h2,h3,h4,p,li,figure,img,blockquote,label,input,textarea,button,a";
 /** Позначені вручну: поверхні, рядки й декор, що рухаються разом із власним вмістом. */
 const MARKED = "[data-reveal],[data-intro]";
-/** Усередині цих елементів нічого окремо не рухаємо (картка проєкту, група у футері — одне ціле). */
-const WHOLE = "p,h1,h2,h3,h4,a,button,figure,li:has(> article),[data-reveal-group]";
+/** Усередині цих елементів нічого окремо не рухаємо (група у футері — одне ціле). */
+const WHOLE = "p,h1,h2,h3,h4,a,button,figure,[data-reveal-group]";
 
 function collect(roots: Element[]) {
   const all = roots.flatMap((root) => [...root.querySelectorAll<HTMLElement>(`${CONTENT},${MARKED}`)]);
   const usable = all.filter((el) => {
+    // картки веде `CardList`
+    if (el.closest("[data-cards]")) return false;
     if (el.parentElement?.closest(WHOLE)) return false;
     if (el.matches(MARKED)) return true;
     return !el.closest("[aria-hidden]:not([aria-hidden=false]), .sr-only");
   });
   // контейнер без позначки поступається своїм елементам
-  return usable.filter(
-    (el) => el.matches(MARKED) || el.matches("li:has(> article)") || !usable.some((other) => other !== el && el.contains(other)),
-  );
+  return usable.filter((el) => el.matches(MARKED) || !usable.some((other) => other !== el && el.contains(other)));
 }
 
 /**

@@ -40,7 +40,7 @@ export default async function WorksPage({ params }: PageProps<"/[lang]/works">) 
           <h1 data-intro="0" id="works-title" className="font-display text-display text-ink text-velvet-md">
             {text.nav.work}
           </h1>
-          <WorksGrid locale={lang} cases={cases} headingLevel={2} introFrom={1} />
+          <WorksGrid locale={lang} cases={cases} headingLevel={2} />
         </section>
       </div>
     </main>

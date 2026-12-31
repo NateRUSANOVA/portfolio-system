@@ -398,6 +398,12 @@
     animation: intro-failsafe 1ms linear 3s forwards;
   }
 
+  /* картки кейсів (`src/animations/CardList.tsx`) */
+  [data-cards]:not([data-cards-shown]) > li {
+    opacity: 0;
+    animation: intro-failsafe 1ms linear 3s forwards;
+  }
+
   /* великі кола: зсув окремою властивістю, їхнє `translate` (позиція) не змінюється */
   [data-intro-shift]:not([data-intro-done]) {
     transform: translateY(var(--intro-shift, 0px));
