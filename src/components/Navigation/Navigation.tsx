@@ -33,7 +33,7 @@ const link = [
   "xl:gap-2 xl:px-2 xl:whitespace-nowrap",
   motion,
   "hover:bg-surface-hover hover:text-ink active:shadow-pressed",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  "outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
 ].join(" ");
 
 // Активний пункт видно не лише за кольором тексту: перед ним світиться заповнене коло.

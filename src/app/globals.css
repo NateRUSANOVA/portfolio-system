@@ -343,6 +343,16 @@
     /* сіро-блакитний відтінок, ≈ 3,9:1 щодо поля */
     border-color: color-mix(in srgb, var(--color-accent) 65%, var(--color-canvas));
   }
+  /* наведення, фокус і натискання: правила вище перебивають стани з `controlClassName` */
+  & :is(input, textarea):enabled:hover {
+    background-color: color-mix(in srgb, var(--color-surface-hover) 60%, var(--color-canvas));
+  }
+  & :is(input, textarea):not([aria-invalid="true"]):enabled:is(:hover, :focus-visible) {
+    border-color: var(--color-accent);
+  }
+  & :is(input, textarea):enabled:active {
+    background-color: var(--color-canvas);
+  }
 
   /* єдиний головний акцент: кнопка надсилання, Ice Glass */
   & button[type="submit"] {

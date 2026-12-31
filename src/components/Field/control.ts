@@ -6,7 +6,8 @@ export const controlClassName = [
   "font-sans text-body text-ink placeholder:text-ink-muted",
   "transition duration-quiet ease-quiet motion-reduce:transition-none",
   "enabled:hover:border-ink enabled:hover:bg-surface-hover",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  "enabled:active:border-accent enabled:active:bg-surface",
+  "outline-accent focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2",
   // помилка: колір і товща лінія; текст зі значком показує Field
   "aria-invalid:border-2 aria-invalid:border-danger aria-invalid:enabled:hover:border-danger",
   "disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-ink-muted",

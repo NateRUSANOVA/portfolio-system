@@ -8,7 +8,7 @@ export function IceGlassCta({ href, children }: { href: string; children: string
   return (
     <a
       href={href}
-      className="group relative isolate inline-flex min-h-tap rounded-control font-sans text-button text-ink shadow-raised backdrop-blur-glass transition duration-quiet ease-quiet hover:shadow-glow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent active:translate-y-px active:shadow-pressed motion-reduce:transition-none"
+      className="group relative isolate inline-flex min-h-tap rounded-control font-sans text-button text-ink shadow-raised backdrop-blur-glass transition duration-quiet ease-quiet hover:shadow-glow outline-accent focus-visible:outline-2 focus-visible:outline-offset-4 active:translate-y-px active:shadow-pressed motion-reduce:transition-none"
     >
       {/* тіло скла: напівпрозорий блакитний, світліший зверху-ліворуч */}
       <span

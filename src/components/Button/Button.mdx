@@ -31,10 +31,12 @@ import * as ButtonStories from "./Button.stories";
 | | `primary` (головна) | `secondary` (другорядна) |
 | --- | --- | --- |
 | default | заливка `accent`, текст `canvas`, `shadow-raised` | без заливки, межа `ink-muted`, текст `ink` |
-| hover | `accent-hover`, `shadow-glow` | `surface-hover`, межа `accent`, `shadow-glow` |
-| pressed | `accent-pressed`, `shadow-pressed` | `canvas`, межа `accent`, `shadow-pressed` |
-| focus (клавіатура) | контур `accent` із відступом | контур `accent` із відступом |
+| hover | `accent-hover`, `shadow-glow`, підіймається на 1 px | `surface-hover`, межа `accent`, `shadow-glow`, підіймається на 1 px |
+| pressed | `accent-pressed`, `shadow-pressed`, опускається на 1 px | `canvas`, межа `accent`, `shadow-pressed`, опускається на 1 px |
+| focus (клавіатура) | контур `accent` із відступом, з’являється одразу | контур `accent` із відступом, з’являється одразу |
 | disabled | `surface`, пунктирна межа `ink-muted`, текст `ink-muted` | без заливки, пунктирна межа `ink-muted`, текст `ink-muted` |
+
+Переходи між станами тривають `duration-quiet` (200 мс) з кривою `ease-quiet` і зроблені класами Tailwind, без GSAP. Контур фокуса не анімується. Вимкнена кнопка не рухається. Якщо в системі обмежено рух, переходів і зсувів немає, колір і світло змінюються одразу.
 
 Темна скульптурна версія головної кнопки ще не реалізована: до неї повернемося після візуальної перевірки.
 

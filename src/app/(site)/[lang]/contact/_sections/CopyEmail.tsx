@@ -37,7 +37,7 @@ export function CopyEmail({
       <button
         type="button"
         onClick={copy}
-        className="inline-flex min-h-tap cursor-pointer items-center gap-2 rounded-control font-sans text-caption text-ink-muted underline-offset-4 transition duration-quiet ease-quiet hover:text-ink hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+        className="inline-flex min-h-tap cursor-pointer items-center gap-2 rounded-control font-sans text-caption text-ink-muted underline-offset-4 transition duration-quiet ease-quiet hover:text-ink hover:underline outline-accent focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:active:translate-y-px motion-reduce:transition-none"
       >
         <svg
           viewBox="0 0 24 24"

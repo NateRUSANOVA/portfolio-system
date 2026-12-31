@@ -32,7 +32,8 @@ const base = [
   "inline-flex min-h-tap min-w-tap items-center justify-center rounded-control border",
   "text-center font-sans text-button",
   "transition duration-quiet ease-quiet motion-reduce:transition-none",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  // колір контуру заданий заздалегідь: з `transition` він з’являється одразу, а не за 200 мс
+  "outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
 ].join(" ");
 
 const sizes: Record<ButtonSize, string> = {
@@ -43,13 +44,13 @@ const sizes: Record<ButtonSize, string> = {
 const enabledVariants: Record<ButtonVariant, string> = {
   primary: [
     "cursor-pointer border-accent bg-accent text-canvas shadow-raised",
-    "hover:border-accent-hover hover:bg-accent-hover hover:shadow-glow",
-    "active:border-accent-pressed active:bg-accent-pressed active:shadow-pressed",
+    "hover:border-accent-hover hover:bg-accent-hover hover:shadow-glow motion-safe:hover:-translate-y-px",
+    "active:border-accent-pressed active:bg-accent-pressed active:shadow-pressed motion-safe:active:translate-y-px",
   ].join(" "),
   secondary: [
     "cursor-pointer border-ink-muted bg-transparent text-ink",
-    "hover:border-accent hover:bg-surface-hover hover:shadow-glow",
-    "active:border-accent active:bg-canvas active:shadow-pressed",
+    "hover:border-accent hover:bg-surface-hover hover:shadow-glow motion-safe:hover:-translate-y-px",
+    "active:border-accent active:bg-canvas active:shadow-pressed motion-safe:active:translate-y-px",
   ].join(" "),
 };
 

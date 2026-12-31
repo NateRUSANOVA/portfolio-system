@@ -29,7 +29,9 @@ const card = [
   "group relative flex min-w-0 flex-col gap-3 rounded-card border border-ink-muted bg-surface p-3 shadow-raised",
   "transition duration-quiet ease-quiet motion-reduce:transition-none",
   "hover:border-accent hover:shadow-glow active:shadow-pressed",
-  "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent",
+  "motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0",
+  "has-focus-visible:border-accent has-focus-visible:shadow-glow",
+  "outline-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2",
 ].join(" ");
 
 // Посилання розтягнуте на всю картку (after:*), а його назвою для диктора лишається тільки title.
