@@ -16,7 +16,7 @@ export function HeaderBackdrop() {
   return (
     <div
       aria-hidden
-      className={`absolute inset-0 bg-canvas shadow-raised transition-opacity duration-quiet ease-quiet motion-reduce:transition-none ${scrolled ? "pointer-events-auto opacity-100" : "opacity-0"}`}
+      className={`absolute inset-0 bg-canvas shadow-raised transition-opacity duration-quiet ease-quiet ${scrolled ? "pointer-events-auto opacity-100" : "opacity-0"}`}
     />
   );
 }

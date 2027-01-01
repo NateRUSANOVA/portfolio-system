@@ -393,8 +393,8 @@
 }
 
 /*
- * Поява першого екрана (`src/animations/FirstScreenIntro.tsx`). Ховаємо лише там, де є JavaScript
- * і рух не обмежений. Запобіжник: якщо скрипт не стартував за 3 с, вміст показується сам.
+ * Поява першого екрана (`src/animations/FirstScreenIntro.tsx`). Ховаємо лише там, де є JavaScript;
+ * з обмеженим рухом теж, бо плавне проявлення лишається (без зсувів). Запобіжник: якщо скрипт не стартував за 3 с, вміст показується сам.
  */
 @keyframes intro-failsafe {
   to {
@@ -402,7 +402,7 @@
   }
 }
 
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media (scripting: enabled) {
   [data-intro]:not([data-intro-done]) {
     opacity: 0;
     animation: intro-failsafe 1ms linear 3s forwards;

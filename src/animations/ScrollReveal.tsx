@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 
-import { gsap, ScrollTrigger, useGSAP } from "@/animations/gsap";
+import { CALM_FADE, gsap, MOTION, ScrollTrigger, useGSAP } from "@/animations/gsap";
 
 /** Поява одного елемента, с; крок між сусідніми; увесь крок однієї групи не довший за SPREAD. */
 const DURATION = 0.65;
@@ -36,7 +36,7 @@ function collect(roots: Element[]) {
 /**
  * Поелементна поява під час прокручування: все, що нижче видимої частини сторінки, і футер.
  * Видиме одразу не чіпаємо (перший екран веде `FirstScreenIntro`), тож блимання немає,
- * а без JavaScript чи з обмеженим рухом усе лишається на місці.
+ * а без JavaScript усе лишається на місці. З `prefers-reduced-motion` — лише прозорість, без зсувів.
  */
 export function ScrollReveal() {
   const anchor = useRef<HTMLSpanElement>(null);
@@ -45,7 +45,8 @@ export function ScrollReveal() {
     const main = anchor.current?.closest("main");
     if (!main) return;
 
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.matchMedia().add(MOTION, (context) => {
+      const reduce = context.conditions?.reduce;
       let items: HTMLElement[] = [];
       let triggers: ScrollTrigger[] = [];
 
@@ -68,7 +69,7 @@ export function ScrollReveal() {
           // власний зсув чи поворот не чіпаємо: такі елементи лише проявляються
           const placed = [style.transform, style.translate, style.rotate].some((value) => value !== "none");
           const rise = footer?.contains(el) ? FOOTER.rise : RISE;
-          gsap.set(el, { transition: "none", opacity: 0, ...(placed ? {} : { y: rise }) });
+          gsap.set(el, { transition: "none", opacity: 0, ...(placed || reduce ? {} : { y: rise }) });
         });
 
         const batch = (
@@ -89,9 +90,9 @@ export function ScrollReveal() {
               if (!visible.length) return;
               gsap.to(visible, {
                 opacity: (_, el: Element) => opacity.get(el) ?? 1,
-                y: 0,
-                duration,
-                ease: "power2.out",
+                ...(reduce ? {} : { y: 0 }),
+                duration: reduce ? CALM_FADE.duration : duration,
+                ease: reduce ? CALM_FADE.ease : "power2.out",
                 stagger: { amount: Math.min(stagger * (visible.length - 1), SPREAD) },
                 overwrite: true,
                 onComplete: () => clear(visible),

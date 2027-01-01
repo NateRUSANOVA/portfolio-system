@@ -12,6 +12,21 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export { gsap, ScrollTrigger, useGSAP };
 
+/**
+ * Умови для `gsap.matchMedia()`: анімація працює в обох режимах, а з `reduce` — лише прозорість,
+ * без жодних зсувів. Коли людина перемикає налаштування, GSAP запускає анімацію заново.
+ */
+export const MOTION = {
+  move: "(prefers-reduced-motion: no-preference)",
+  reduce: "(prefers-reduced-motion: reduce)",
+};
+
+/**
+ * Проявлення без руху (`reduce`): рівна крива. З кривими `power*.out` половина яскравості набирається
+ * за перші ~0,1 с, і без зсуву поява виглядає миттєвою.
+ */
+export const CALM_FADE = { duration: 0.8, ease: "sine.inOut" };
+
 /** Прозорість, з якої стартує перший екран після переходу всередині сайту. */
 const AFTER_NAVIGATION = 0.4;
 let entryPath: string | undefined;
