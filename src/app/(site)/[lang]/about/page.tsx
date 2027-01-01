@@ -12,6 +12,7 @@ import { Experience } from "./_sections/Experience";
 import { Intro } from "./_sections/Intro";
 import { Journey } from "./_sections/Journey";
 import { Story } from "./_sections/Story";
+import { Tools } from "./_sections/Tools";
 import { Write } from "./_sections/Write";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
@@ -50,6 +51,9 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       </PageSection>
       <PageSection>
         <Experience text={text.experience} />
+      </PageSection>
+      <PageSection>
+        <Tools text={text.tools} />
       </PageSection>
       <PageSection>
         <Approach text={text.approach} />

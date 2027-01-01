@@ -154,6 +154,10 @@
         "text": "Mon expérience dans le secteur industriel m’a également permis de développer une approche rigoureuse, une attention particulière aux détails et une bonne compréhension de l’optimisation des processus et du contrôle qualité."
       }
     },
+    "tools": {
+      "title": "Outils",
+      "items": ["Figma", "Canva", "Adobe Photoshop", "Adobe Illustrator", "CapCut"]
+    },
     "approach": {
       "title": "Mon approche",
       "philosophy": "Allier beauté et sens par la simplicité.",

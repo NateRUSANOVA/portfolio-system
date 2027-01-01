@@ -154,6 +154,10 @@
         "text": "My experience in the industrial sector also helped me develop a rigorous approach, strong attention to detail and an understanding of process optimisation and quality control."
       }
     },
+    "tools": {
+      "title": "Tools",
+      "items": ["Figma", "Canva", "Adobe Photoshop", "Adobe Illustrator", "CapCut"]
+    },
     "approach": {
       "title": "My approach",
       "philosophy": "Bringing beauty and purpose together through simplicity.",
