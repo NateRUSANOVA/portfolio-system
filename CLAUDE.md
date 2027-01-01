@@ -137,6 +137,7 @@ src/foundations/       сторінки Storybook про основи (Tokens.md
 
 - `storybook` (`.claude/skills/storybook/SKILL.md`): Storybook, історії, документація компонентів, сторінка токенів.
 - `vercel` (`.claude/skills/vercel/SKILL.md`): превʼю, деплой, логи, змінні середовища.
+- `portfolio-motion` (`.claude/skills/portfolio-motion/SKILL.md`): погоджені анімації, значення, GSAP, переходи, reduced motion, шапка. Читати перед будь-якою зміною руху, сторінки чи шапки. Головне правило: після прокручування, переходу й повернення жоден елемент не лишається невидимим.
 
 ## Токени
 
