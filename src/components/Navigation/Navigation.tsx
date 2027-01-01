@@ -8,7 +8,7 @@ import { Button } from "@/components/Button/Button";
 export type NavigationItem = {
   /** Стабільний ідентифікатор пункту, за ним позначається активний. */
   id: string;
-  /** Куди веде пункт. */
+  /** Куди веде пункт. `#id` — секція поточної сторінки: звичайне якірне посилання без маршрутизатора. */
   href: ComponentProps<typeof Link>["href"];
   /** Назва пункту, уже перекладена. */
   label: string;
@@ -140,17 +140,19 @@ export function Navigation({ items, activeId, label, menuLabel, align = "start" 
       >
         {items.map((item) => {
           const state = item.id === activeId ? "active" : "idle";
+          // якір поточної сторінки прокручує сам браузер, без переходу й анімації
+          const Anchor = typeof item.href === "string" && item.href.startsWith("#") ? "a" : Link;
           return (
             <li key={item.id}>
-              <Link
-                href={item.href}
+              <Anchor
+                href={item.href as string}
                 aria-current={state === "active" ? "page" : undefined}
                 onClick={closeAfterChoice}
                 className={`${link} ${linkState[state]}`}
               >
                 <span aria-hidden className={`${marker} ${markerState[state]}`} />
                 {item.label}
-              </Link>
+              </Anchor>
             </li>
           );
         })}

@@ -15,8 +15,9 @@ export function MainNavigation({ locale, text }: { locale: Locale; text: Diction
   const page = usePathname().split("/")[2] || "home";
 
   const items = [
-    { id: "home", href: `/${locale}`, label: text.nav.home },
-    { id: "expertise", href: `/${locale}#expertise`, label: text.nav.expertise },
+    // на самій головній — звичайні якорі: браузер прокручує сам, без маршрутизатора
+    { id: "home", href: page === "home" ? "#top" : `/${locale}`, label: text.nav.home },
+    { id: "expertise", href: page === "home" ? "#expertise" : `/${locale}#expertise`, label: text.nav.expertise },
     { id: "works", href: `/${locale}/works`, label: text.nav.work },
     { id: "about", href: `/${locale}/about`, label: text.nav.about },
     { id: "contact", href: `/${locale}/contact`, label: text.nav.contact },
