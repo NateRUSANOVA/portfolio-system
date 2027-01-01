@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, type ComponentProps, type KeyboardEvent, type MouseEvent } from "react";
 
 export type ButtonVariant = "primary" | "secondary";
@@ -79,10 +80,12 @@ export function Button(allProps: ButtonProps) {
       allProps;
     void disabled;
     void disabledReason;
+    // адреси сайту відкриваються без перезавантаження (тоді працює перехід між сторінками)
+    const Anchor = link.href.startsWith("/") ? Link : "a";
     return (
-      <a {...link} className={`${base} ${sizes[size]} ${enabledVariants[variant]}`}>
+      <Anchor {...link} className={`${base} ${sizes[size]} ${enabledVariants[variant]}`}>
         {children}
-      </a>
+      </Anchor>
     );
   }
 

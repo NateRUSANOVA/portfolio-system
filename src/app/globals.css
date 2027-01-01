@@ -423,10 +423,57 @@
 @layer base {
   html {
     color-scheme: dark;
+    /* закріплена шапка не накриває якорі та елементи у фокусі */
+    scroll-padding-top: calc(var(--spacing) * 24);
   }
 
   body {
     background-color: var(--color-canvas);
     color: var(--color-ink);
   }
+}
+
+/*
+ * Перехід між сторінками (`_shared/PageTransition.tsx`): лише розчинення всього видимого екрана,
+ * без зміщення й масштабу. Шапка з меню й мовами в розчиненні участі не бере.
+ * Лишається і з `prefers-reduced-motion`: руху тут немає. Адмінка цей файл не підключає.
+ */
+:root {
+  /* React прибирає `root` з переходу, якщо зовні мітки нічого не змінилося: повертаємо його */
+  view-transition-name: root !important;
+}
+
+/*
+ * Мітка виводить шапку з розчинення. Поки відкрите мобільне меню, її немає: інакше браузер
+ * не розмиває сторінку під меню, і текст крізь нього читається.
+ */
+.site-header:not(:has([aria-expanded="true"])) {
+  view-transition-name: site-header;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation: none;
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--transition-duration-quiet);
+  animation-timing-function: var(--ease-quiet);
+}
+
+/* шапка: одразу показується нова, над вмістом, без розчинення */
+::view-transition-group(site-header) {
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
 }

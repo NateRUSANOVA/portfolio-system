@@ -8,6 +8,7 @@ import { isLocale, locales } from "@/i18n/locales";
 import { openGraph } from "@/seo/openGraph";
 
 import { fontVariableClasses } from "../../fonts";
+import { DocumentTransition, PageTransition } from "./_shared/PageTransition";
 import { PreviewBanner } from "./_shared/PreviewBanner";
 import { SiteHeader } from "./_shared/SiteHeader";
 import "../../globals.css";
@@ -30,20 +31,24 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const text = getDictionary(lang);
 
   return (
-    <html lang={lang} className={fontVariableClasses.join(" ")}>
-      <body>
-        <PreviewBanner locale={lang} text={text.preview} />
-        <div className="relative">
-          <SiteHeader locale={lang} text={text} />
-          {children}
-        </div>
-        {/* поля й ширина футера такі самі, як у секцій сторінки */}
-        <div className="px-gutter-sm pb-gutter-sm md:px-gutter-md md:pb-gutter-md lg:px-gutter-lg lg:pb-gutter-lg">
-          <div className="mx-auto max-w-content">
-            <Footer locale={lang} text={text.footer} nav={text.nav} />
+    <DocumentTransition>
+      <html lang={lang} className={fontVariableClasses.join(" ")}>
+        <body>
+          <PageTransition />
+          <PreviewBanner locale={lang} text={text.preview} />
+          {/* нульова висота: шапка лежить поверх верху сторінки й лишається на місці під час прокручування */}
+          <div className="sticky top-0 z-20 h-0">
+            <SiteHeader locale={lang} text={text} />
           </div>
-        </div>
-      </body>
-    </html>
+          <div className="relative">{children}</div>
+          {/* поля й ширина футера такі самі, як у секцій сторінки */}
+          <div className="px-gutter-sm pb-gutter-sm md:px-gutter-md md:pb-gutter-md lg:px-gutter-lg lg:pb-gutter-lg">
+            <div className="mx-auto max-w-content">
+              <Footer locale={lang} text={text.footer} nav={text.nav} />
+            </div>
+          </div>
+        </body>
+      </html>
+    </DocumentTransition>
   );
 }

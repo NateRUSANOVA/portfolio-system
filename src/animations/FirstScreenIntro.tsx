@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 
-import { gsap, useGSAP } from "@/animations/gsap";
+import { arrivalOpacity, gsap, useGSAP } from "@/animations/gsap";
 
 /** Тривалість появи одного елемента, с. */
 const DURATION = 0.65;
@@ -34,6 +34,7 @@ export function FirstScreenIntro() {
 
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
       const items = gsap.utils.toArray<HTMLElement>("[data-intro]", root);
+      const startOpacity = arrivalOpacity();
       // сторінку сховано: наступний показ починається спочатку
       const reset = () => {
         items.forEach((item) => {
@@ -68,7 +69,7 @@ export function FirstScreenIntro() {
         const to = shape ? { "--intro-shift": "0px" } : fade ? {} : { y: 0 };
         gsap.fromTo(
           item,
-          { opacity: 0, ...from },
+          { opacity: startOpacity, ...from },
           {
             opacity: 1,
             ...to,

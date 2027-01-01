@@ -2,7 +2,7 @@
 
 import { type ReactNode, useRef } from "react";
 
-import { gsap, ScrollTrigger, useGSAP } from "@/animations/gsap";
+import { arrivalOpacity, gsap, ScrollTrigger, useGSAP } from "@/animations/gsap";
 
 /** Поява картки та крок між сусідніми, с. */
 const DURATION = 0.8;
@@ -26,6 +26,7 @@ export function CardList({ className, children }: { className: string; children:
 
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
       const cards = gsap.utils.toArray<HTMLElement>(ul.children);
+      const startOpacity = arrivalOpacity();
       let trigger: ScrollTrigger | undefined;
       let tween: gsap.core.Tween | undefined;
 
@@ -39,10 +40,11 @@ export function CardList({ className, children }: { className: string; children:
         }
 
         cards.forEach((card) => (card.style.animation = "none"));
-        gsap.set(cards, { opacity: 0, y: RISE });
+        const onFirstScreen = top + window.scrollY < window.innerHeight;
+        // на першому екрані після переходу картки не зникають повністю (див. `arrivalOpacity`)
+        gsap.set(cards, { opacity: onFirstScreen ? startOpacity : 0, y: RISE });
         ul.setAttribute("data-cards-shown", "");
 
-        const onFirstScreen = top + window.scrollY < window.innerHeight;
         const play = () => {
           tween = gsap.to(cards, {
             opacity: 1,

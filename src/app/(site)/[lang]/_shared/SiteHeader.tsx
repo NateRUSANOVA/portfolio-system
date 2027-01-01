@@ -3,17 +3,21 @@ import type { Locale } from "@/i18n/locales";
 
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MainNavigation } from "./MainNavigation";
+import { HeaderBackdrop } from "./HeaderBackdrop";
 import { hasContacts, SiteContacts } from "./SiteContacts";
 
 /**
- * Спільна шапка всіх сторінок: прозорий шар поверх верху сторінки, прокручується разом із нею.
+ * Спільна шапка всіх сторінок: закріплена вгорі (обгортка в `layout.tsx`). На самому верху прозора,
+ * після прокручування під нею зʼявляється суцільний фон (`HeaderBackdrop`).
  * До `lg` — кнопка меню та мови. Від `lg` — також швидкі контакти й тонка лінія під рядом.
  * Горизонтальне меню — від `xl`: на 1024 px пункти всіх мов в один ряд не вміщаються.
  * Шар не перехоплює натискання: їх приймає лише його вміст.
+ * Клас `site-header` виводить шапку з переходу між сторінками (`globals.css`).
  */
 export function SiteHeader({ locale, text }: { locale: Locale; text: Dictionary }) {
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-20 px-gutter-sm pt-4 md:px-gutter-md lg:px-gutter-lg lg:pt-2">
+    <header className="site-header pointer-events-none absolute inset-x-0 top-0 px-gutter-sm py-4 md:px-gutter-md lg:px-gutter-lg lg:py-2">
+      <HeaderBackdrop />
       <div
         id="navigation"
         className="pointer-events-auto relative mx-auto flex max-w-content items-start justify-between gap-4 lg:items-center lg:pb-2"
